@@ -62,12 +62,11 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="erdi-portrait.webp" as="image">
-    <link rel="preload" href="app.min.js" as="script">
     <link rel="stylesheet" href="style.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script>window.emailjs || document.write('<script src="emailjs.min.js"><\/script>')</script>
-    <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
-    <script>window.Lenis || document.write('<script src="lenis.min.js"><\/script>')</script>
+    <!-- Kütüphaneler kendi sunucumuzdan, defer ile: sayfanın çizilmesini bekletmezler (sırayla çalışır: lenis → emailjs → app) -->
+    <script src="lenis.min.js" defer></script>
+    <script src="emailjs.min.js" defer></script>
+    <script src="app.min.js" defer></script>
 </head>
 <body>
 
@@ -625,7 +624,5 @@
             <div class="footer-sag"><p data-tr="&copy; 2026 Erdi Öcal. Tüm hakları saklıdır." data-en="&copy; 2026 Erdi Öcal. All rights reserved.">&copy; 2026 Erdi Öcal. Tüm hakları saklıdır.</p></div>
         </div>
     </footer>
-
-    <script src="app.min.js"></script>
 </body>
 </html>
