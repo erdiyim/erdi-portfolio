@@ -11,13 +11,13 @@ const VAKALAR = [
   {
     slug: 'delete-ead-core',
     baslik: 'Delete: E.A.D Core',
-    kategori: { tr: 'Oyun · Pazarlama & Finans', en: 'Game · Marketing & Finance' },
+    kategori: { tr: 'Oyun · Ekip Projesi', en: 'Game · Team Project' },
     ozet: {
-      tr: "Shaperon Works'ün ilk Steam oyunu. 1–4 oyunculu online co-op korku oyununun pazarlamasını, tanıtım videolarını ve finans tarafını yürütüyorum.",
-      en: "Shaperon Works' first Steam game. I run the marketing, the trailers and the finance side of this 1–4 player online co-op horror game."
+      tr: "Shaperon Works'ün ilk Steam oyunu, 1–4 kişilik online co-op bir korku oyunu. Ekip olarak geliştiriyoruz; ben test, ses efektleri, oyun içi kurallar, planlama ve pazarlamadayım.",
+      en: "Shaperon Works' first Steam game, a 1–4 player online co-op horror game. We build it as a team; I work on testing, sound effects, in-game rules, planning and marketing."
     },
     meta: [
-      { e: { tr: 'Rol', en: 'Role' }, d: { tr: 'Pazarlama, finans, oyun testi', en: 'Marketing, finance, playtesting' } },
+      { e: { tr: 'Rol', en: 'Role' }, d: { tr: 'Test, SFX, oyun kuralları, planlama, pazarlama', en: 'Testing, SFX, game rules, planning, marketing' } },
       { e: { tr: 'Stüdyo', en: 'Studio' }, d: { tr: 'Shaperon Works', en: 'Shaperon Works' } },
       { e: { tr: 'Platform', en: 'Platform' }, d: { tr: 'Steam (PC)', en: 'Steam (PC)' } },
       { e: { tr: 'Çıkış', en: 'Release' }, d: { tr: 'Q4 2026', en: 'Q4 2026' } }
@@ -34,13 +34,13 @@ const VAKALAR = [
         en: `<p>A 1–4 player online co-op survival horror game set in an underground data-destruction facility abandoned since 2010. Players find data disks and destroy them in the right systems; each player has a unique ability.</p>
 <ul><li>1–4 player online co-op</li><li>Steam Achievements, Steam Cloud and stats</li><li>Interface and subtitles in 31 languages</li><li>Full Turkish and English voice-over</li></ul>` } },
       { b: { tr: 'Rolüm', en: 'My Role' }, h: {
-        tr: `<p>Ekip oyunu geliştirirken ben işin ticari tarafındayım:</p>
-<ul><li><strong>Steam mağaza sayfası:</strong> oyunun nasıl anlatılacağı, görseller ve sayfa metinleri</li><li><strong>Fragman ve tanıtım videoları:</strong> kurgu ve yayın planı</li><li><strong>Sosyal medya ve duyurular:</strong> içerik takvimi</li><li><strong>Finans:</strong> bütçe ve harcama planlaması</li><li><strong>Oyun testi:</strong> geliştirme sürecinde oyunu oynayıp ekibe geri bildirim vermek</li></ul>`,
-        en: `<p>While the team builds the game, I handle the business side:</p>
-<ul><li><strong>Steam store page:</strong> how the game is pitched, the visuals and the copy</li><li><strong>Trailers:</strong> editing and the release plan</li><li><strong>Social media and announcements:</strong> the content calendar</li><li><strong>Finance:</strong> budget and spending plan</li><li><strong>Playtesting:</strong> playing builds during development and giving the team feedback</li></ul>` } },
+        tr: `<p>Oyun bir ekip işi. Benim payıma düşenler:</p>
+<ul><li><strong>Test:</strong> en çok zamanımı bu alıyor. Her yeni sürümü oynuyor, hataları ve dengesiz yerleri ekibe yazıyorum.</li><li><strong>Ses efektleri (SFX):</strong> oyundaki seslerin hazırlanmasında çalışıyorum.</li><li><strong>Oyun içi tasarım kuralları:</strong> oyunun kurallarını ve mekaniklerin nasıl işleyeceğini ekiple birlikte belirliyoruz.</li><li><strong>Planlama:</strong> çıkışa kadar neyin ne zaman yapılacağı.</li><li><strong>Pazarlama:</strong> Steam sayfası, duyurular ve sosyal medya.</li></ul>`,
+        en: `<p>The game is a team effort. My part of it:</p>
+<ul><li><strong>Testing:</strong> this takes most of my time. I play every new build and write up bugs and balance problems for the team.</li><li><strong>Sound effects (SFX):</strong> I work on the game's sounds.</li><li><strong>In-game design rules:</strong> we decide together how the rules and mechanics work.</li><li><strong>Planning:</strong> what gets done when, up to launch.</li><li><strong>Marketing:</strong> the Steam page, announcements and social media.</li></ul>` } },
       { b: { tr: 'Yaklaşım', en: 'Approach' }, h: {
-        tr: `<p>Steam'de bir oyunun çıkış günündeki görünürlüğü büyük ölçüde çıkıştan önce topladığı istek listesi (wishlist) sayısına bağlı. Bu yüzden mağaza sayfası, fragmanlar ve duyuru takvimi tek bir hedefe göre planlanıyor: çıkışa kadar istek listesini büyütmek.</p>`,
-        en: `<p>On Steam, a game's visibility at launch depends heavily on how many wishlists it collects beforehand. So the store page, the trailers and the announcement calendar all serve one goal: growing the wishlist count until launch.</p>` } },
+        tr: `<p>Steam'de bir oyunun çıkış günündeki görünürlüğü büyük ölçüde çıkıştan önce topladığı istek listesi (wishlist) sayısına bağlı. Bu yüzden mağaza sayfasını ve duyuruları, çıkışa kadar istek listesini büyütmek için planlıyoruz.</p>`,
+        en: `<p>On Steam, a game's visibility at launch depends heavily on how many wishlists it collects beforehand. So we plan the store page and the announcements around growing the wishlist count until launch.</p>` } },
       { b: { tr: 'Durum', en: 'Status' }, h: {
         tr: `<p>Geliştirme sürüyor, çıkış <strong>Q4 2026</strong> için planlanıyor. Steam sayfası yayında; oyunu şimdiden istek listene ekleyebilirsin.</p>`,
         en: `<p>Development is ongoing, with launch planned for <strong>Q4 2026</strong>. The Steam page is live, so you can already add the game to your wishlist.</p>` } }

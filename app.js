@@ -1232,7 +1232,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
     const projeler = {
         deleteead: {
             numara: '01',
-            etiketler: ['Steam', 'Co-op', 'Horror', 'Game Marketing', 'Trailers', 'Playtesting'],
+            etiketler: ['Steam', 'Co-op', 'Horror', 'Playtesting', 'SFX', 'Game Rules', 'Marketing'],
             tr: {
                 baslik: 'Delete: E.A.D Core',
                 icerik: `
@@ -1246,7 +1246,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
                         <li>Türkçe ve İngilizce tam seslendirme</li>
                     </ul>
                     <h3>Rolüm</h3>
-                    <p>Oyunun pazarlamasını ve tanıtım videolarının üretimini üstleniyorum: Steam mağaza sayfası, fragman kurgusu ve sosyal medya içerikleri. Geliştirme sürecinde oyunu test ederek ekibe geri bildirim veriyorum.</p>
+                    <p>Oyunu ekip olarak geliştiriyoruz. En çok zamanımı test alıyor: her yeni sürümü oynuyor, hataları ve dengesiz yerleri ekibe yazıyorum. Bunun yanında ses efektlerinde, oyun içi kuralların belirlenmesinde, planlamada ve pazarlamada (Steam sayfası, duyurular, sosyal medya) çalışıyorum.</p>
                     <p><a href="https://store.steampowered.com/app/4892710/Delete_EAD_Core/" target="_blank" rel="noopener" class="proje-modal-link">Steam'de İstek Listesine Ekle →</a></p>
                 `
             },
@@ -1263,7 +1263,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
                         <li>Full Turkish and English voice-over</li>
                     </ul>
                     <h3>My Role</h3>
-                    <p>I lead the game's marketing and trailer production: the Steam store page, trailer editing and social media content. During development I playtest the game and give the team feedback.</p>
+                    <p>We build the game as a team. Testing takes most of my time: I play every new build and write up bugs and balance problems for the team. I also work on the sound effects, the in-game rules, planning and marketing (the Steam page, announcements, social media).</p>
                     <p><a href="https://store.steampowered.com/app/4892710/Delete_EAD_Core/" target="_blank" rel="noopener" class="proje-modal-link">Wishlist on Steam →</a></p>
                 `
             }
