@@ -1,0 +1,90 @@
+---
+import BlogYazisi from '../../layouts/BlogYazisi.astro';
+---
+<BlogYazisi
+  slug="css-xray-efekti"
+  aciklama="Bu portfolyödeki hover efektinin perde arkası: mask-image, canvas ve radial-gradient ile sinematik bir deneyim oluşturmak."
+  yayin="2026-02-01"
+  anahtar="CSS, Canvas, Animasyon"
+  tr={{ kategori: "CSS", tarih: "Şubat 2026", baslik: "CSS Mask ile X-Ray Efekti Nasıl Yapılır?", etiketler: ["CSS","Canvas","Animasyon"] }}
+  en={{ kategori: "CSS", tarih: "February 2026", baslik: "How to Create an X-Ray Effect with CSS Mask?", etiketler: ["CSS","Canvas","Animation"] }}
+>
+  <Fragment slot="tr"><h3>Perde Arkası</h3>
+        <p>Bu portfolyödeki fotoğraf hover efekti, <strong>Framer'ın ünlü X-Ray bileşeninden</strong> ilham alıyor. Fare ile fotoğrafın üzerine geldiğinizde, bir daire içinde kod matrisi görünür. İşte bu efektin nasıl çalıştığı.</p>
+
+        <h3>Katmanlı Mimari</h3>
+        <p>Efekt 4 katmandan oluşuyor:</p>
+        <ol>
+            <li><strong>Glitch Canvas (z-index: 1)</strong> — Rastgele harf ve sembollerle dolu bir canvas. Renkleri particle network ile senkronize.</li>
+            <li><strong>CRT Overlay (z-index: 2)</strong> — Eski monitör tarama çizgileri efekti.</li>
+            <li><strong>CRT Flicker (z-index: 3)</strong> — Titreşim animasyonu.</li>
+            <li><strong>Normal Fotoğraf (z-index: 5)</strong> — En üstte, mask ile delik açılıyor.</li>
+        </ol>
+
+        <h3>Sihirli Kısım: CSS Mask</h3>
+        <p>Fotoğrafın altındaki kodu göstermek için <code>mask-image</code> ile bir delik açıyoruz:</p>
+        <pre>// Mouse pozisyonunda radial-gradient mask
+const mask = `radial-gradient(
+    circle 130px at $&#123;x&#125;px $&#123;y&#125;px,
+    transparent 0%, transparent 35%,
+    rgba(0,0,0,0.4) 55%,
+    rgba(0,0,0,0.8) 70%,
+    black 85%
+)`;
+element.style.maskImage = mask;</pre>
+        <p><code>transparent</code> kısımlar deliği oluşturur, <code>black</code> kısımlar fotoğrafı gösterir. Gradient geçişi sayesinde kenarlar yumuşak.</p>
+
+        <h3>Silüet Maskeleme</h3>
+        <p>Glitch canvas'ın fotoğraf dışına taşmaması için PNG silüet kullanılıyor:</p>
+        <pre>.glitch-katman, .crt-overlay &#123;
+    mask-image: url('erdi-portrait.png');
+    mask-size: contain;
+    mask-position: bottom center;
+    mask-repeat: no-repeat;
+&#125;</pre>
+
+        <h3>Renk Senkronizasyonu</h3>
+        <p>Glitch harfleri, arka plan particle ağının rengini takip eder. <code>window._particleHue</code> değişkeni üzerinden HSL renk paylaşılır ve <code>hslToRgb</code> ile canvas'a uygulanır.</p>
+
+        <h3>Sonuç</h3>
+        <p>Sıfır framework, sıfır kütüphane — sadece <strong>CSS mask-image + Canvas API + matematiksel renk interpolasyonu</strong>. Efektin tamamı ~120 satır JavaScript.</p></Fragment>
+  <Fragment slot="en"><h3>Behind the Scenes</h3>
+        <p>The photo hover effect in this portfolio is inspired by <strong>Framer's famous X-Ray component</strong>. When you hover over the photo, a code matrix appears within a circle. Here's how it works.</p>
+
+        <h3>Layered Architecture</h3>
+        <p>The effect consists of 4 layers:</p>
+        <ol>
+            <li><strong>Glitch Canvas (z-index: 1)</strong> — A canvas filled with random letters and symbols. Colors synced with the particle network.</li>
+            <li><strong>CRT Overlay (z-index: 2)</strong> — Old monitor scan line effect.</li>
+            <li><strong>CRT Flicker (z-index: 3)</strong> — Flicker animation.</li>
+            <li><strong>Normal Photo (z-index: 5)</strong> — On top, with a hole opened via mask.</li>
+        </ol>
+
+        <h3>The Magic: CSS Mask</h3>
+        <p>To reveal the code beneath the photo, we create a hole using <code>mask-image</code>:</p>
+        <pre>// Radial-gradient mask at mouse position
+const mask = `radial-gradient(
+    circle 130px at $&#123;x&#125;px $&#123;y&#125;px,
+    transparent 0%, transparent 35%,
+    rgba(0,0,0,0.4) 55%,
+    rgba(0,0,0,0.8) 70%,
+    black 85%
+)`;
+element.style.maskImage = mask;</pre>
+        <p><code>transparent</code> areas create the hole, <code>black</code> areas show the photo. Gradient transitions create soft edges.</p>
+
+        <h3>Silhouette Masking</h3>
+        <p>To prevent the glitch canvas from spilling outside the photo, a PNG silhouette is used:</p>
+        <pre>.glitch-layer, .crt-overlay &#123;
+    mask-image: url('erdi-portrait.png');
+    mask-size: contain;
+    mask-position: bottom center;
+    mask-repeat: no-repeat;
+&#125;</pre>
+
+        <h3>Color Synchronization</h3>
+        <p>Glitch characters follow the background particle network's color. The HSL color is shared via <code>window._particleHue</code> and applied to the canvas using <code>hslToRgb</code>.</p>
+
+        <h3>Conclusion</h3>
+        <p>Zero frameworks, zero libraries — just <strong>CSS mask-image + Canvas API + mathematical color interpolation</strong>. The entire effect is ~120 lines of JavaScript.</p></Fragment>
+</BlogYazisi>

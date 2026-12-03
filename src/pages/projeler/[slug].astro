@@ -1,0 +1,60 @@
+---
+// Vaka çalışması sayfaları: içerik src/data/vakalar.js'te, her proje için /projeler/<slug>/ üretilir.
+import '../../styles/fonts.css';
+import '../../styles/vaka.css';
+import { VAKALAR, birlestir } from '../../data/vakalar.js';
+
+export function getStaticPaths() {
+  return VAKALAR.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+
+const { v } = Astro.props;
+const SITE = 'https://www.erdiocal.com';
+const url = `${SITE}/projeler/${v.slug}/`;
+const gorsel = SITE + v.kapak.src;
+const baslik = `${v.baslik} | Erdi Öcal`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: v.baslik, description: v.ozet.tr,
+  url, image: gorsel, inLanguage: 'tr',
+  creator: { '@type': 'Person', name: 'Erdi Öcal', url: SITE + '/' },
+};
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{baslik}</title>
+    <meta name="baslik-tr" content={baslik}>
+    <meta name="baslik-en" content={baslik}>
+    <meta name="description" content={v.ozet.tr}>
+    <link rel="canonical" href={url}>
+    <meta property="og:type" content="article">
+    <meta property="og:title" content={baslik}>
+    <meta property="og:description" content={v.ozet.tr}>
+    <meta property="og:url" content={url}>
+    <meta property="og:image" content={gorsel}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={baslik}>
+    <meta name="twitter:description" content={v.ozet.tr}>
+    <meta name="twitter:image" content={gorsel}>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script is:inline>try { if (localStorage.getItem('tema') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
+</head>
+<body>
+    <header class="ust">
+        <a href="/" class="logo">E<span>.</span>Öcal</a>
+        <div class="ust-sag">
+            <a href="/#projeler" class="geri" data-tr="← Tüm projeler" data-en="← All projects">← Tüm projeler</a>
+            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language"><b>TR</b> | EN</button>
+        </div>
+    </header>
+    <main class="vaka" set:html={birlestir(v)} />
+    <footer><a href="/">www.erdiocal.com</a> · &copy; {new Date().getFullYear()} Erdi Öcal</footer>
+    <script is:inline src="/projeler/vaka.js"></script>
+    {v.surec && <script is:inline src="/projeler/surec.js"></script>}
+</body>
+</html>

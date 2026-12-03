@@ -1,18 +1,21 @@
 {
   "name": "erdi-portfolio",
+  "type": "module",
   "private": true,
-  "description": "Erdi Öcal kişisel portfolyo sitesi",
+  "description": "Erdi Öcal kişisel portfolyo sitesi (Astro)",
+  "engines": {
+    "node": ">=22.23"
+  },
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks",
-    "minify": "npm run minify:js && npm run minify:css",
-    "minify:js": "terser app.js -o app.min.js --compress --mangle",
-    "minify:css": "csso style.css -o style.min.css && node tools/kritik-css.js",
-    "minify:check": "npm run minify && git diff --exit-code -- app.min.js style.min.css index.html",
-    "start": "serve -l 3000 --no-clipboard ."
+    "dev": "astro dev --port 3000",
+    "build": "astro build",
+    "preview": "astro preview --port 3000",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "csso-cli": "^4.0.2",
-    "serve": "^14.2.4",
     "terser": "^5.36.0"
   }
 }

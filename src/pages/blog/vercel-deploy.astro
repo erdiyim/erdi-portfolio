@@ -1,0 +1,90 @@
+---
+import BlogYazisi from '../../layouts/BlogYazisi.astro';
+---
+<BlogYazisi
+  slug="vercel-deploy"
+  aciklama="GitHub entegrasyonu, custom domain ayarları ve otomatik CI/CD pipeline kurulumunu sıfırdan anlatıyorum."
+  yayin="2025-12-01"
+  anahtar="Vercel, CI/CD, GitHub"
+  tr={{ kategori: "DevOps", tarih: "Aralık 2025", baslik: "Vercel ile Ücretsiz Deploy: Adım Adım Rehber", etiketler: ["Vercel","CI/CD","GitHub"] }}
+  en={{ kategori: "DevOps", tarih: "December 2025", baslik: "Free Deployment with Vercel: Step-by-Step Guide", etiketler: ["Vercel","CI/CD","GitHub"] }}
+>
+  <Fragment slot="tr"><h3>Neden Vercel?</h3>
+        <p>Statik siteler ve frontend projeleri için Vercel, <strong>en hızlı ve en kolay deploy çözümü</strong>. Ücretsiz plan: sınırsız deploy, HTTPS, global CDN, custom domain.</p>
+
+        <h3>Adım 1: GitHub Deposu Hazırla</h3>
+        <p>Projenizi GitHub'a push'layın. Vercel, repo'nuzu doğrudan okuyacak:</p>
+        <pre>git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/user/repo.git
+git push -u origin main</pre>
+
+        <h3>Adım 2: Vercel'e Bağlan</h3>
+        <p><strong>vercel.com</strong>'a gidin ve GitHub hesabınızla giriş yapın. "New Project" butonuna tıklayıp repo'nuzu seçin.</p>
+        <ul>
+            <li><strong>Framework Preset:</strong> "Other" (statik site için)</li>
+            <li><strong>Build Command:</strong> Boş bırakın</li>
+            <li><strong>Output Directory:</strong> <code>./</code> (root)</li>
+        </ul>
+
+        <h3>Adım 3: Custom Domain</h3>
+        <p>Vercel dashboard'da "Domains" sekmesine gidin. Domain'inizi ekleyin ve DNS ayarlarını yapın:</p>
+        <pre>Tip: A     | Ad: @    | Değer: 76.76.21.21
+Tip: CNAME | Ad: www  | Değer: cname.vercel-dns.com</pre>
+        <p>DNS yayılımı genellikle 10 dakika ile 24 saat arasında sürer. Vercel otomatik olarak <strong>SSL sertifikası</strong> oluşturur.</p>
+
+        <h3>Adım 4: Otomatik CI/CD</h3>
+        <p>Artık her <code>git push</code> otomatik deploy tetikler:</p>
+        <ol>
+            <li>Kod'u değiştirin</li>
+            <li><code>git add . && git commit -m "update" && git push</code></li>
+            <li>Vercel otomatik build + deploy yapar (~15 saniye)</li>
+            <li>Preview URL ile test edin, sonra production'a promote edin</li>
+        </ol>
+
+        <h3>Bonus: Environment Variables</h3>
+        <p>API key'ler gibi hassas değerler için Vercel dashboard'daki "Environment Variables" bölümünü kullanın. Asla repo'ya commit etmeyin!</p>
+
+        <h3>Sonuç</h3>
+        <p>Bu portfolyo sitesi tam olarak bu yöntemle deploy edildi: <strong>GitHub push → Vercel otomatik build → erdiocal.com'da canlı</strong>. Toplam maliyet: 0₺.</p></Fragment>
+  <Fragment slot="en"><h3>Why Vercel?</h3>
+        <p>For static sites and frontend projects, Vercel is the <strong>fastest and easiest deploy solution</strong>. Free plan: unlimited deploys, HTTPS, global CDN, custom domain.</p>
+
+        <h3>Step 1: Prepare GitHub Repository</h3>
+        <p>Push your project to GitHub. Vercel will read your repo directly:</p>
+        <pre>git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/user/repo.git
+git push -u origin main</pre>
+
+        <h3>Step 2: Connect to Vercel</h3>
+        <p>Go to <strong>vercel.com</strong> and sign in with your GitHub account. Click "New Project" and select your repo.</p>
+        <ul>
+            <li><strong>Framework Preset:</strong> "Other" (for static sites)</li>
+            <li><strong>Build Command:</strong> Leave empty</li>
+            <li><strong>Output Directory:</strong> <code>./</code> (root)</li>
+        </ul>
+
+        <h3>Step 3: Custom Domain</h3>
+        <p>Go to "Domains" tab in Vercel dashboard. Add your domain and configure DNS:</p>
+        <pre>Type: A     | Name: @   | Value: 76.76.21.21
+Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
+        <p>DNS propagation typically takes 10 minutes to 24 hours. Vercel automatically generates an <strong>SSL certificate</strong>.</p>
+
+        <h3>Step 4: Automatic CI/CD</h3>
+        <p>Now every <code>git push</code> triggers an automatic deploy:</p>
+        <ol>
+            <li>Make your changes</li>
+            <li><code>git add . && git commit -m "update" && git push</code></li>
+            <li>Vercel auto-builds and deploys (~15 seconds)</li>
+            <li>Test with preview URL, then promote to production</li>
+        </ol>
+
+        <h3>Bonus: Environment Variables</h3>
+        <p>For sensitive values like API keys, use the "Environment Variables" section in Vercel dashboard. Never commit them to the repo!</p>
+
+        <h3>Conclusion</h3>
+        <p>This portfolio site was deployed exactly this way: <strong>GitHub push → Vercel auto-build → live on erdiocal.com</strong>. Total cost: $0.</p></Fragment>
+</BlogYazisi>

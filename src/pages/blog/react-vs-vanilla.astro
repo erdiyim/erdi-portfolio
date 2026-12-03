@@ -1,0 +1,84 @@
+---
+import BlogYazisi from '../../layouts/BlogYazisi.astro';
+---
+<BlogYazisi
+  slug="react-vs-vanilla"
+  aciklama="Her projeye React eklemek doğru mu? Vanilla JS'in hâlâ parlak olduğu senaryolar ve framework seçim kriterleri."
+  yayin="2026-03-01"
+  anahtar="React, JavaScript, Performans"
+  tr={{ kategori: "Frontend", tarih: "Mart 2026", baslik: "React vs Vanilla JS: Ne Zaman Hangisi?", etiketler: ["React","JavaScript","Performans"] }}
+  en={{ kategori: "Frontend", tarih: "March 2026", baslik: "React vs Vanilla JS: When to Use Which?", etiketler: ["React","JavaScript","Performance"] }}
+>
+  <Fragment slot="tr"><h3>Giriş</h3>
+        <p>Modern web dünyasında framework seçimi, projenin geleceğini belirleyen en kritik kararlardan biri. Her projeye React eklemek refleks haline geldi ama <strong>gerçekten her zaman doğru seçim mi?</strong></p>
+
+        <h3>Vanilla JS Ne Zaman Parlıyor?</h3>
+        <p>Bazı senaryolarda saf JavaScript, framework'lerden çok daha iyi performans gösterir:</p>
+        <ul>
+            <li><strong>Statik portfolyo siteleri</strong> — Bu site gibi! DOM manipülasyonu az, animasyonlar CSS + Canvas ile yapılıyor.</li>
+            <li><strong>Landing page'ler</strong> — Tek sayfalık tanıtım siteleri için 45KB'lık React bundle gereksiz.</li>
+            <li><strong>Küçük widget'lar</strong> — Embed edilecek hafif bileşenler.</li>
+            <li><strong>Performans kritik uygulamalar</strong> — Her milisaniyenin önemli olduğu yerler.</li>
+        </ul>
+        <pre>// Vanilla JS ile basit bir toggle
+document.querySelector('.btn').addEventListener('click', () => &#123;
+    document.body.classList.toggle('dark-mode');
+&#125;);</pre>
+
+        <h3>React Ne Zaman Şart?</h3>
+        <p>React'in gücü karmaşık state yönetimi ve bileşen tekrarı gerektiren projelerde ortaya çıkar:</p>
+        <ul>
+            <li><strong>Dashboard'lar</strong> — Gerçek zamanlı veri, tablolar, grafikler.</li>
+            <li><strong>E-ticaret</strong> — Sepet, filtreleme, ödeme akışı gibi iç içe state'ler.</li>
+            <li><strong>SaaS uygulamaları</strong> — Çok sayfalı, rol bazlı, API yoğun projeler.</li>
+            <li><strong>Takım projeleri</strong> — Component-based mimari, ekip içi tutarlılığı artırır.</li>
+        </ul>
+
+        <h3>Karar Matrisi</h3>
+        <p>Projenize karar verirken şu sorulara cevap arayın:</p>
+        <ul>
+            <li>Sayfada kaç bağımsız state var? → <strong>3'ten azsa:</strong> Vanilla yeterli.</li>
+            <li>Bileşen tekrarı var mı? → <strong>Evet:</strong> React mantıklı.</li>
+            <li>SEO kritik mi? → <strong>Evet:</strong> Next.js veya SSG düşünün.</li>
+            <li>Bundle boyutu önemli mi? → <strong>Evet:</strong> Vanilla veya Preact.</li>
+        </ul>
+
+        <h3>Sonuç</h3>
+        <p>Doğru araç, projeye göre değişir. <strong>Bu portfolyo sitesi saf JavaScript ile yazıldı</strong> — particle engine, X-ray efekti, 3D kartlar, tüm animasyonlar framework'süz. Sonuç: 0 dependency, anında yükleme, tam kontrol.</p></Fragment>
+  <Fragment slot="en"><h3>Introduction</h3>
+        <p>In the modern web world, choosing a framework is one of the most critical decisions that shapes a project's future. Adding React to every project has become a reflex, but <strong>is it always the right choice?</strong></p>
+
+        <h3>When Does Vanilla JS Shine?</h3>
+        <p>In certain scenarios, pure JavaScript outperforms frameworks significantly:</p>
+        <ul>
+            <li><strong>Static portfolio sites</strong> — Like this one! Minimal DOM manipulation, animations via CSS + Canvas.</li>
+            <li><strong>Landing pages</strong> — A 45KB React bundle is overkill for single-page promos.</li>
+            <li><strong>Small widgets</strong> — Lightweight embeddable components.</li>
+            <li><strong>Performance-critical apps</strong> — Where every millisecond counts.</li>
+        </ul>
+        <pre>// Simple toggle with Vanilla JS
+document.querySelector('.btn').addEventListener('click', () => &#123;
+    document.body.classList.toggle('dark-mode');
+&#125;);</pre>
+
+        <h3>When Is React Essential?</h3>
+        <p>React's power emerges in projects requiring complex state management and component reuse:</p>
+        <ul>
+            <li><strong>Dashboards</strong> — Real-time data, tables, charts.</li>
+            <li><strong>E-commerce</strong> — Cart, filtering, payment flows with nested states.</li>
+            <li><strong>SaaS applications</strong> — Multi-page, role-based, API-heavy projects.</li>
+            <li><strong>Team projects</strong> — Component-based architecture ensures team consistency.</li>
+        </ul>
+
+        <h3>Decision Matrix</h3>
+        <p>Ask these questions when deciding:</p>
+        <ul>
+            <li>How many independent states on the page? → <strong>Less than 3:</strong> Vanilla is enough.</li>
+            <li>Component reuse needed? → <strong>Yes:</strong> React makes sense.</li>
+            <li>Is SEO critical? → <strong>Yes:</strong> Consider Next.js or SSG.</li>
+            <li>Does bundle size matter? → <strong>Yes:</strong> Vanilla or Preact.</li>
+        </ul>
+
+        <h3>Conclusion</h3>
+        <p>The right tool depends on the project. <strong>This portfolio was built with pure JavaScript</strong> — particle engine, X-ray effect, 3D cards, all animations without any framework. Result: 0 dependencies, instant loading, full control.</p></Fragment>
+</BlogYazisi>
