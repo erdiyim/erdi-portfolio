@@ -8,7 +8,10 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 // LENIS SMOOTH SCROLL
 // ==========================================
 let lenis;
-if (typeof Lenis !== 'undefined') {
+// Dokunmatik ekranda Lenis kaydırmayı yumuşatmıyor (syncTouch kapalı) ama her karede
+// rAF döngüsü ve zorunlu yeniden düzenleme (forced reflow) maliyeti çıkarıyordu: orada başlatma.
+const dokunmatik = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+if (typeof Lenis !== 'undefined' && !dokunmatik) {
     lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

@@ -6,8 +6,8 @@
     "prepare": "git config core.hooksPath .githooks",
     "minify": "npm run minify:js && npm run minify:css",
     "minify:js": "terser app.js -o app.min.js --compress --mangle",
-    "minify:css": "csso style.css -o style.min.css",
-    "minify:check": "npm run minify && git diff --exit-code -- app.min.js style.min.css",
+    "minify:css": "csso style.css -o style.min.css && node tools/kritik-css.js",
+    "minify:check": "npm run minify && git diff --exit-code -- app.min.js style.min.css index.html",
     "start": "serve -l 3000 --no-clipboard ."
   },
   "devDependencies": {

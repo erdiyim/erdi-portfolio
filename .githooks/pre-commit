@@ -15,5 +15,5 @@ if [ "$degisti" = 1 ]; then
         echo "pre-commit: minify başarısız, commit durduruldu." >&2
         exit 1
     }
-    git add app.min.js style.min.css
+    git add app.min.js style.min.css index.html
 fi

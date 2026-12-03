@@ -273,16 +273,18 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 
 /* Katman 1: LetterGlitch — portre silüetine maskelenmiş */
 /* Mobilde glitch motoru çalışmıyor (app.js): boş tuvali hiç çizdirme, LCP adayı olmasın */
-@media (max-width: 767px) { .glitch-katman { display: none; } }
+@media (max-width: 767px) {
+    .glitch-katman { display: none; }
+}
 .glitch-katman {
     position: absolute; top: 0; left: 0;
     width: 100%; height: 100%;
     z-index: 1; pointer-events: none;
-    -webkit-mask-image: url('erdi-portrait.webp');
+    -webkit-mask-image: url('erdi-portrait-1000.webp');
     -webkit-mask-size: contain;
     -webkit-mask-position: bottom center;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url('erdi-portrait.webp');
+    mask-image: url('erdi-portrait-1000.webp');
     mask-size: contain;
     mask-position: bottom center;
     mask-repeat: no-repeat;
@@ -301,11 +303,11 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
         rgba(0, 0, 0, 0.08) 4px
     );
     mix-blend-mode: overlay;
-    -webkit-mask-image: url('erdi-portrait.webp');
+    -webkit-mask-image: url('erdi-portrait-1000.webp');
     -webkit-mask-size: contain;
     -webkit-mask-position: bottom center;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url('erdi-portrait.webp');
+    mask-image: url('erdi-portrait-1000.webp');
     mask-size: contain;
     mask-position: bottom center;
     mask-repeat: no-repeat;
@@ -318,15 +320,17 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
     z-index: 4; pointer-events: none;
     background: rgba(0, 255, 204, 0.02);
     animation: crtFlicker 0.15s infinite alternate;
-    -webkit-mask-image: url('erdi-portrait.webp');
+    -webkit-mask-image: url('erdi-portrait-1000.webp');
     -webkit-mask-size: contain;
     -webkit-mask-position: bottom center;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url('erdi-portrait.webp');
+    mask-image: url('erdi-portrait-1000.webp');
     mask-size: contain;
     mask-position: bottom center;
     mask-repeat: no-repeat;
 }
+/* Mobilde maskeler de <img>'in seçtiği küçük portreyi kullanır: tek indirme */
+@media (max-width: 767px) { .crt-overlay, .crt-flicker { -webkit-mask-image: url('erdi-portrait-600.webp'); mask-image: url('erdi-portrait-600.webp'); } }
 @keyframes crtFlicker {
     0% { opacity: 0.5; }
     25% { opacity: 0.9; }
@@ -416,6 +420,22 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .anim.gorunur {
     opacity: 1;
     transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Hero: JS'i beklemeden, ilk boyamada görünür (LCP). Giriş efekti saf CSS;
+   opaklık 0'dan başlamaz, böylece tarayıcı metni ilk karede LCP olarak sayar. */
+#ana-ekran .anim { opacity: 1; transform: none; transition: none; will-change: auto; animation: heroGir 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+#ana-ekran .anim[data-anim="fade-up"] { animation-name: heroGirYukari; }
+#ana-ekran .anim[data-delay="1"] { animation-delay: 0.08s; }
+#ana-ekran .anim[data-delay="2"] { animation-delay: 0.16s; }
+#ana-ekran .anim[data-delay="3"] { animation-delay: 0.24s; }
+#ana-ekran .anim[data-delay="4"] { animation-delay: 0.32s; }
+#ana-ekran .hero-baslik.anim { animation: heroGir 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards, heroGlitch 6s 1s infinite; }
+@keyframes heroGir { from { opacity: 0.35; transform: translateX(40px); } }
+@keyframes heroGirYukari { from { opacity: 0.35; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) {
+    #ana-ekran .anim { animation: none; }
+    #ana-ekran .hero-baslik.anim { animation: heroGlitch 6s infinite; }
 }
 
 /* ========================================= */
