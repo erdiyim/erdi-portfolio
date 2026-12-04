@@ -263,10 +263,8 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         ];
     }
 
-    function initGrid() {
-        const parent = canvas.parentElement;
-        const w = parent.offsetWidth;
-        const h = parent.offsetHeight;
+    // Boyut ResizeObserver'dan gelir (aşağıda): offsetWidth okumak düzeni erkenden hesaplatıyordu.
+    function initGrid(w, h) {
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         canvas.style.width = w + 'px';
@@ -306,7 +304,7 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         const w = canvas.width / dpr;
         const h = canvas.height / dpr;
         // Siyah arka plan (harfler net görünsün)
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--renk-glitch-bg').trim() || '#16161a';
+        ctx.fillStyle = zeminRengi;
         ctx.fillRect(0, 0, w, h);
         ctx.font = `${CHAR_H - 4}px 'JetBrains Mono', 'Courier New', monospace`;
         ctx.textBaseline = 'top';
@@ -333,16 +331,24 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         ctx.fillRect(0, 0, w, h);
     }
 
+    // Zemin rengi her karede getComputedStyle ile okunmasın: önbellekte, tema değişince yenilenir.
+    let zeminRengi = '#16161a';
+    function zeminOku() {
+        zeminRengi = getComputedStyle(document.documentElement).getPropertyValue('--renk-glitch-bg').trim() || '#16161a';
+    }
+    zeminOku();
+    new MutationObserver(zeminOku).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // Görünürlük IntersectionObserver'dan: her karede getBoundingClientRect okumuyoruz.
+    let gorunur = false;
+    new IntersectionObserver((girdiler) => { gorunur = girdiler[0].isIntersecting; }).observe(canvas);
+
     let lastGlitchTime = 0;
-    const glitchCanvas = document.getElementById('glitchTuvali');
     function animate(timestamp) {
         animId = requestAnimationFrame(animate);
 
-        // Viewport dışındaysa render atla
-        if (glitchCanvas) {
-            const rect = glitchCanvas.getBoundingClientRect();
-            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-        }
+        // Henüz ölçülmediyse ya da viewport dışındaysa render atla
+        if (!grid || !gorunur) return;
 
         if (timestamp - lastGlitchTime >= GLITCH_SPEED) {
             updateGlitch();
@@ -351,16 +357,17 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         renderGrid();
     }
 
-    initGrid();
-    requestAnimationFrame(animate);
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
+    // İlk ölçüm hemen, sonraki boyut değişiklikleri 200 ms bekletilerek (ızgara her seferinde yeniden kuruluyor)
+    let resizeTimer, ilkOlcum = true;
+    new ResizeObserver((girdiler) => {
+        const kutu = girdiler[0].borderBoxSize[0];
+        const w = Math.round(kutu.inlineSize), h = Math.round(kutu.blockSize);
+        if (!w || !h) return;
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            initGrid();
-        }, 200);
-    });
+        if (ilkOlcum) { ilkOlcum = false; initGrid(w, h); return; }
+        resizeTimer = setTimeout(() => initGrid(w, h), 200);
+    }).observe(canvas.parentElement);
+    requestAnimationFrame(animate);
 });
 
 // ==========================================
@@ -1568,18 +1575,25 @@ function konfetiFirlat() {
     const ray = document.getElementById('hizmetRay');
     const ilerleme = document.getElementById('hizmetIlerleme');
     if (!bolum || !ray) return;
-    let fazla = 0;
+    let fazla = 0;    // rayın taşan genişliği (px)
+    let bolumUst = 0; // bölümün sayfa başına uzaklığı (px)
 
+    // Ölçüm ResizeObserver geri çağrısında yapılır: o anda düzen zaten hesaplanmış olur,
+    // böylece ölçmek için tarayıcıya erkenden düzen hesaplatmayız. Önce oku, sonra yaz.
     function olc() {
         if (matchMedia('(max-width: 768px)').matches) { bolum.style.height = ''; ray.style.transform = ''; fazla = 0; return; }
-        fazla = Math.max(0, ray.scrollWidth - ray.clientWidth);
-        bolum.style.height = (window.innerHeight + fazla) + 'px';
-        guncelle();
+        const y = window.scrollY;
+        const yeniFazla = Math.max(0, ray.scrollWidth - ray.clientWidth);
+        bolumUst = bolum.getBoundingClientRect().top + y;
+        fazla = yeniFazla;
+        const yukseklik = (window.innerHeight + fazla) + 'px';
+        if (bolum.style.height !== yukseklik) bolum.style.height = yukseklik;
+        guncelle(y);
     }
-    function guncelle() {
+    function guncelle(y = window.scrollY) {
         if (!fazla) return;
-        const toplam = bolum.offsetHeight - window.innerHeight;
-        const p = Math.max(0, Math.min(1, -bolum.getBoundingClientRect().top / toplam));
+        // Bölüm yüksekliği innerHeight + fazla (padding yok), yani kaydırılacak mesafe tam olarak "fazla"
+        const p = Math.max(0, Math.min(1, (y - bolumUst) / fazla));
         ray.style.transform = `translate3d(${(-p * fazla).toFixed(1)}px, 0, 0)`;
         if (ilerleme) ilerleme.style.setProperty('--ilerleme', p.toFixed(3));
     }
@@ -1590,9 +1604,11 @@ function konfetiFirlat() {
         requestAnimationFrame(() => { bekliyor = false; guncelle(); });
     }, { passive: true });
     window.addEventListener('resize', olc);
-    window.addEventListener('load', olc);
-    if (document.fonts) document.fonts.ready.then(olc);
-    olc();
+    // body: üstteki içerik (fontlar, görseller) yükseklik değiştirirse bölümün konumu kayar; ray: genişlik.
+    // İlk gözlem de ilk düzenden sonra gelir; açılıştaki ölçüm buradan yapılır.
+    const gozlemci = new ResizeObserver(olc);
+    gozlemci.observe(document.body);
+    gozlemci.observe(ray);
 })();
 
 // ==========================================
