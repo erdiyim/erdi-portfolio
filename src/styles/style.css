@@ -223,18 +223,22 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .hero-ust-etiket { font-family: var(--font-kod); font-size: 0.9rem; color: var(--renk-vurgu-metin); margin-bottom: 16px; }
 .hero-baslik {
     font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 900; line-height: 0.95; letter-spacing: -3px; margin-bottom: 20px;
-    position: relative; isolation: isolate;
+    position: relative;
+}
+/* Glitch iç span'de: h1'deki giriş animasyonu (heroGir) da transform kullandığından, ikisi aynı öğede olunca
+   tarayıcı hiçbirini GPU'da (compositor) çalıştırmıyordu. Mor/yeşil kenarlar text-shadow yerine metnin iki
+   kopyasıyla (data-glitch) çiziliyor; katmanlar yalnızca opacity + transform değiştiriyor.
+   content'teki / "" ekran okuyucunun başlığı iki kez okumasını engeller. */
+.hero-glitch {
+    display: inline-block; position: relative; isolation: isolate;
     animation: heroGlitch 6s infinite;
 }
-/* Glitch'in mor/yeşil kenarları text-shadow yerine metnin iki kopyasıyla (data-glitch) çiziliyor:
-   text-shadow animasyonu GPU'da (compositor) çalışamıyordu, bu katmanlar yalnızca opacity + transform değiştiriyor.
-   content'teki / "" ekran okuyucunun başlığı iki kez okumasını engeller. */
-.hero-baslik::before, .hero-baslik::after {
+.hero-glitch::before, .hero-glitch::after {
     content: attr(data-glitch); content: attr(data-glitch) / "";
     position: absolute; inset: 0; z-index: -1; white-space: pre-line; pointer-events: none; opacity: 0;
 }
-.hero-baslik::before { color: #7f5af0; animation: heroGlitchMor 6s infinite; }
-.hero-baslik::after { color: #2cb67d; animation: heroGlitchYesil 6s infinite; }
+.hero-glitch::before { color: #7f5af0; animation: heroGlitchMor 6s infinite; }
+.hero-glitch::after { color: #2cb67d; animation: heroGlitchYesil 6s infinite; }
 @keyframes heroGlitchMor {
     0%, 92%, 96%, 99%, 100% { opacity: 0; transform: translateX(0); }
     93% { opacity: 1; transform: translateX(-2px); }
@@ -455,14 +459,12 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 #ana-ekran .anim[data-delay="2"] { animation-delay: 0.16s; }
 #ana-ekran .anim[data-delay="3"] { animation-delay: 0.24s; }
 #ana-ekran .anim[data-delay="4"] { animation-delay: 0.32s; }
-#ana-ekran .hero-baslik.anim { animation: heroGir 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards, heroGlitch 6s 1s infinite; }
-#ana-ekran .hero-baslik.anim::before, #ana-ekran .hero-baslik.anim::after { animation-delay: 1s; }
+#ana-ekran .hero-glitch, #ana-ekran .hero-glitch::before, #ana-ekran .hero-glitch::after { animation-delay: 1s; }
 @keyframes heroGir { from { opacity: 0.35; transform: translateX(40px); } }
 @keyframes heroGirYukari { from { opacity: 0.35; transform: translateY(30px); } }
 @media (prefers-reduced-motion: reduce) {
     #ana-ekran .anim { animation: none; }
-    #ana-ekran .hero-baslik.anim { animation: heroGlitch 6s infinite; }
-    #ana-ekran .hero-baslik.anim::before, #ana-ekran .hero-baslik.anim::after { animation-delay: 0s; }
+    #ana-ekran .hero-glitch, #ana-ekran .hero-glitch::before, #ana-ekran .hero-glitch::after { animation-delay: 0s; }
 }
 
 /* ========================================= */
