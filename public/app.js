@@ -241,7 +241,7 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
     // Arka plan parçacıklarıyla aynı hue'yu kullanarak renk üret
     function randomColor() {
         // window.hue parçacık motorundan gelecek
-        const currentHue = (window._particleHue || 170) % 360;
+        const currentHue = (window._particleHue || 255) % 360;
         const variants = [
             [currentHue, 100, 60],    // ana renk
             [currentHue, 80, 50],     // koyu
@@ -306,7 +306,7 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         const w = canvas.width / dpr;
         const h = canvas.height / dpr;
         // Siyah arka plan (harfler net görünsün)
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--renk-glitch-bg').trim() || '#050505';
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--renk-glitch-bg').trim() || '#16161a';
         ctx.fillRect(0, 0, w, h);
         ctx.font = `${CHAR_H - 4}px 'JetBrains Mono', 'Courier New', monospace`;
         ctx.textBaseline = 'top';
@@ -499,7 +499,8 @@ let fare = { x: null, y: null };
 window.addEventListener('mousemove', (e) => { fare.x = e.x; fare.y = e.y; });
 window.addEventListener('mouseout', () => { fare.x = undefined; fare.y = undefined; });
 
-let hue = 170;
+let hue = 255; // palet moru (#7f5af0 ≈ hsl 255)
+let hueFaz = 0;
 window._particleHue = hue;
 const parcaciklar = [];
 const PARCACIK_YOGUNLUK = 18000;
@@ -553,7 +554,7 @@ let _hueFrame = 0;
 function render() {
     requestAnimationFrame(render);
     c.clearRect(0, 0, tuval.width, tuval.height);
-    hue += 0.12;
+    hueFaz += 0.004; hue = 255 + 15 * Math.sin(hueFaz);
     window._particleHue = hue;
     // CSS custom property'yi her 5 frame'de güncelle (repaint azalt)
     if (++_hueFrame % 5 === 0) {
@@ -1418,7 +1419,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
 // 17. KONFETİ EFEKTİ (FORM BAŞARI)
 // ==========================================
 function konfetiFirlat() {
-    const renkler = ['#00ffcc', '#00b894', '#fff', '#ffd700', '#ff6b6b', '#a29bfe', '#fd79a8'];
+    const renkler = ['#7f5af0', '#2cb67d', '#fff', '#ffd700', '#ff6b6b', '#a29bfe', '#fd79a8'];
     const PARCA_SAYISI = 50;
 
     for (let i = 0; i < PARCA_SAYISI; i++) {
@@ -1467,7 +1468,7 @@ function konfetiFirlat() {
         const chars = 'アイウエオカキクケコサシスセソタチツテト01';
         for (let i = 0; i < 40; i++) {
             const col = document.createElement('div');
-            col.style.cssText = `position:absolute;top:-100%;left:${Math.random()*100}vw;font-family:var(--font-kod);font-size:${12+Math.random()*14}px;color:#00ffcc;opacity:${0.3+Math.random()*0.5};writing-mode:vertical-rl;animation:matrixFall ${2+Math.random()*3}s linear ${Math.random()*2}s forwards;white-space:nowrap;`;
+            col.style.cssText = `position:absolute;top:-100%;left:${Math.random()*100}vw;font-family:var(--font-kod);font-size:${12+Math.random()*14}px;color:#2cb67d;opacity:${0.3+Math.random()*0.5};writing-mode:vertical-rl;animation:matrixFall ${2+Math.random()*3}s linear ${Math.random()*2}s forwards;white-space:nowrap;`;
             let txt = '';
             for (let j = 0; j < 20; j++) txt += chars[Math.floor(Math.random()*chars.length)];
             col.textContent = txt;

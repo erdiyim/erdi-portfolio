@@ -14,20 +14,20 @@ import '../styles/fonts.css';
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            background: #050505; color: #fff; font-family: 'Inter', sans-serif;
+            background: #16161a; color: #fff; font-family: 'Inter', sans-serif;
             overflow: hidden;
         }
         .container { text-align: center; z-index: 1; padding: 20px; }
         .glitch-404 {
             font-size: clamp(6rem, 20vw, 12rem); font-weight: 900; letter-spacing: -5px;
-            background: linear-gradient(135deg, #00ffcc, #00b894);
+            background: linear-gradient(135deg, #7f5af0, #6246ea);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; position: relative;
             animation: glitchShake 3s infinite;
         }
         .glitch-404::before, .glitch-404::after {
             content: '404'; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #00ffcc, #00b894);
+            background: linear-gradient(135deg, #7f5af0, #6246ea);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .glitch-404::before { animation: glitchLeft 2s infinite; clip-path: inset(20% 0 40% 0); }
@@ -45,19 +45,19 @@ import '../styles/fonts.css';
             font-family: 'JetBrains Mono', monospace; font-size: 1rem;
             color: rgba(255,255,255,0.5); margin: 20px 0 10px;
         }
-        .message span { color: #00ffcc; }
+        .message span { color: #7f5af0; }
         .sub { color: rgba(255,255,255,0.35); font-size: 0.9rem; margin-bottom: 40px; }
         .back-btn {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 14px 32px; border-radius: 30px; font-weight: 600;
             font-family: 'Inter', sans-serif; font-size: 0.95rem;
-            background: #00ffcc; color: #050505; text-decoration: none;
+            background: #7f5af0; color: #fffffe; text-decoration: none;
             transition: all 0.3s ease;
         }
-        .back-btn:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,0.3); transform: translateY(-3px); }
+        .back-btn:hover { background: #fff; color: #16161a; box-shadow: 0 0 30px rgba(255,255,255,0.3); transform: translateY(-3px); }
         .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
         .particle {
-            position: absolute; width: 2px; height: 2px; background: #00ffcc; border-radius: 50%;
+            position: absolute; width: 2px; height: 2px; background: #7f5af0; border-radius: 50%;
             opacity: 0.3; animation: float 6s infinite ease-in-out;
         }
         @keyframes float {
