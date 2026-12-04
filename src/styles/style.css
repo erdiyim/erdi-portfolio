@@ -223,18 +223,40 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .hero-ust-etiket { font-family: var(--font-kod); font-size: 0.9rem; color: var(--renk-vurgu-metin); margin-bottom: 16px; }
 .hero-baslik {
     font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 900; line-height: 0.95; letter-spacing: -3px; margin-bottom: 20px;
-    position: relative;
+    position: relative; isolation: isolate;
     animation: heroGlitch 6s infinite;
 }
+/* Glitch'in mor/yeşil kenarları text-shadow yerine metnin iki kopyasıyla (data-glitch) çiziliyor:
+   text-shadow animasyonu GPU'da (compositor) çalışamıyordu, bu katmanlar yalnızca opacity + transform değiştiriyor.
+   content'teki / "" ekran okuyucunun başlığı iki kez okumasını engeller. */
+.hero-baslik::before, .hero-baslik::after {
+    content: attr(data-glitch); content: attr(data-glitch) / "";
+    position: absolute; inset: 0; z-index: -1; white-space: pre-line; pointer-events: none; opacity: 0;
+}
+.hero-baslik::before { color: #7f5af0; animation: heroGlitchMor 6s infinite; }
+.hero-baslik::after { color: #2cb67d; animation: heroGlitchYesil 6s infinite; }
+@keyframes heroGlitchMor {
+    0%, 92%, 96%, 99%, 100% { opacity: 0; transform: translateX(0); }
+    93% { opacity: 1; transform: translateX(-2px); }
+    94% { opacity: 1; transform: translateX(2px); }
+    95% { opacity: 1; transform: translateX(-1px); }
+    97% { opacity: 1; transform: translateX(1px); }
+    98% { opacity: 1; transform: translateX(-2px); }
+}
+@keyframes heroGlitchYesil {
+    0%, 92%, 96%, 99%, 100% { opacity: 0; transform: translateX(0); }
+    93% { opacity: 1; transform: translateX(2px); }
+    94% { opacity: 1; transform: translateX(-2px); }
+    95% { opacity: 1; transform: translateX(1px); }
+    97% { opacity: 1; transform: translateX(-1px); }
+    98% { opacity: 1; transform: translateX(2px); }
+}
 @keyframes heroGlitch {
-    0%, 92%, 100% { text-shadow: none; transform: translate(0); }
-    93% { text-shadow: -2px 0 #7f5af0, 2px 0 #2cb67d; transform: translate(-1px, 1px); }
-    94% { text-shadow: 2px 0 #7f5af0, -2px 0 #2cb67d; transform: translate(1px, -1px); }
-    95% { text-shadow: -1px 0 #7f5af0, 1px 0 #2cb67d; transform: translate(0); }
-    96% { text-shadow: none; transform: translate(0); }
-    97% { text-shadow: 1px 0 #7f5af0, -1px 0 #2cb67d; transform: translate(2px, 0); }
-    98% { text-shadow: -2px 0 #7f5af0, 2px 0 #2cb67d; transform: translate(-2px, 1px); }
-    99% { text-shadow: none; transform: translate(0); }
+    0%, 92%, 95%, 96%, 99%, 100% { transform: translate(0); }
+    93% { transform: translate(-1px, 1px); }
+    94% { transform: translate(1px, -1px); }
+    97% { transform: translate(2px, 0); }
+    98% { transform: translate(-2px, 1px); }
 }
 .hero-slogan { font-size: 1.15rem; line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 34em; margin-bottom: 35px; }
 
@@ -434,11 +456,13 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 #ana-ekran .anim[data-delay="3"] { animation-delay: 0.24s; }
 #ana-ekran .anim[data-delay="4"] { animation-delay: 0.32s; }
 #ana-ekran .hero-baslik.anim { animation: heroGir 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards, heroGlitch 6s 1s infinite; }
+#ana-ekran .hero-baslik.anim::before, #ana-ekran .hero-baslik.anim::after { animation-delay: 1s; }
 @keyframes heroGir { from { opacity: 0.35; transform: translateX(40px); } }
 @keyframes heroGirYukari { from { opacity: 0.35; transform: translateY(30px); } }
 @media (prefers-reduced-motion: reduce) {
     #ana-ekran .anim { animation: none; }
     #ana-ekran .hero-baslik.anim { animation: heroGlitch 6s infinite; }
+    #ana-ekran .hero-baslik.anim::before, #ana-ekran .hero-baslik.anim::after { animation-delay: 0s; }
 }
 
 /* ========================================= */
