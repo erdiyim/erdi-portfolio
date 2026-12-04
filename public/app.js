@@ -204,8 +204,8 @@ setTimeout(() => {
 // Lazy: boot bitene kadar başlamaz
 window._agirMotorlar = window._agirMotorlar || [];
 window._agirMotorlar.push(function glitchMotorBaslat() {
-    // Mobilde glitch motorunu devre dışı bırak (performans)
-    if (window.innerWidth < 768) return;
+    // Mobilde glitch motorunu devre dışı bırak (performans). matchMedia, innerWidth'in aksine düzen hesaplatmaz.
+    if (matchMedia('(max-width: 767.98px)').matches) return;
     const canvas = document.getElementById('glitchTuvali');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -489,7 +489,7 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
 // Lazy: boot bitene kadar başlamaz
 window._agirMotorlar.push(function parcacikMotorBaslat() {
 // Mobilde parçacık motorunu devre dışı bırak (performans)
-if (window.innerWidth < 768) return;
+if (matchMedia('(max-width: 767.98px)').matches) return;
 const tuval = document.getElementById('tuval');
 const c = tuval.getContext('2d');
 tuval.width = window.innerWidth;
@@ -1387,6 +1387,8 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
 (() => {
     const bar = document.getElementById('scrollIlerleme');
     if (!bar) return;
+    // CSS scroll-driven animasyonu varsa çubuğu CSS yönetiyor (style.css → ilerlemeDoldur)
+    if (window.CSS && CSS.supports('animation-timeline: scroll()')) return;
 
     function guncelle() {
         const scrollTop = window.scrollY;
@@ -1396,7 +1398,9 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
     }
 
     window.addEventListener('scroll', guncelle, { passive: true });
-    guncelle();
+    // Açılışta hemen ölçmüyoruz (scrollHeight okuması tüm sayfanın düzenini erkenden hesaplatıyordu);
+    // sayfa kaydırılmış açılırsa (yenileme) load'dan sonra bir kez güncelle.
+    window.addEventListener('load', () => requestAnimationFrame(guncelle));
 })();
 
 // ==========================================
@@ -1567,7 +1571,7 @@ function konfetiFirlat() {
     let fazla = 0;
 
     function olc() {
-        if (window.innerWidth <= 768) { bolum.style.height = ''; ray.style.transform = ''; fazla = 0; return; }
+        if (matchMedia('(max-width: 768px)').matches) { bolum.style.height = ''; ray.style.transform = ''; fazla = 0; return; }
         fazla = Math.max(0, ray.scrollWidth - ray.clientWidth);
         bolum.style.height = (window.innerHeight + fazla) + 'px';
         guncelle();
