@@ -5,8 +5,17 @@
     <link>https://www.erdiocal.com/</link>
     <description>Erdi Öcal'ın web geliştirme, frontend, backend ve DevOps üzerine teknik yazıları.</description>
     <language>tr</language>
-    <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0300</lastBuildDate>
     <atom:link href="https://www.erdiocal.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Statik HTML'den Astro'ya: Portfolyoyu Bozmadan Taşımak</title>
+      <link>https://www.erdiocal.com/blog/astro-gecisi/</link>
+      <description>Elle yazılmış HTML sayfalarından ve yardımcı betiklerden oluşan portfolyomu, görünümü bozmadan Astro'ya nasıl taşıdım: bileşenler, ortak layout, veriden üretilen sayfalar ve derleme ayarları.</description>
+      <category>Frontend</category>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0300</pubDate>
+      <guid>https://www.erdiocal.com/blog/astro-gecisi</guid>
+    </item>
 
     <item>
       <title>React vs Vanilla JS: Ne Zaman Hangisi?</title>

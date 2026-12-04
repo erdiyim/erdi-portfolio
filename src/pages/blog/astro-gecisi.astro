@@ -1,0 +1,170 @@
+---
+import BlogYazisi from '../../layouts/BlogYazisi.astro';
+
+// Kod örnekleri: süslü parantezler şablonda ifade sayılmasın diye set:text ile basılıyor.
+const kodKlasor = `src/
+├─ pages/
+│  ├─ index.astro          → /
+│  ├─ blog/vercel-deploy.astro → /blog/vercel-deploy/
+│  └─ projeler/[slug].astro → /projeler/<slug>/
+├─ components/ana/         → Hero, Hakkimda, Projeler… (13 bileşen)
+├─ layouts/BlogYazisi.astro
+└─ data/vakalar.js
+public/                    → fontlar, görseller, app.js (olduğu gibi kopyalanır)`;
+
+const kodSlug = `---
+import { VAKALAR } from '../../data/vakalar.js';
+
+export function getStaticPaths() {
+  return VAKALAR.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+---
+<h1>{v.baslik}</h1>`;
+
+const kodConfig = `export default defineConfig({
+  site: 'https://www.erdiocal.com',
+  build: {
+    // Tüm CSS <head>'e gömülür: ayrı bir CSS isteği ilk çizimi bekletmez.
+    inlineStylesheets: 'always',
+  },
+  integrations: [appKucult],
+});`;
+
+const kodHook = `const appKucult = {
+  name: 'app-js-kucult',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const yol = new URL('app.js', dir);
+      const { code } = await minify(await readFile(yol, 'utf8'));
+      await writeFile(yol, code);
+    },
+  },
+};`;
+
+const kodVercel = `{
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}`;
+
+const kodConfigEn = kodConfig.replace(
+  "// Tüm CSS <head>'e gömülür: ayrı bir CSS isteği ilk çizimi bekletmez.",
+  "// All CSS is inlined into <head>: no separate CSS request blocks first paint.",
+);
+---
+<BlogYazisi
+  slug="astro-gecisi"
+  aciklama="Elle yazılmış HTML sayfalarından ve yardımcı betiklerden oluşan portfolyomu, görünümü bozmadan Astro'ya nasıl taşıdım: bileşenler, ortak layout, veriden üretilen sayfalar ve derleme ayarları."
+  yayin="2026-12-04"
+  anahtar="Astro, Statik Site, Performans, Vercel"
+  tr={{ kategori: "Frontend", tarih: "Aralık 2026", baslik: "Statik HTML'den Astro'ya: Portfolyoyu Bozmadan Taşımak", etiketler: ["Astro","Statik Site","Performans"] }}
+  en={{ kategori: "Frontend", tarih: "December 2026", baslik: "From Static HTML to Astro: Migrating a Portfolio Without Breaking It", etiketler: ["Astro","Static Site","Performance"] }}
+>
+  <Fragment slot="tr"><h3>Neden taşıdım?</h3>
+        <p>Bu site uzun süre düz HTML, CSS ve JS'ten oluştu. Framework yoktu, derleme adımı yoktu; bir dosyayı değiştirip push'luyordum. Küçük bir site için bu gayet iyiydi. Ama site büyüdükçe <strong>tekrar eden kod</strong> ve onu idare etmek için yazdığım <strong>yardımcı betikler</strong> çoğaldı:</p>
+        <ul>
+            <li>Ana sayfa tek bir 600+ satırlık <code>index.html</code> dosyasıydı.</li>
+            <li>Üç blog yazısının her biri 230 satır civarındaydı ve bunun büyük kısmı aynı <code>&lt;head&gt;</code>, aynı menü, aynı stil bloğuydu.</li>
+            <li>Proje vaka sayfalarını bir veri dosyasından üreten kendi betiğim (<code>vaka-sayfalari.js</code>) vardı.</li>
+            <li>Kritik CSS'i sayfaya gömen başka bir betik (<code>kritik-css.js</code>), küçültülmüş <code>style.min.css</code> ve <code>app.min.js</code> dosyaları, bunların unutulmamasını sağlayan bir pre-commit hook…</li>
+        </ul>
+        <p>Yani elimde aslında kendi yazdığım, yarım bir statik site üreticisi vardı. Bu işi zaten iyi yapan bir aracı kullanmanın zamanı gelmişti.</p>
+
+        <h3>Neden Astro?</h3>
+        <p><a href="/blog/react-vs-vanilla/">React vs Vanilla JS</a> yazısında da söylediğim gibi, bu sitenin bir SPA olmasına gerek yok. Astro tam bu noktada iyi: bileşenlerle, layout'larla ve verilerle çalışıyorsun ama çıktı <strong>sıfır JavaScript'li düz HTML</strong>. Tarayıcıya giden JS, sadece benim bilerek eklediğim JS oluyor.</p>
+        <p>Bir de şu var: <code>.astro</code> dosyası neredeyse HTML. Mevcut sayfaları kopyalayıp yapıştırınca büyük oranda çalışıyorlar, sonra parça parça bileşenlere bölebiliyorsun. Taşıma işini adım adım yapabilmek için bu önemliydi.</p>
+
+        <h3>Yeni klasör yapısı</h3>
+        <pre set:text={kodKlasor}></pre>
+        <p>Astro'da <code>src/pages</code> altındaki her dosya bir adres oluyor. Görseller, fontlar ve dokunulmadan servis edilmesi gereken betikler <code>public/</code> klasörüne taşındı; bunlar derlemede olduğu gibi <code>dist/</code>'e kopyalanıyor. Eski adreslerin hepsi aynı kaldı, bu yüzden Google'daki ve paylaşılmış bağlantıların hiçbiri kırılmadı.</p>
+
+        <h3>1. Ana sayfayı bileşenlere bölmek</h3>
+        <p>Dev <code>index.html</code>'i bölüm bölüm ayırdım: <code>Hero</code>, <code>Hakkimda</code>, <code>Yetenekler</code>, <code>Projeler</code>, <code>Iletisim</code> ve diğerleri, toplam 13 bileşen. Burada kural basitti: <strong>önce birebir taşı, sonra iyileştir.</strong> Her bileşen eski HTML'in ilgili kısmının aynısı. Böylece bir şey bozulursa sorunun taşımada mı yoksa yeni kodda mı olduğunu hemen anlayabiliyordum.</p>
+
+        <h3>2. Blog yazıları için ortak layout</h3>
+        <p>Bu yazı da dahil her blog yazısı artık tek bir <code>BlogYazisi</code> layout'unu kullanıyor. Sayfa sadece başlığı, tarihi, etiketleri ve içeriği veriyor; <code>&lt;head&gt;</code>, Open Graph etiketleri, JSON-LD, menü, TR/EN dil düğmesi ve stil layout'ta. İki dil için iki <strong>slot</strong> var: <code>slot="tr"</code> ve <code>slot="en"</code>.</p>
+        <p>Sonuç: 230 satırlık yazı sayfaları, neredeyse sadece yazının kendisinden oluşuyor. Yeni yazı eklemek artık bir dosya oluşturmak demek.</p>
+
+        <h3>3. Vaka sayfalarını veriden üretmek</h3>
+        <p>Eskiden kendi betiğimle yaptığım işi Astro'nun dinamik yolları hallediyor. Proje bilgileri <code>src/data/vakalar.js</code>'te duruyor ve tek bir <code>[slug].astro</code> dosyası her proje için ayrı bir sayfa üretiyor:</p>
+        <pre set:text={kodSlug}></pre>
+        <p><code>getStaticPaths</code> derleme sırasında çalışıyor, yani bu sayfalar da sunucuya düz HTML olarak gidiyor. Yeni bir proje eklemek için veri dosyasına bir kayıt eklemek yetiyor.</p>
+
+        <h3>4. Performans ayarlarını korumak</h3>
+        <p>Geçişten önce mobil LCP üzerine epey uğraşmıştım: kritik CSS'i sayfaya gömmek, fontları kendi sunucumdan vermek, portre için <code>srcset</code>. Geçişte bunları kaybetmek istemiyordum. İyi haber: eski betiklerimin yaptığı işin çoğunu Astro tek bir ayarla yapıyor.</p>
+        <pre set:text={kodConfig}></pre>
+        <p><code>inlineStylesheets: 'always'</code> ile CSS derlemede küçültülüp doğrudan sayfaya gömülüyor. <code>kritik-css.js</code> ve <code>style.min.css</code> bu sayede tamamen gitti.</p>
+        <p>Tek eksik <code>app.js</code> idi. Bu dosya modül olmayan klasik bir betik ve <code>public/</code>'te durduğu için Vite ona dokunmuyor. Bunun için derleme bittiğinde çalışan küçük bir entegrasyon yazdım:</p>
+        <pre set:text={kodHook}></pre>
+        <p>Böylece <code>app.min.js</code> dosyası ve onu güncel tutmaya çalışan pre-commit hook da emekli oldu. Küçültme artık derlemenin bir parçası, unutulması mümkün değil.</p>
+
+        <h3>5. Vercel ve CI</h3>
+        <p><a href="/blog/vercel-deploy/">Vercel yazısında</a> statik site için framework olarak "Other" seçip build komutunu boş bırakmıştık. Artık bir derleme adımı olduğu için ayar değişti:</p>
+        <pre set:text={kodVercel}></pre>
+        <p>Lighthouse CI de artık önce <code>npm run build</code> çalıştırıp <code>dist/</code> klasörünü ölçüyor. Yani her push'ta kullanıcıya giden gerçek çıktı test ediliyor, kaynak dosyalar değil.</p>
+
+        <h3>Neler öğrendim?</h3>
+        <ul>
+            <li><strong>Önce birebir taşı.</strong> Taşıma ile iyileştirmeyi aynı anda yapmak, hatanın nereden geldiğini anlamayı zorlaştırıyor.</li>
+            <li><strong>Adresleri koru.</strong> Dosya yapısı değişse de çıktıdaki URL'ler aynı kalmalı.</li>
+            <li><strong>Kendi araçlarını yazıyorsan dur ve düşün.</strong> Yazdığım her yardımcı betik, aslında var olan bir aracın eksik bir kopyasıydı.</li>
+            <li><strong>Framework, JS demek değil.</strong> Astro ile geliştirici tarafında bileşen rahatlığı var ama kullanıcıya giden sayfa yine hafif, düz HTML.</li>
+        </ul>
+
+        <h3>Sonuç</h3>
+        <p>Site dışarıdan aynı görünüyor; amaç da buydu. Ama içeride dört yardımcı dosya ve bir git hook'u silindi, ana sayfa okunabilir parçalara bölündü ve yeni içerik eklemek çok daha kolay oldu. Okuduğun bu yazı da yeni yapıyla eklenen ilk yazı.</p></Fragment>
+  <Fragment slot="en"><h3>Why migrate?</h3>
+        <p>For a long time this site was plain HTML, CSS and JS. No framework, no build step; I edited a file and pushed. For a small site that was perfectly fine. But as the site grew, so did the <strong>duplicated code</strong> and the <strong>helper scripts</strong> I wrote to manage it:</p>
+        <ul>
+            <li>The home page was a single 600+ line <code>index.html</code>.</li>
+            <li>Each of the three blog posts was around 230 lines, most of it the same <code>&lt;head&gt;</code>, the same menu and the same style block.</li>
+            <li>I had my own script (<code>vaka-sayfalari.js</code>) that generated the project case-study pages from a data file.</li>
+            <li>Another script (<code>kritik-css.js</code>) inlined critical CSS, there were minified <code>style.min.css</code> and <code>app.min.js</code> files, and a pre-commit hook to make sure none of that was forgotten…</li>
+        </ul>
+        <p>In other words, I had built half of a static site generator myself. It was time to use a tool that already does this job well.</p>
+
+        <h3>Why Astro?</h3>
+        <p>As I said in the <a href="/blog/react-vs-vanilla/">React vs Vanilla JS</a> post, this site doesn't need to be an SPA. That's exactly where Astro shines: you work with components, layouts and data, but the output is <strong>plain HTML with zero JavaScript</strong>. The only JS that reaches the browser is the JS I deliberately add.</p>
+        <p>Also: an <code>.astro</code> file is almost HTML. Copy-paste an existing page and it mostly just works, then you split it into components piece by piece. That mattered, because I wanted to migrate step by step.</p>
+
+        <h3>The new folder structure</h3>
+        <pre set:text={kodKlasor}></pre>
+        <p>In Astro, every file under <code>src/pages</code> becomes a route. Images, fonts and scripts that must be served untouched moved to <code>public/</code>; they're copied to <code>dist/</code> as-is during the build. Every old URL stayed the same, so no link on Google or anywhere else broke.</p>
+
+        <h3>1. Splitting the home page into components</h3>
+        <p>I broke the giant <code>index.html</code> into sections: <code>Hero</code>, <code>Hakkimda</code> (About), <code>Yetenekler</code> (Skills), <code>Projeler</code> (Projects), <code>Iletisim</code> (Contact) and more, 13 components in total. The rule was simple: <strong>move it as-is first, improve it later.</strong> Each component is an exact copy of the matching part of the old HTML, so if something broke I knew right away whether the move or new code caused it.</p>
+
+        <h3>2. A shared layout for blog posts</h3>
+        <p>Every blog post, including this one, now uses a single <code>BlogYazisi</code> layout. The page only provides the title, date, tags and content; the <code>&lt;head&gt;</code>, Open Graph tags, JSON-LD, menu, TR/EN toggle and styles live in the layout. There are two <strong>slots</strong> for the two languages: <code>slot="tr"</code> and <code>slot="en"</code>.</p>
+        <p>The result: the 230-line post pages now consist almost entirely of the post itself. Adding a new post means creating one file.</p>
+
+        <h3>3. Generating case studies from data</h3>
+        <p>What my own script used to do is now handled by Astro's dynamic routes. Project data lives in <code>src/data/vakalar.js</code> and a single <code>[slug].astro</code> file produces a separate page for each project:</p>
+        <pre set:text={kodSlug}></pre>
+        <p><code>getStaticPaths</code> runs at build time, so these pages are also served as plain HTML. Adding a new project just means adding an entry to the data file.</p>
+
+        <h3>4. Keeping the performance work</h3>
+        <p>Before the migration I had put a lot of effort into mobile LCP: inlined critical CSS, self-hosted fonts, a <code>srcset</code> for the portrait. I didn't want to lose any of that. Good news: Astro does most of what my old scripts did with a single setting.</p>
+        <pre set:text={kodConfigEn}></pre>
+        <p>With <code>inlineStylesheets: 'always'</code>, CSS is minified at build time and inlined into the page. That made <code>kritik-css.js</code> and <code>style.min.css</code> unnecessary.</p>
+        <p>The one gap was <code>app.js</code>. It's a classic (non-module) script living in <code>public/</code>, so Vite never touches it. For that I wrote a small integration that runs when the build finishes:</p>
+        <pre set:text={kodHook}></pre>
+        <p>So <code>app.min.js</code> and the pre-commit hook that kept it up to date were retired too. Minifying is now part of the build and can't be forgotten.</p>
+
+        <h3>5. Vercel and CI</h3>
+        <p>In the <a href="/blog/vercel-deploy/">Vercel post</a> we picked "Other" as the framework and left the build command empty for a static site. Now that there's a build step, the settings changed:</p>
+        <pre set:text={kodVercel}></pre>
+        <p>Lighthouse CI also runs <code>npm run build</code> first and then measures the <code>dist/</code> folder. So every push tests the actual output users get, not the source files.</p>
+
+        <h3>What I learned</h3>
+        <ul>
+            <li><strong>Move as-is first.</strong> Migrating and improving at the same time makes it hard to tell where a bug came from.</li>
+            <li><strong>Keep the URLs.</strong> The file structure can change, but the URLs in the output must stay the same.</li>
+            <li><strong>If you're writing your own tooling, stop and think.</strong> Every helper script I wrote was really an incomplete copy of an existing tool.</li>
+            <li><strong>A framework doesn't mean JS.</strong> Astro gives me component comfort while developing, yet the page users get is still light, plain HTML.</li>
+        </ul>
+
+        <h3>Conclusion</h3>
+        <p>From the outside the site looks the same, and that was the goal. But on the inside four helper files and a git hook are gone, the home page is split into readable pieces, and adding new content is much easier. The post you're reading is the first one added with the new setup.</p></Fragment>
+</BlogYazisi>

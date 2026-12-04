@@ -1194,16 +1194,18 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
                 e.stopPropagation();
                 // Ctrl/Cmd/Shift ile tıklanırsa yazının kendi sayfası yeni sekmede açılsın
                 if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                // Modalda içeriği olmayan yazı (yalnızca kendi sayfası var): bağlantı normal açılsın
+                if (!yazilar[kart.dataset.blog]) return;
                 e.preventDefault();
-                const blogId = kart.dataset.blog;
-                if (blogId) modalAc(blogId);
+                modalAc(kart.dataset.blog);
             });
         }
         // Kart'ın kendisine tıklama
         kart.style.cursor = 'pointer';
         kart.addEventListener('click', () => {
             const blogId = kart.dataset.blog;
-            if (blogId) modalAc(blogId);
+            if (yazilar[blogId]) modalAc(blogId);
+            else if (okuBtn) window.location.href = okuBtn.href;
         });
     });
 
