@@ -1,0 +1,16 @@
+---
+// /en/blog/<slug>/ — blog yazısı (İngilizce). İçerik src/icerik/blog/<slug>.astro, bilgiler src/data/yazilar.js
+import { YAZILAR } from '../../../data/yazilar.js';
+
+const icerikler = import.meta.glob('../../../icerik/blog/*.astro', { eager: true });
+
+export function getStaticPaths() {
+  return YAZILAR.map((y) => ({ params: { slug: y.slug } }));
+}
+
+const { slug } = Astro.params;
+const modul = Object.entries(icerikler).find(([yol]) => yol.endsWith(`/${slug}.astro`))?.[1];
+if (!modul) throw new Error(`src/icerik/blog/${slug}.astro bulunamadı`);
+const Icerik = modul.default;
+---
+<Icerik dil="en" />

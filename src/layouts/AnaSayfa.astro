@@ -1,0 +1,124 @@
+---
+// Ana sayfa (TR: /, EN: /en/). Bileşenler metni Türkçe yazar, çevirisi data-en'de durur;
+// /en/ sayfasında middleware çevirileri HTML'e yerleştirir (src/lib/dil.js → enCevir).
+// Stil: style.css (+ yerel fontlar) derlemede küçültülüp <head>'e satır içi gömülür (astro.config.mjs → inlineStylesheets).
+import '../styles/fonts.css';
+import '../styles/style.css';
+import Arkaplan from '../components/ana/Arkaplan.astro';
+import Navigasyon from '../components/ana/Navigasyon.astro';
+import Hero from '../components/ana/Hero.astro';
+import Hakkimda from '../components/ana/Hakkimda.astro';
+import Hizmetler from '../components/ana/Hizmetler.astro';
+import Deneyim from '../components/ana/Deneyim.astro';
+import Yetenekler from '../components/ana/Yetenekler.astro';
+import Projeler from '../components/ana/Projeler.astro';
+import Kesifler from '../components/ana/Kesifler.astro';
+import Referanslar from '../components/ana/Referanslar.astro';
+import Iletisim from '../components/ana/Iletisim.astro';
+import Modallar from '../components/ana/Modallar.astro';
+import Alt from '../components/ana/Alt.astro';
+import { SITE, adresler, hreflangListesi, ogLocale } from '../lib/dil.js';
+
+interface Props { dil: 'tr' | 'en' }
+const { dil } = Astro.props;
+
+const METIN = {
+  tr: {
+    baslik: 'Erdi Öcal | SEO, Google Ads & Full-Stack Geliştirme',
+    aciklama: 'Erdi Öcal — Shaperon Works kurucu ortağı. SEO, GEO ve Google Ads ile markaların bulunmasını sağlıyor; gereken web sitesini ve uygulamayı da geliştiriyor.',
+    ogAciklama: 'Markaların bulunmasını sağlıyorum: SEO, GEO ve Google Ads ile müşteri getiriyor, gereken web sitesini ve uygulamayı da kendim geliştiriyorum.',
+    twAciklama: 'SEO, GEO ve Google Ads ile markaların bulunmasını sağlıyor; web siteleri ve uygulamalar geliştiriyor.',
+  },
+  en: {
+    baslik: 'Erdi Öcal | SEO, Google Ads & Full-Stack Development',
+    aciklama: 'Erdi Öcal, co-founder of Shaperon Works. Gets brands found with SEO, GEO and Google Ads, and builds the websites and apps they need.',
+    ogAciklama: 'I get brands found: SEO, GEO and Google Ads that bring in customers, plus the websites and apps they need, built by me.',
+    twAciklama: 'Gets brands found with SEO, GEO and Google Ads; builds websites and apps.',
+  },
+}[dil];
+const url = adresler('/')[dil];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE}/#kisi`,
+  name: 'Erdi Öcal',
+  url: SITE,
+  image: `${SITE}/erdi-portrait.webp`,
+  jobTitle: 'Growth & Full-Stack Developer',
+  worksFor: { '@type': 'Organization', name: 'Shaperon Works', url: 'https://shaperonworks.com' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'İstanbul Medipol Üniversitesi' },
+  knowsAbout: ['SEO', 'GEO', 'Google Ads', 'Game Marketing', 'ASP.NET Core', 'React', 'Next.js', 'TypeScript', 'C#', 'PostgreSQL'],
+  knowsLanguage: ['tr', 'en'],
+  sameAs: [
+    'https://github.com/erdiyim',
+    'https://www.linkedin.com/in/erdiocal/',
+    'https://www.instagram.com/erdiocal',
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang={dil}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Analytics: betik yalnızca çerez onayı verildiyse yüklenir (onay anında app.js analitikYukle'yi çağırır) -->
+    <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.analitikYukle = function () {
+            if (window.analitikYuklendi) return;
+            window.analitikYuklendi = true;
+            window['ga-disable-G-VGZ26N6CFE'] = false;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VGZ26N6CFE';
+            document.head.appendChild(s);
+            gtag('js', new Date());
+            gtag('config', 'G-VGZ26N6CFE');
+        };
+        try { if (localStorage.getItem('cookie-tercih') === 'kabul') window.analitikYukle(); } catch (e) {}
+    </script>
+    <title>{METIN.baslik}</title>
+    <meta name="description" content={METIN.aciklama}>
+    <link rel="canonical" href={url}>
+    {hreflangListesi('/').map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href}>)}
+    <meta property="og:title" content={METIN.baslik}>
+    <meta property="og:description" content={METIN.ogAciklama}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={url}>
+    <meta property="og:locale" content={ogLocale(dil)}>
+    <meta property="og:image" content={`${SITE}/og-image.png`}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={METIN.baslik}>
+    <meta name="twitter:description" content={METIN.twAciklama}>
+    <meta name="twitter:image" content={`${SITE}/og-image.png`}>
+    <link rel="alternate" type="application/rss+xml" title="Erdi Öcal — Teknik Keşifler" href={`${SITE}/feed.xml`}>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Portre: ekran genişliğine göre 600/1000/1984 px; preload <img>'in srcset/sizes'ıyla birebir aynı olmalı -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/erdi-portrait-600.webp 600w, /erdi-portrait-1000.webp 1000w, /erdi-portrait.webp 1984w" imagesizes="(max-width: 768px) min(80vw, 350px), min(42vw, 650px)">
+    <!-- Kütüphaneler kendi sunucumuzdan, defer ile: sırayla çalışır (lenis → emailjs → app). app.js derlemede terser ile küçültülür. -->
+    <script is:inline src="/lenis.min.js" defer></script>
+    <script is:inline src="/emailjs.min.js" defer></script>
+    <script is:inline src="/app.js" defer></script>
+</head>
+<body>
+    <Arkaplan />
+    <Navigasyon />
+    <Hero />
+    <Hakkimda />
+    <Hizmetler />
+    <Deneyim />
+    <Yetenekler />
+    <Projeler />
+    <Kesifler />
+    <Referanslar />
+    <Iletisim />
+    <Modallar />
+    <Alt />
+</body>
+</html>

@@ -53,7 +53,7 @@ const kodConfigEn = kodConfig.replace(
   "// All CSS is inlined into <head>: no separate CSS request blocks first paint.",
 );
 ---
-<BlogYazisi slug="astro-gecisi">
+<BlogYazisi slug="astro-gecisi" dil={Astro.props.dil}>
   <Fragment slot="tr"><h3>Neden taşıdım?</h3>
         <p>Bu site uzun süre düz HTML, CSS ve JS'ten oluştu. Framework yoktu, derleme adımı yoktu; bir dosyayı değiştirip push'luyordum. Küçük bir site için bu gayet iyiydi. Ama site büyüdükçe <strong>tekrar eden kod</strong> ve onu idare etmek için yazdığım <strong>yardımcı betikler</strong> çoğaldı:</p>
         <ul>

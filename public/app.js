@@ -58,76 +58,29 @@ function focusTrapKur(modalEl) {
 // ==========================================
 // 0. DİL DESTEĞİ (TR/EN)
 // ==========================================
+// Her dilin kendi adresi var (TR: /, EN: /en/); sayfa o dilde derlenmiş gelir.
+// Dil <html lang>'dan okunur; düğme, <link rel="alternate" hreflang> ile verilen diğer dildeki sayfaya gider.
 const DilYoneticisi = (() => {
-    let aktifDil = localStorage.getItem('dil') || 'tr';
-
-    // Çeviride gerçek HTML etiketi var mı? ("<Merhaba Dünya />" gibi düz metin etiketlerini HTML sanma)
-    const HTML_ETIKETI = /<\/?(span|a|br|strong|em|b|i)\b/i;
-
-    function metniYaz(el, metin) {
-        // Butonlarda metin .btn-icerik içinde; yanındaki ok (.btn-ok) korunur
-        const icerik = el.querySelector(':scope > .btn-icerik');
-        if (icerik) { icerik.textContent = metin; return; }
-
-        // span.vurgu, bağlantı gibi biçimli içerik
-        if (HTML_ETIKETI.test(metin)) { el.innerHTML = metin; return; }
-
-        // İkonlu öğeler (ör. CV İndir'deki svg): yalnızca metin düğümünü değiştir, ikon kalsın
-        if (el.children.length) {
-            const dugum = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-            if (dugum) {
-                dugum.textContent = (dugum === el.firstChild ? '' : ' ') + metin;
-                return;
-            }
-        }
-        el.textContent = metin;
-    }
-
-    function uygula(dil) {
-        aktifDil = dil;
-        localStorage.setItem('dil', dil);
-        document.documentElement.lang = dil;
-
-        // data-tr / data-en attribute'lu tüm elementleri güncelle
-        document.querySelectorAll('[data-tr][data-en]').forEach(el => {
-            const metin = el.getAttribute(`data-${dil}`);
-            if (metin) metniYaz(el, metin);
-        });
-
-        // Form placeholder'ları güncelle
-        document.querySelectorAll('[data-tr-ph][data-en-ph]').forEach(el => {
-            el.placeholder = el.getAttribute(`data-${dil}-ph`);
-        });
-
-        // Sekme başlığı
-        const baslik = document.querySelector(`meta[name="baslik-${dil}"]`);
-        if (baslik) document.title = baslik.content;
-
-        // Dil butonlarını güncelle (hem desktop hem mobil)
-        document.querySelectorAll('.dil-secim').forEach(s => {
-            s.classList.toggle('aktif-dil', s.dataset.dil === dil);
-        });
-    }
+    const aktifDil = document.documentElement.lang === 'en' ? 'en' : 'tr';
 
     function dilDegistir() {
-        uygula(aktifDil === 'tr' ? 'en' : 'tr');
+        const hedef = aktifDil === 'tr' ? 'en' : 'tr';
+        const alternatif = document.querySelector(`link[rel="alternate"][hreflang="${hedef}"]`);
+        try { localStorage.setItem('dil', hedef); } catch (e) {}
+        if (alternatif) window.location.href = new URL(alternatif.href).pathname + window.location.hash;
     }
 
     function aktif() { return aktifDil; }
 
-    // Sayfa yüklendiğinde localStorage'dan dili uygula
     function baslat() {
-        // Butonları bağla
+        try { localStorage.setItem('dil', aktifDil); } catch (e) {}
         const dilBtn = document.getElementById('dilBtn');
         const dilBtnMobil = document.getElementById('dilBtnMobil');
         if (dilBtn) dilBtn.addEventListener('click', dilDegistir);
         if (dilBtnMobil) dilBtnMobil.addEventListener('click', dilDegistir);
-
-        // Başlangıç dilini uygula
-        if (aktifDil !== 'tr') uygula(aktifDil);
     }
 
-    return { uygula, dilDegistir, aktif, baslat };
+    return { dilDegistir, aktif, baslat };
 })();
 
 // ==========================================
@@ -1141,7 +1094,7 @@ Tip: CNAME | Ad: www  | Değer: cname.vercel-dns.com</pre>
                 tarih: 'December 2025',
                 etiketler: ['Vercel', 'CI/CD', 'GitHub'],
                 icerik: `
-                    <p><strong>Update (December 2026):</strong> This site is now built with Astro. I added the settings for projects with a build step to Step 2; the story of the migration is in <a href="/blog/astro-gecisi/">From Static HTML to Astro</a>.</p>
+                    <p><strong>Update (December 2026):</strong> This site is now built with Astro. I added the settings for projects with a build step to Step 2; the story of the migration is in <a href="/en/blog/astro-gecisi/">From Static HTML to Astro</a>.</p>
 
                     <h3>Why Vercel?</h3>
                     <p>For static sites and frontend projects, Vercel is the <strong>fastest and easiest deploy solution</strong>. Free plan: unlimited deploys, HTTPS, global CDN, custom domain.</p>

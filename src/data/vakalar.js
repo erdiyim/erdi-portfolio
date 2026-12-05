@@ -265,11 +265,11 @@ ${s.svg()}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Sayfa sırası: [TR üst][EN üst] → dönüşüm bölümü (tek, iki dilli) → [TR alt][EN alt]
-export function birlestir(v) {
-  const tr = blok(v, 'tr').split('<!--SUREC-tr-->');
-  const en = blok(v, 'en').split('<!--SUREC-en-->');
-  return [tr[0], en[0], v.surec ? surecHtml(v.surec) : '', tr[1], en[1]].join('\n');
+// Sayfa sırası: [üst] → dönüşüm bölümü (data-tr/data-en'li; /en/'de middleware çevirir) → [alt]
+// Her dilin kendi adresi var (/projeler/x/ ve /en/projeler/x/); sayfaya yalnızca o dilin blokları basılır.
+export function birlestir(v, dil) {
+  const [ust, alt] = blok(v, dil).split(`<!--SUREC-${dil}-->`);
+  return [ust, v.surec ? surecHtml(v.surec) : '', alt].join('\n');
 }
 
 function blok(v, d) {
@@ -284,16 +284,16 @@ function blok(v, d) {
     return `<section class="bolum"><h2><small>${String(i + 1).padStart(2, '0')}</small>${esc(b.b[d])}</h2><div class="icerik">${ic}</div></section>`;
   }).join('\n');
   const s = VAKALAR.find(x => x.slug === v.sonraki);
-  return `<div data-blok="${d}"${d === 'en' ? ' hidden' : ''}>
+  return `<div data-blok="${d}">
 <p class="etiket">${esc(v.kategori[d])}</p>
 <h1>${esc(v.baslik)}</h1>
 <p class="ozet">${esc(v.ozet[d])}</p>
 <dl class="meta">${meta}</dl>
 <div class="butonlar">${butonlar}</div>
-<div class="kapak" style="aspect-ratio: ${v.kapak.oran}"><img src="${v.kapak.src}" alt="${esc(v.kapak.alt[d])}" width="${v.kapak.w}" height="${v.kapak.h}"${d === 'tr' ? ' fetchpriority="high"' : ' loading="lazy"'}></div>
+<div class="kapak" style="aspect-ratio: ${v.kapak.oran}"><img src="${v.kapak.src}" alt="${esc(v.kapak.alt[d])}" width="${v.kapak.w}" height="${v.kapak.h}" fetchpriority="high"></div>
 </div>
 <!--SUREC-${d}-->
-<div data-blok="${d}"${d === 'en' ? ' hidden' : ''}>
+<div data-blok="${d}">
 ${bolumler}
 <a class="sonraki" href="/projeler/${s.slug}/"><span>${d === 'tr' ? 'Sonraki proje' : 'Next project'}</span><strong>${esc(s.baslik)} <i>→</i></strong></a>
 </div>`;

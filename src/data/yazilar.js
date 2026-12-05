@@ -4,7 +4,8 @@
 // Yazının içeriği ana sayfadaki modalda da gösterilecekse public/app.js → yazilar['<slug>'] eklenir;
 // eklenmezse kart doğrudan yazı sayfasına gider.
 
-export const SITE = 'https://www.erdiocal.com';
+import { SITE } from '../lib/dil.js';
+export { SITE };
 
 export const YAZILAR = [
   {
@@ -94,4 +95,4 @@ export const sonDegisiklik = (y) => y.guncelleme ?? y.yayin;
 
 // Yazarın kimliği: ana sayfadaki Person şemasıyla aynı @id, böylece arama motorları ikisini tek kişi sayar.
 export const YAZAR = { '@type': 'Person', '@id': `${SITE}/#kisi`, name: 'Erdi Öcal', url: `${SITE}/` };
-export const BLOG_ID = `${SITE}/blog/#blog`;
+export const BLOG_ID = { tr: `${SITE}/blog/#blog`, en: `${SITE}/en/blog/#blog` };

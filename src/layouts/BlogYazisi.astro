@@ -1,57 +1,63 @@
 ---
-// Blog yazısı şablonu: iki dilli (TR/EN) makale. Başlık, tarih, etiket ve açıklamalar
-// src/data/yazilar.js'ten slug ile gelir; içerik sayfadan iki slotla gelir: slot="tr" ve slot="en".
+// Blog yazısı şablonu (TR: /blog/<slug>/, EN: /en/blog/<slug>/). Başlık, tarih, etiket ve açıklamalar
+// src/data/yazilar.js'ten slug ile gelir; içerik src/icerik/blog/<slug>.astro'dan iki slotla gelir
+// (slot="tr" ve slot="en") ve sayfada yalnızca o dilinki basılır.
 import BlogKabuk from './BlogKabuk.astro';
-import { SITE, yaziBul, yaziUrl, sonDegisiklik, YAZAR, BLOG_ID } from '../data/yazilar.js';
+import { yaziBul, sonDegisiklik, YAZAR, BLOG_ID } from '../data/yazilar.js';
+import { SITE, adresler } from '../lib/dil.js';
 
-interface Props { slug: string }
+interface Props { slug: string; dil: 'tr' | 'en' }
 
-const y = yaziBul(Astro.props.slug);
-const url = yaziUrl(y.slug);
+const { slug, dil } = Astro.props;
+const y = yaziBul(slug);
+const v = y[dil];
+const yol = `/blog/${slug}/`;
+const url = adresler(yol)[dil];
+const blogUrl = adresler('/blog/')[dil];
+// Meta açıklaması: TR'de arama için yazılmış uzun açıklama, EN'de kart özeti
+const aciklama = dil === 'tr' ? y.aciklama : y.en.ozet;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'BlogPosting',
       '@id': `${url}#yazi`,
-      headline: y.tr.baslik,
-      alternativeHeadline: y.en.baslik,
-      description: y.aciklama,
-      inLanguage: 'tr',
+      headline: v.baslik,
+      description: aciklama,
+      inLanguage: dil,
       datePublished: y.yayin,
       dateModified: sonDegisiklik(y),
       url,
       mainEntityOfPage: url,
       image: `${SITE}/og-image.png`,
-      keywords: y.anahtar,
-      articleSection: y.tr.kategori,
+      keywords: v.etiketler.join(', '),
+      articleSection: v.kategori,
       author: YAZAR,
       publisher: YAZAR,
-      isPartOf: { '@id': BLOG_ID },
+      isPartOf: { '@id': BLOG_ID[dil] },
+      // Aynı yazının diğer dildeki sürümü
+      translationOfWork: dil === 'en' ? { '@id': `${adresler(yol).tr}#yazi` } : undefined,
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
-        { '@type': 'ListItem', position: 3, name: y.tr.baslik, item: url },
+        { '@type': 'ListItem', position: 1, name: dil === 'tr' ? 'Ana Sayfa' : 'Home', item: adresler('/')[dil] },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: blogUrl },
+        { '@type': 'ListItem', position: 3, name: v.baslik, item: url },
       ],
     },
   ],
 };
-const diller = [['tr', y.tr], ['en', y.en]] as const;
 ---
-<BlogKabuk baslik={y.tr.baslik} aciklama={y.aciklama} url={url} ld={ld}
+<BlogKabuk dil={dil} yol={yol} baslik={v.baslik} aciklama={aciklama} ld={ld}
     geri={{ href: '/blog/', tr: '← Tüm yazılar', en: '← All posts' }}>
-    {diller.map(([d, v]) => (
-    <article class="yazi cam dil-icerik" lang={d} hidden={d === 'en'}>
+    <article class="yazi cam" lang={dil}>
       <div class="ust"><span class="kategori">{v.kategori}</span><time class="tarih" datetime={y.yayin}>{v.tarih}</time></div>
       <h1>{v.baslik}</h1>
       <div class="etiketler">{v.etiketler.map((e) => <span>{e}</span>)}</div>
       <div class="ayirici"></div>
-      <div class="icerik">{d === 'tr' ? <slot name="tr" /> : <slot name="en" />}</div>
+      <div class="icerik">{dil === 'tr' ? <slot name="tr" /> : <slot name="en" />}</div>
     </article>
-    ))}
 </BlogKabuk>
 
 <style is:global>

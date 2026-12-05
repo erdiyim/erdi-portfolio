@@ -13,7 +13,8 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "ultrahtml": "^1.7.0"
   },
   "devDependencies": {
     "terser": "^5.36.0"

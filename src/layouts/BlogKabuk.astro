@@ -1,30 +1,35 @@
 ---
-// Blog sayfalarının ortak kabuğu: <head> (meta, OG, JSON-LD), cam navigasyon, alt bilgi,
+// Blog sayfalarının ortak kabuğu: <head> (meta, OG, hreflang, JSON-LD), cam navigasyon, alt bilgi,
 // TR/EN dil düğmesi ve "Liquid Glass" stilleri. Yazı sayfaları (BlogYazisi) ve /blog/ listesi bunu kullanır.
-// Dil: [data-tr]/[data-en] metinleri değişir; .dil-icerik[lang] blokları yalnızca seçili dilde görünür.
+// Her dilin kendi adresi var (/blog/... ve /en/blog/...); /en/ sayfalarında data-en çevirilerini
+// middleware yerleştirir. Dil düğmesi diğer dildeki adrese gider.
 import '../styles/fonts.css';
-import { SITE } from '../data/yazilar.js';
+import { SITE, adresler, hreflangListesi, ogLocale } from '../lib/dil.js';
 
 interface Props {
+  dil: 'tr' | 'en';
+  yol: string;         // Türkçe yol, ör. '/blog/' (EN adresi bundan türetilir)
   baslik: string;      // <title> ve og:title (site adı eklenmeden)
   aciklama: string;
-  url: string;         // kanonik adres
   ogTur?: 'article' | 'website';
   ld: object;          // JSON-LD
   geri: { href: string; tr: string; en: string };
 }
 
-const { baslik, aciklama, url, ogTur = 'article', ld, geri } = Astro.props;
+const { dil, yol, baslik, aciklama, ogTur = 'article', ld, geri } = Astro.props;
+const url = adresler(yol)[dil];
 const gorsel = `${SITE}/og-image.png`;
 ---
 <!DOCTYPE html>
-<html lang="tr">
+<html lang={dil}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{baslik} | Erdi Öcal</title>
     <meta name="description" content={aciklama}>
     <link rel="canonical" href={url}>
+    {hreflangListesi(yol).map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href}>)}
+    <meta property="og:locale" content={ogLocale(dil)}>
     <meta property="og:type" content={ogTur}>
     <meta property="og:title" content={baslik}>
     <meta property="og:description" content={aciklama}>
@@ -48,7 +53,7 @@ const gorsel = `${SITE}/og-image.png`;
         <a href="/" class="logo">E<span>.</span>Öcal</a>
         <div class="nav-sag">
             <a href={geri.href} class="geri" data-tr={geri.tr} data-en={geri.en}>{geri.tr}</a>
-            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language"><b data-d="tr">TR</b> | <span data-d="en">EN</span></button>
+            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language" set:html={dil === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>'} />
         </div>
     </nav>
     <main>
@@ -56,19 +61,15 @@ const gorsel = `${SITE}/og-image.png`;
     </main>
     <footer><a href="/">www.erdiocal.com</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · &copy; 2026 Erdi Öcal</footer>
     <script is:inline>
+        // Dil düğmesi: diğer dildeki sayfaya git (adres <link rel="alternate" hreflang>'dan)
         (function () {
-            var btn = document.getElementById('dilBtn');
-            function uygula(d) {
-                document.documentElement.lang = d;
-                document.querySelectorAll('.dil-icerik').forEach(function (a) { a.hidden = a.lang !== d; });
-                document.querySelectorAll('[data-tr]').forEach(function (el) { el.textContent = el.getAttribute('data-' + d); });
-                btn.innerHTML = d === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>';
-                try { localStorage.setItem('dil', d); } catch (e) {}
-            }
-            var dil = 'tr';
-            try { dil = localStorage.getItem('dil') === 'en' ? 'en' : 'tr'; } catch (e) {}
-            if (dil !== 'tr') uygula(dil);
-            btn.addEventListener('click', function () { uygula(document.documentElement.lang === 'tr' ? 'en' : 'tr'); });
+            var dil = document.documentElement.lang === 'en' ? 'en' : 'tr', hedef = dil === 'tr' ? 'en' : 'tr';
+            try { localStorage.setItem('dil', dil); } catch (e) {}
+            document.getElementById('dilBtn').addEventListener('click', function () {
+                var alt = document.querySelector('link[rel="alternate"][hreflang="' + hedef + '"]');
+                try { localStorage.setItem('dil', hedef); } catch (e) {}
+                if (alt) location.href = new URL(alt.href).pathname;
+            });
         })();
     </script>
 </body>

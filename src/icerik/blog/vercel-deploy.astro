@@ -1,7 +1,7 @@
 ---
 import BlogYazisi from '../../layouts/BlogYazisi.astro';
 ---
-<BlogYazisi slug="vercel-deploy">
+<BlogYazisi slug="vercel-deploy" dil={Astro.props.dil}>
   <Fragment slot="tr"><p><strong>Güncelleme (Aralık 2026):</strong> Bu site artık Astro ile derleniyor. Adım 2'ye derleme adımı olan projelerin ayarlarını ekledim; geçişin hikâyesi <a href="/blog/astro-gecisi/">Statik HTML'den Astro'ya</a> yazısında.</p>
 
         <h3>Neden Vercel?</h3>

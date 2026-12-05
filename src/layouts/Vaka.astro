@@ -1,0 +1,60 @@
+---
+// Vaka çalışması sayfası (TR: /projeler/<slug>/, EN: /en/projeler/<slug>/). İçerik: src/data/vakalar.js
+import '../styles/fonts.css';
+import '../styles/vaka.css';
+import { birlestir } from '../data/vakalar.js';
+import { SITE, adresler, hreflangListesi, ogLocale } from '../lib/dil.js';
+
+interface Props { v: any; dil: 'tr' | 'en' }
+const { v, dil } = Astro.props;
+
+const yol = `/projeler/${v.slug}/`;
+const url = adresler(yol)[dil];
+const gorsel = SITE + v.kapak.src;
+const baslik = `${v.baslik} | Erdi Öcal`;
+const aciklama = v.ozet[dil];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: v.baslik, description: aciklama,
+  url, image: gorsel, inLanguage: dil,
+  creator: { '@type': 'Person', '@id': `${SITE}/#kisi`, name: 'Erdi Öcal', url: SITE + '/' },
+};
+---
+<!DOCTYPE html>
+<html lang={dil}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama}>
+    <link rel="canonical" href={url}>
+    {hreflangListesi(yol).map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href}>)}
+    <meta property="og:locale" content={ogLocale(dil)}>
+    <meta property="og:type" content="article">
+    <meta property="og:title" content={baslik}>
+    <meta property="og:description" content={aciklama}>
+    <meta property="og:url" content={url}>
+    <meta property="og:image" content={gorsel}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={baslik}>
+    <meta name="twitter:description" content={aciklama}>
+    <meta name="twitter:image" content={gorsel}>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script is:inline>try { if (localStorage.getItem('tema') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
+</head>
+<body>
+    <header class="ust">
+        <a href="/" class="logo">E<span>.</span>Öcal</a>
+        <div class="ust-sag">
+            <a href="/#projeler" class="geri" data-tr="← Tüm projeler" data-en="← All projects">← Tüm projeler</a>
+            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language" set:html={dil === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>'} />
+        </div>
+    </header>
+    <main class="vaka" set:html={birlestir(v, dil)} />
+    <footer><a href="/">www.erdiocal.com</a> · &copy; {new Date().getFullYear()} Erdi Öcal</footer>
+    <script is:inline src="/projeler/vaka.js"></script>
+    {v.surec && <script is:inline src="/projeler/surec.js"></script>}
+</body>
+</html>

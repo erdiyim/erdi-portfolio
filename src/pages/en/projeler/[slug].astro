@@ -1,0 +1,10 @@
+---
+// /en/projeler/<slug>/ — vaka çalışması (İngilizce). İçerik src/data/vakalar.js, düzen src/layouts/Vaka.astro
+import Vaka from '../../../layouts/Vaka.astro';
+import { VAKALAR } from '../../../data/vakalar.js';
+
+export function getStaticPaths() {
+  return VAKALAR.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+---
+<Vaka v={Astro.props.v} dil="en" />
