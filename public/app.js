@@ -12,18 +12,24 @@ let lenis;
 // rAF döngüsü ve zorunlu yeniden düzenleme (forced reflow) maliyeti çıkarıyordu: orada başlatma.
 const dokunmatik = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 if (typeof Lenis !== 'undefined' && !dokunmatik) {
-    lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        touchMultiplier: 2,
-        infinite: false
-    });
+    // Lenis kurulurken sayfa yüksekliğini (scrollHeight) ölçüyor. Betik ilk çizimden önce çalıştığı için
+    // bu ölçüm tüm sayfanın düzenini erkenden hesaplatıyordu. İlk kare çizildikten sonra kuruyoruz
+    // (rAF içindeki setTimeout o karenin çiziminden sonra çalışır, düzen o anda hazırdır).
+    // Kurulana kadar lenis undefined: kullanan yerler zaten "if (lenis)" ile yerel kaydırmaya düşüyor.
+    requestAnimationFrame(() => setTimeout(() => {
+        lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            touchMultiplier: 2,
+            infinite: false
+        });
 
-    function lenisRaf(time) {
-        lenis.raf(time);
+        function lenisRaf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(lenisRaf);
+        }
         requestAnimationFrame(lenisRaf);
-    }
-    requestAnimationFrame(lenisRaf);
+    }, 0));
 }
 
 // ==========================================
@@ -331,10 +337,11 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
         ctx.fillRect(0, 0, w, h);
     }
 
-    // Zemin rengi her karede getComputedStyle ile okunmasın: önbellekte, tema değişince yenilenir.
+    // Zemin rengi temadan seçilir (getComputedStyle stil hesabını erkenden tetikliyordu); tema değişince yenilenir.
+    // Değerler style.css'teki --renk-glitch-bg ile aynı tutulmalı.
     let zeminRengi = '#16161a';
     function zeminOku() {
-        zeminRengi = getComputedStyle(document.documentElement).getPropertyValue('--renk-glitch-bg').trim() || '#16161a';
+        zeminRengi = document.documentElement.getAttribute('data-theme') === 'light' ? '#e8e8ea' : '#16161a';
     }
     zeminOku();
     new MutationObserver(zeminOku).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
