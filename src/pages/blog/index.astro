@@ -1,0 +1,83 @@
+---
+// /blog/ — tüm yazıların listesi (en yeni önce). Veri: src/data/yazilar.js
+import BlogKabuk from '../../layouts/BlogKabuk.astro';
+import { SITE, YAZILAR, yaziUrl, sonDegisiklik, YAZAR, BLOG_ID } from '../../data/yazilar.js';
+
+const url = `${SITE}/blog/`;
+const baslik = 'Blog: Web Geliştirme, Performans ve Deploy Notları';
+const aciklama = "Erdi Öcal'ın blogu: iş yaparken takıldığı ve çözdüğü web geliştirme, frontend performansı, Astro ve Vercel deploy konuları üzerine Türkçe ve İngilizce yazılar.";
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': BLOG_ID,
+      name: 'Erdi Öcal — Teknik Keşifler',
+      description: aciklama,
+      url,
+      inLanguage: 'tr',
+      author: YAZAR,
+      publisher: YAZAR,
+      blogPost: YAZILAR.map((y) => ({
+        '@type': 'BlogPosting',
+        '@id': `${yaziUrl(y.slug)}#yazi`,
+        headline: y.tr.baslik,
+        url: yaziUrl(y.slug),
+        datePublished: y.yayin,
+        dateModified: sonDegisiklik(y),
+        author: YAZAR,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+      ],
+    },
+  ],
+};
+---
+<BlogKabuk baslik={baslik} aciklama={aciklama} url={url} ogTur="website" ld={ld}
+    geri={{ href: '/#kesifler', tr: '← Ana sayfa', en: '← Home' }}>
+    <header class="blog-bas">
+        <p class="ust-etiket" data-tr="// keşifler" data-en="// explorations">// keşifler</p>
+        <h1 data-tr="Teknik Keşiflerim" data-en="Technical Explorations">Teknik Keşiflerim</h1>
+        <p class="giris" data-tr="İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum: frontend, performans, deploy ve aradaki her şey." data-en="Things I got stuck on while working, and how I solved them: frontend, performance, deployment and everything in between.">İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum: frontend, performans, deploy ve aradaki her şey.</p>
+    </header>
+    <ol class="liste">
+        {YAZILAR.map((y) => (
+        <li>
+            <article class="kart cam">
+                <div class="ust">
+                    <span class="kategori" data-tr={y.tr.kategori} data-en={y.en.kategori}>{y.tr.kategori}</span>
+                    <time datetime={y.yayin} data-tr={y.tr.tarih} data-en={y.en.tarih}>{y.tr.tarih}</time>
+                </div>
+                <h2><a href={`/blog/${y.slug}/`} data-tr={y.tr.baslik} data-en={y.en.baslik}>{y.tr.baslik}</a></h2>
+                <p data-tr={y.tr.ozet} data-en={y.en.ozet}>{y.tr.ozet}</p>
+                <div class="etiketler">{y.tr.etiketler.map((e, i) => <span data-tr={e} data-en={y.en.etiketler[i]}>{e}</span>)}</div>
+            </article>
+        </li>
+        ))}
+    </ol>
+</BlogKabuk>
+
+<style is:global>
+    .blog-bas { padding: 32px 4px 28px; }
+    .ust-etiket { font: 0.85rem 'JetBrains Mono', monospace; color: var(--vurgu); margin-bottom: 8px; }
+    .giris { font-size: 1.05rem; max-width: 600px; }
+    .liste { list-style: none; display: grid; gap: 18px; }
+    .kart { position: relative; border-radius: 20px; padding: 28px 32px; transition: transform 0.25s, border-color 0.25s; }
+    .kart:hover, .kart:has(a:focus-visible) { transform: translateY(-3px); border-color: var(--vurgu); }
+    .kart .ust { display: flex; gap: 12px; align-items: center; font: 0.8rem 'JetBrains Mono', monospace; margin-bottom: 12px; }
+    .kart h2 { font-size: 1.3rem; line-height: 1.3; margin-bottom: 10px; }
+    .kart h2 a { color: var(--guclu); text-decoration: none; }
+    /* Kartın tamamı tıklanabilir: bağlantının alanı kartı kaplar */
+    .kart h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+    .kart h2 a:focus-visible { outline: none; }
+    .kart:has(a:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+    .kart p { margin-bottom: 14px; }
+    @media (max-width: 600px) { .kart { padding: 22px 18px; border-radius: 16px; } .blog-bas { padding: 24px 2px 20px; } }
+    @media (prefers-reduced-motion: reduce) { .kart { transition: none; } .kart:hover { transform: none; } }
+</style>

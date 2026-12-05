@@ -1,129 +1,62 @@
 ---
-// Blog yazısı şablonu: iki dilli (TR/EN) makale, dil düğmesi ve "Liquid Glass" görünümü.
-// İçerik sayfadan iki slotla gelir: slot="tr" ve slot="en".
-import '../styles/fonts.css';
+// Blog yazısı şablonu: iki dilli (TR/EN) makale. Başlık, tarih, etiket ve açıklamalar
+// src/data/yazilar.js'ten slug ile gelir; içerik sayfadan iki slotla gelir: slot="tr" ve slot="en".
+import BlogKabuk from './BlogKabuk.astro';
+import { SITE, yaziBul, yaziUrl, sonDegisiklik, YAZAR, BLOG_ID } from '../data/yazilar.js';
 
-interface Dil {
-  kategori: string;
-  tarih: string;
-  baslik: string;
-  etiketler: string[];
-}
-interface Props {
-  slug: string;
-  aciklama: string;
-  yayin: string;   // YYYY-AA-GG
-  anahtar: string; // JSON-LD keywords
-  tr: Dil;
-  en: Dil;
-}
+interface Props { slug: string }
 
-const { slug, aciklama, yayin, anahtar, tr, en } = Astro.props;
-const SITE = 'https://www.erdiocal.com';
-const url = `${SITE}/blog/${slug}/`;
-const gorsel = `${SITE}/og-image.png`;
-const yazar = { '@type': 'Person', name: 'Erdi Öcal', url: `${SITE}/` };
+const y = yaziBul(Astro.props.slug);
+const url = yaziUrl(y.slug);
 const ld = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: tr.baslik,
-  description: aciklama,
-  inLanguage: 'tr',
-  datePublished: yayin,
-  url,
-  mainEntityOfPage: url,
-  image: gorsel,
-  keywords: anahtar,
-  author: yazar,
-  publisher: yazar,
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#yazi`,
+      headline: y.tr.baslik,
+      alternativeHeadline: y.en.baslik,
+      description: y.aciklama,
+      inLanguage: 'tr',
+      datePublished: y.yayin,
+      dateModified: sonDegisiklik(y),
+      url,
+      mainEntityOfPage: url,
+      image: `${SITE}/og-image.png`,
+      keywords: y.anahtar,
+      articleSection: y.tr.kategori,
+      author: YAZAR,
+      publisher: YAZAR,
+      isPartOf: { '@id': BLOG_ID },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+        { '@type': 'ListItem', position: 3, name: y.tr.baslik, item: url },
+      ],
+    },
+  ],
 };
-const diller = [['tr', tr], ['en', en]] as const;
+const diller = [['tr', y.tr], ['en', y.en]] as const;
 ---
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{tr.baslik} | Erdi Öcal</title>
-    <meta name="description" content={aciklama}>
-    <link rel="canonical" href={url}>
-    <meta property="og:type" content="article">
-    <meta property="og:title" content={tr.baslik}>
-    <meta property="og:description" content={aciklama}>
-    <meta property="og:url" content={url}>
-    <meta property="og:image" content={gorsel}>
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content={tr.baslik}>
-    <meta name="twitter:description" content={aciklama}>
-    <meta name="twitter:image" content={gorsel}>
-    <link rel="alternate" type="application/rss+xml" title="Erdi Öcal — Teknik Keşifler" href="https://www.erdiocal.com/feed.xml">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
-    <script is:inline>
-        try { if (localStorage.getItem('tema') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
-    </script>
-</head>
-<body>
-    <nav>
-        <a href="/" class="logo">E<span>.</span>Öcal</a>
-        <div class="nav-sag">
-            <a href="/#kesifler" class="geri" data-tr="← Tüm yazılar" data-en="← All posts">← Tüm yazılar</a>
-            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language"><b data-d="tr">TR</b> | <span data-d="en">EN</span></button>
-        </div>
-    </nav>
-    <main>
-    {diller.map(([d, y]) => (
-    <article class="yazi" lang={d} hidden={d === 'en'}>
-      <div class="ust"><span class="kategori">{y.kategori}</span><span class="tarih">{y.tarih}</span></div>
-      <h1>{y.baslik}</h1>
-      <div class="etiketler">{y.etiketler.map((e) => <span>{e}</span>)}</div>
+<BlogKabuk baslik={y.tr.baslik} aciklama={y.aciklama} url={url} ld={ld}
+    geri={{ href: '/blog/', tr: '← Tüm yazılar', en: '← All posts' }}>
+    {diller.map(([d, v]) => (
+    <article class="yazi cam dil-icerik" lang={d} hidden={d === 'en'}>
+      <div class="ust"><span class="kategori">{v.kategori}</span><time class="tarih" datetime={y.yayin}>{v.tarih}</time></div>
+      <h1>{v.baslik}</h1>
+      <div class="etiketler">{v.etiketler.map((e) => <span>{e}</span>)}</div>
       <div class="ayirici"></div>
       <div class="icerik">{d === 'tr' ? <slot name="tr" /> : <slot name="en" />}</div>
     </article>
     ))}
-    </main>
-    <footer><a href="/">www.erdiocal.com</a> · &copy; 2026 Erdi Öcal</footer>
-    <script is:inline>
-        (function () {
-            var btn = document.getElementById('dilBtn');
-            function uygula(d) {
-                document.documentElement.lang = d;
-                document.querySelectorAll('.yazi').forEach(function (a) { a.hidden = a.lang !== d; });
-                document.querySelectorAll('[data-tr]').forEach(function (el) { el.textContent = el.getAttribute('data-' + d); });
-                btn.innerHTML = d === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>';
-                try { localStorage.setItem('dil', d); } catch (e) {}
-            }
-            var dil = 'tr';
-            try { dil = localStorage.getItem('dil') === 'en' ? 'en' : 'tr'; } catch (e) {}
-            if (dil !== 'tr') uygula(dil);
-            btn.addEventListener('click', function () { uygula(document.documentElement.lang === 'tr' ? 'en' : 'tr'); });
-        })();
-    </script>
-</body>
-</html>
+</BlogKabuk>
 
 <style is:global>
-    :root { --bg: #16161a; --kart: rgba(255,255,255,0.03); --cizgi: rgba(255,255,255,0.08); --metin: #94a1b2; --guclu: #fff; --vurgu: #7f5af0; --kod-bg: rgba(255,255,255,0.04); }
-    [data-theme="light"] { --bg: #f5f7f6; --kart: #fff; --cizgi: rgba(0,0,0,0.08); --metin: rgba(26,26,46,0.75); --guclu: #1a1a2e; --vurgu: #4b32c3; --kod-bg: rgba(0,0,0,0.04); }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--bg); color: var(--metin); font-family: 'Inter', system-ui, sans-serif; line-height: 1.75; font-size: 1rem; }
-    a { color: var(--vurgu); }
-    nav { max-width: 760px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .logo { color: var(--guclu); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
-    .logo span { color: var(--vurgu); }
-    .nav-sag { display: flex; align-items: center; gap: 16px; }
-    .geri { font-size: 0.9rem; font-weight: 600; text-decoration: none; }
-    .dil { background: none; border: 1px solid var(--cizgi); color: var(--metin); border-radius: 20px; padding: 6px 12px; font: 600 0.8rem 'JetBrains Mono', monospace; cursor: pointer; }
-    .dil b { color: var(--vurgu); }
-    main { max-width: 760px; margin: 0 auto; padding: 8px 20px 64px; }
-    .yazi { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 40px; }
+    .yazi { border-radius: 20px; padding: 40px; }
     .ust { display: flex; gap: 12px; align-items: center; font: 0.8rem 'JetBrains Mono', monospace; margin-bottom: 16px; }
-    .kategori { color: var(--vurgu); border: 1px solid var(--vurgu); border-radius: 20px; padding: 2px 12px; }
-    h1 { color: var(--guclu); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 16px; }
-    .etiketler { display: flex; flex-wrap: wrap; gap: 8px; }
-    .etiketler span { font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: var(--kod-bg); border: 1px solid var(--cizgi); }
     .ayirici { height: 1px; background: linear-gradient(90deg, var(--vurgu), transparent); margin: 28px 0; opacity: 0.5; }
     .icerik h3 { color: var(--vurgu); font-size: 1.2rem; margin: 32px 0 12px; }
     .icerik h3:first-child { margin-top: 0; }
@@ -133,37 +66,5 @@ const diller = [['tr', tr], ['en', en]] as const;
     .icerik strong { color: var(--guclu); }
     .icerik code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: var(--kod-bg); color: var(--vurgu); padding: 2px 6px; border-radius: 4px; }
     .icerik pre { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; background: var(--kod-bg); border: 1px solid var(--cizgi); border-radius: 12px; padding: 18px; margin: 16px 0 20px; overflow-x: auto; white-space: pre; }
-    footer { text-align: center; font-size: 0.85rem; padding: 0 20px 40px; }
-    @media (max-width: 600px) { .yazi { padding: 24px 18px; border-radius: 16px; } nav { padding: 18px 16px; } main { padding: 4px 16px 48px; } }
-
-    /* ---- Liquid Glass (ana siteyle aynı dil) ---- */
-    :root { --cam-zemin: linear-gradient(135deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); --cam-kenar: rgba(255,255,255,0.13); --cam-isik: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.25); --cam-golge: 0 10px 40px rgba(0,0,0,0.35); --cam-filtre: blur(20px) saturate(170%); }
-    [data-theme="light"] { --cam-zemin: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.42)); --cam-kenar: rgba(255,255,255,0.85); --cam-isik: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(0,0,0,0.05); --cam-golge: 0 10px 40px rgba(30,40,90,0.12); }
-    body::before {
-        content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
-        background:
-            radial-gradient(38% 32% at 18% 22%, rgba(44,182,125,0.12), transparent 70%),
-            radial-gradient(34% 30% at 82% 18%, rgba(140,40,255,0.17), transparent 70%),
-            radial-gradient(42% 38% at 68% 78%, rgba(0,110,255,0.12), transparent 70%);
-        animation: camAurora 40s ease-in-out infinite alternate;
-    }
-    [data-theme="light"] body::before {
-        background:
-            radial-gradient(38% 32% at 18% 22%, rgba(44,182,125,0.2), transparent 70%),
-            radial-gradient(34% 30% at 82% 18%, rgba(140,60,255,0.18), transparent 70%),
-            radial-gradient(42% 38% at 68% 78%, rgba(0,120,255,0.16), transparent 70%);
-    }
-    @keyframes camAurora { 0% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(4%,-3%,0) rotate(8deg); } 100% { transform: translate3d(-3%,4%,0) rotate(-6deg); } }
-    .yazi {
-        background: var(--cam-zemin); -webkit-backdrop-filter: var(--cam-filtre); backdrop-filter: var(--cam-filtre);
-        border: 1px solid var(--cam-kenar); box-shadow: var(--cam-isik), var(--cam-golge);
-    }
-    nav {
-        position: sticky; top: 12px; z-index: 50; margin-top: 12px; border-radius: 20px;
-        background: rgba(255,255,255,0.045); -webkit-backdrop-filter: var(--cam-filtre); backdrop-filter: var(--cam-filtre);
-        border: 1px solid var(--cam-kenar); box-shadow: var(--cam-isik), 0 10px 30px rgba(0,0,0,0.22);
-    }
-    [data-theme="light"] nav { background: rgba(255,255,255,0.6); }
-    @media (max-width: 600px) { nav { margin: 10px 10px 0; top: 10px; } }
-    @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+    @media (max-width: 600px) { .yazi { padding: 24px 18px; border-radius: 16px; } }
 </style>

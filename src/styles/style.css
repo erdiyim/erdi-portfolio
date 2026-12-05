@@ -611,6 +611,7 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 /* ========================================= */
 .blog-icerik { width: 100%; max-width: 1200px; text-align: center; }
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
+.blog-tumu { display: flex; justify-content: center; margin-top: 40px; }
 .blog-kart {
     background: var(--renk-kart); border: 1px solid var(--renk-border);
     border-radius: 20px; padding: 32px 28px; text-align: left;
