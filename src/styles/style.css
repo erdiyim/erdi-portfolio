@@ -1367,12 +1367,13 @@ textarea.form-kontrol { resize: none; }
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    opacity: 0.6;
-    transition: opacity 0.3s;
     animation: scrollBounce 2s ease-in-out infinite;
     z-index: 5;
 }
-.scroll-indicator:hover { opacity: 1; }
+/* Soluklaştırma yalnızca fare simgesinde: kapsayıcıdaki opacity "Kaydır" yazısını da soluklaştırıp
+   kontrastı 4,5:1'in altına (3,3:1) düşürüyordu. */
+.scroll-fare { opacity: 0.6; transition: opacity 0.3s; }
+.scroll-indicator:hover .scroll-fare { opacity: 1; }
 .scroll-indicator span {
     font-family: var(--font-kod);
     font-size: 0.7rem;
