@@ -772,7 +772,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
             const message = form.message.value;
             const subject = encodeURIComponent(`Portfolio İletişim: ${name}`);
             const body = encodeURIComponent(`Ad: ${name}\nEmail: ${email}\n\nMesaj:\n${message}`);
-            window.location.href = `mailto:erdi-ocal@hotmail.com?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:info@erdiocal.com?subject=${subject}&body=${body}`;
             durumEl.textContent = mt.basarili;
             durumEl.className = 'form-durum basarili';
             form.reset();
