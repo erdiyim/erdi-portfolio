@@ -101,6 +101,9 @@ const ld = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <!-- Portre: ekran genişliğine göre 600/1000/1984 px; preload <img>'in srcset/sizes'ıyla birebir aynı olmalı -->
     <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/erdi-portrait-600.webp 600w, /erdi-portrait-1000.webp 1000w, /erdi-portrait.webp 1984w" imagesizes="(max-width: 768px) min(80vw, 350px), min(42vw, 650px)">
+    <!-- Masaüstünde LCP öğesi glitch tuvali: maskesi (style.css → .glitch-katman mask-image) bu görsel ve CSS'ten düşük öncelikle isteniyordu.
+         Mobilde tuval gizli (display:none), maske hiç indirilmez; media o yüzden 768px ve üstü. URL, style.css'teki mask-image ile aynı olmalı. -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/erdi-portrait-1000.webp" media="(min-width: 768px)">
     <!-- Kütüphaneler kendi sunucumuzdan, defer ile: sırayla çalışır (lenis → emailjs → app). app.js derlemede terser ile küçültülür. -->
     <script is:inline src="/lenis.min.js" defer></script>
     <script is:inline src="/emailjs.min.js" defer></script>
