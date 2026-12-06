@@ -1,11 +1,12 @@
 ---
-// Ana sayfadaki "Teknik Keşifler" bölümü: en yeni 4 yazının kartı + /blog/ bağlantısı. Veri: src/data/yazilar.js
+// Ana sayfadaki "Teknik Keşifler" bölümü: en yeni 2 yazının kartı + /blog/ bağlantısı. Veri: src/data/yazilar.js
+// Sayfayı kısaltmak için 4 karttan 2'ye indi; kalan yazılar "Tüm yazılar" ile /blog/ sayfasında.
 // Kart tıklanınca app.js, yazının içeriği yazilar[...] içinde varsa modalda açar; yoksa yazı sayfasına gider.
 import { YAZILAR } from '../../data/yazilar.js';
 
-const kartlar = YAZILAR.slice(0, 4);
-const animler = ['fade-up', 'fade-left', 'fade-up', 'fade-right'];
-const gecikmeler = [2, 2, 3, 4];
+const kartlar = YAZILAR.slice(0, 2);
+const animler = ['fade-right', 'fade-left'];
+const gecikmeler = [2, 3];
 // Kategori/etiket iki dilde aynıysa data-tr/data-en gerekmez
 const ceviri = (tr: string, en: string) => (tr === en ? {} : { 'data-tr': tr, 'data-en': en });
 ---
@@ -17,7 +18,7 @@ const ceviri = (tr: string, en: string) => (tr === en ? {} : { 'data-tr': tr, 'd
         <p class="aciklama-metin anim" data-anim="fade-up" data-delay="2" style="margin-bottom: 50px;" data-tr="İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum." data-en="Things I got stuck on while working, and how I solved them.">İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum.</p>
         <div class="blog-grid">
             {kartlar.map((y, i) => (
-            <article class="blog-kart anim" data-anim={animler[i % 4]} data-delay={gecikmeler[i % 4]} data-blog={y.slug}>
+            <article class="blog-kart anim" data-anim={animler[i % 2]} data-delay={gecikmeler[i % 2]} data-blog={y.slug}>
                 <div class="blog-kart-ust">
                     <span class="blog-kategori" {...ceviri(y.tr.kategori, y.en.kategori)}>{y.tr.kategori}</span>
                     <span class="blog-tarih">{y.yayin.slice(0, 4)}</span>
