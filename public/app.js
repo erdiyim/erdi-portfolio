@@ -1572,6 +1572,26 @@ function konfetiFirlat() {
 })();
 
 // ==========================================
+// ÖNCEKİ YILLAR (Kariyer zaman çizelgesi)
+// ==========================================
+(() => {
+    const btn = document.querySelector('.timeline-tumu');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        const zaman = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!zaman) return;
+        zaman.classList.remove('kapali');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.style.display = 'none';
+        // Düğme kaybolunca odak boşa düşmesin: ilk açılan kartın başlığına geç
+        const ilk = zaman.querySelector('.timeline-item.eski h3');
+        if (ilk) { ilk.setAttribute('tabindex', '-1'); ilk.focus({ preventScroll: true }); }
+        // Sayfa uzadı: Lenis kaydırma sınırını yeniden ölçsün
+        if (typeof lenis !== 'undefined' && lenis) lenis.resize();
+    });
+})();
+
+// ==========================================
 // REFERANS INDICATOR
 // ==========================================
 (() => {

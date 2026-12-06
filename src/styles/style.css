@@ -1073,6 +1073,10 @@ textarea.form-kontrol { resize: none; }
 .timeline-kart h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; }
 .timeline-kart p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.7; margin-bottom: 14px; }
 .timeline-etiketler { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Önceki yıllar: eski kartlar düğmeye basılana kadar gizli (Deneyim.astro) */
+.timeline.kapali .timeline-item.eski { display: none; }
+.timeline.kapali { padding-bottom: 0; }
+.timeline-tumu { margin-top: 10px; }
 .timeline-etiketler span {
     background: rgba(127,90,240,0.08); color: var(--renk-vurgu-metin);
     padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 600;
