@@ -52,8 +52,6 @@
 [data-theme="light"] .detay-item:hover { border-color: rgba(98,70,234,0.2); }
 [data-theme="light"] .detay-deger { color: #1a1a2e; }
 [data-theme="light"] .detay-alt { color: rgba(26,26,46,0.4); }
-[data-theme="light"] .deneyim-item { color: rgba(26,26,46,0.65); background: rgba(98,70,234,0.08); border-color: rgba(0,0,0,0.08); }
-[data-theme="light"] .deneyim-item:hover { color: #6246ea; }
 [data-theme="light"] .yetenek-satir dt { color: #1a1a2e; }
 [data-theme="light"] .yetenek-satir { border-bottom-color: rgba(0,0,0,0.08); }
 [data-theme="light"] .yetenek-satir:last-child { border-bottom: 0; }
@@ -495,14 +493,6 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .detay-deger { font-size: 0.95rem; color: rgba(255,255,255,0.85); font-weight: 600; }
 .detay-alt { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
 
-.deneyim-ozetler { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
-.deneyim-item {
-    font-size: 0.82rem; color: rgba(255,255,255,0.5);
-    padding: 8px 18px; border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 20px; background: rgba(127,90,240,0.03);
-    transition: all 0.3s ease; font-family: var(--font-kod);
-}
-.deneyim-item:hover { border-color: rgba(127,90,240,0.3); color: var(--renk-vurgu-metin); }
 
 /* ========================================= */
 /* --- YETENEKLER ---                        */
@@ -1563,9 +1553,9 @@ body::before {
 .timeline-kart.aktif-kart { border-color: rgba(127,90,240,0.35); }
 
 /* Küçük cam haplar ve butonlar */
-.dil-toggle, .tema-toggle, .canli-saat, .btn-cerceve, .sosyal-link, .deneyim-item, .nav-link-ozel,
+.dil-toggle, .tema-toggle, .canli-saat, .btn-cerceve, .sosyal-link, .nav-link-ozel,
 [data-theme="light"] .dil-toggle, [data-theme="light"] .tema-toggle, [data-theme="light"] .canli-saat,
-[data-theme="light"] .btn-cerceve, [data-theme="light"] .sosyal-link, [data-theme="light"] .deneyim-item {
+[data-theme="light"] .btn-cerceve, [data-theme="light"] .sosyal-link {
     background: var(--cam-pill);
     -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
     border: 1px solid var(--cam-kenar);
