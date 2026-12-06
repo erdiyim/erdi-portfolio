@@ -1084,89 +1084,6 @@ textarea.form-kontrol { resize: none; }
 [data-theme="light"] .timeline-etiketler span { background: rgba(98,70,234,0.08); color: #6246ea; border-color: rgba(98,70,234,0.15); }
 
 /* ========================================= */
-/* --- REFERANSLAR / TESTİMONİALS ---        */
-/* ========================================= */
-.referanslar-icerik { max-width: 1100px; margin: 0 auto; text-align: center; }
-.referans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; margin-top: 50px; }
-.referans-kart {
-    background: var(--renk-kart); border: 1px solid var(--renk-border);
-    border-radius: 20px; padding: 30px; text-align: left;
-    transition: all 0.3s ease; position: relative;
-}
-.referans-kart::before {
-    content: '"'; position: absolute; top: 16px; right: 24px;
-    font-size: 4rem; color: rgba(127,90,240,0.08); font-family: Georgia, serif; line-height: 1;
-}
-.referans-kart:hover { border-color: rgba(127,90,240,0.3); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
-.referans-ust { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.referans-avatar {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: linear-gradient(135deg, #7f5af0, #6246ea);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 0.85rem; color: #fffffe; flex-shrink: 0;
-}
-.referans-bilgi h3 { color: #fff; font-size: 0.95rem; margin: 0 0 2px; }
-.referans-bilgi span { color: rgba(255,255,255,0.6); font-size: 0.78rem; }
-.referans-kart > p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.75; font-style: italic; }
-.referans-yildizlar { margin-top: 16px; color: #ffd700; font-size: 0.9rem; letter-spacing: 2px; }
-/* Referans kaydırma indicator */
-.referans-indicator {
-    display: none;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-}
-.ind-nokta {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-.ind-nokta.aktif-nokta {
-    background: #7f5af0;
-    width: 20px;
-    border-radius: 3px;
-}
-@media (max-width: 768px) {
-    .referans-indicator { display: flex; }
-}
-/* Light mode referanslar */
-[data-theme="light"] .referans-kart { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08); }
-[data-theme="light"] .referans-kart::before { color: rgba(98,70,234,0.1); }
-[data-theme="light"] .referans-kart:hover { border-color: rgba(98,70,234,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
-[data-theme="light"] .referans-bilgi h3 { color: #1a1a2e; }
-[data-theme="light"] .referans-bilgi span { color: rgba(26,26,46,0.68); }
-[data-theme="light"] .referans-kart > p { color: rgba(26,26,46,0.6); }
-
-/* Mobilde referans carousel */
-@media (max-width: 768px) {
-    .referanslar-icerik {
-        max-width: 100%;
-        overflow: hidden;
-    }
-    .referans-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 16px;
-        padding: 0 16px 12px;
-        margin-left: -16px;
-        margin-right: -16px;
-        scrollbar-width: none;
-    }
-    .referans-grid::-webkit-scrollbar { display: none; }
-    .referans-kart {
-        min-width: 80vw;
-        max-width: 80vw;
-        scroll-snap-align: center;
-        flex-shrink: 0;
-    }
-    .referans-kart:hover { transform: none; }
-}
-
-/* ========================================= */
 /* --- PROJE DETAY MODAL ---                 */
 /* ========================================= */
 .proje-modal-overlay {
@@ -1461,7 +1378,7 @@ textarea.form-kontrol { resize: none; }
     .bolum-baslik { color: #000 !important; font-size: 18pt; }
     .aciklama-metin, p, span { color: #333 !important; }
     .vurgu { color: #4b32c3 !important; }
-    .proje-kart, .blog-kart, .referans-kart, .yetenek-liste, .timeline-kart {
+    .proje-kart, .blog-kart, .yetenek-liste, .timeline-kart {
         border: 1px solid #ccc !important; background: #fff !important;
         box-shadow: none !important; break-inside: avoid;
     }
@@ -1523,10 +1440,10 @@ body::before {
 }
 
 /* Büyük cam yüzeyler */
-.cam-kart-genis, .detay-item, .yetenek-liste, .proje-kart, .blog-kart, .referans-kart,
+.cam-kart-genis, .detay-item, .yetenek-liste, .proje-kart, .blog-kart,
 .timeline-kart, .hizmet-kart, .cookie-banner, .blog-modal, .proje-modal,
 [data-theme="light"] .cam-kart-genis, [data-theme="light"] .detay-item, [data-theme="light"] .yetenek-liste,
-[data-theme="light"] .proje-kart, [data-theme="light"] .blog-kart, [data-theme="light"] .referans-kart,
+[data-theme="light"] .proje-kart, [data-theme="light"] .blog-kart,
 [data-theme="light"] .timeline-kart, [data-theme="light"] .cookie-banner,
 [data-theme="light"] .blog-modal, [data-theme="light"] .proje-modal {
     background: var(--cam-zemin);
@@ -1536,13 +1453,13 @@ body::before {
 }
 .blog-modal, .proje-modal { background: linear-gradient(135deg, rgba(30,30,44,0.72), rgba(14,14,22,0.82)); }
 [data-theme="light"] .blog-modal, [data-theme="light"] .proje-modal { background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(245,247,250,0.8)); }
-.detay-item:hover, .proje-kart:hover, .blog-kart:hover, .referans-kart:hover,
+.detay-item:hover, .proje-kart:hover, .blog-kart:hover,
 .timeline-kart:hover, .hizmet-kart:hover {
     border-color: rgba(127,90,240,0.35);
     box-shadow: var(--cam-isik), 0 22px 55px rgba(0,0,0,0.4), 0 0 30px rgba(127,90,240,0.10);
 }
 [data-theme="light"] .detay-item:hover, [data-theme="light"] .proje-kart:hover,
-[data-theme="light"] .blog-kart:hover, [data-theme="light"] .referans-kart:hover, [data-theme="light"] .timeline-kart:hover,
+[data-theme="light"] .blog-kart:hover, [data-theme="light"] .timeline-kart:hover,
 [data-theme="light"] .hizmet-kart:hover {
     border-color: rgba(98,70,234,0.4);
     box-shadow: var(--cam-isik), 0 22px 55px rgba(30,40,90,0.16);
