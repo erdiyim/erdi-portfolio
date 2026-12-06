@@ -89,7 +89,7 @@
 [data-theme="light"] .bolum-ust-etiket { color: #6246ea; }
 [data-theme="light"] .detay-baslik { color: #6246ea; }
 [data-theme="light"] .istatistik-sayi { color: #6246ea; }
-[data-theme="light"] .istatistik-etiket { color: rgba(26,26,46,0.4); }
+[data-theme="light"] .istatistik-etiket { color: rgba(26,26,46,0.7); }
 [data-theme="light"] .hero-ust-etiket { color: #6246ea; }
 [data-theme="light"] .nav-link-ozel { color: #6246ea !important; border-color: rgba(98,70,234,0.3); }
 [data-theme="light"] .dil-toggle { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.1); }
@@ -274,8 +274,10 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .btn-ok { transition: transform 0.3s ease; }
 .btn:hover .btn-ok { transform: translateX(4px); }
 
-.hero-istatistik { display: flex; gap: 40px; }
+.hero-istatistik { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; }
 .istatistik-item { display: flex; flex-direction: column; }
+.adim-no { font-family: var(--font-kod); font-size: 0.75rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.55); margin-bottom: 2px; }
+[data-theme="light"] .adim-no { color: rgba(26,26,46,0.6); }
 .istatistik-sayi { font-size: 2rem; font-weight: 800; color: var(--renk-vurgu-metin); font-family: var(--font-kod); white-space: nowrap; }
 .istatistik-etiket { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 6px; line-height: 1.4; max-width: 13em; }
 
