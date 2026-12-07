@@ -1,0 +1,2 @@
+# Ortak PHP dosyaları yalnızca diğer dosyalardan çağrılır, tarayıcıdan açılmaz
+Require all denied

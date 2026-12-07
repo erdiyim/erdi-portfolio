@@ -1,0 +1,13 @@
+# Klasör listesi kapalı
+Options -Indexes
+
+# Her şey https üzerinden
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Ayar, örnek, belge ve dağıtım dosyalarına dışarıdan erişim yok
+<FilesMatch "^(config\.php|config\.ornek\.php|README\.md|\.cpanel\.yml|\.gitignore)$">
+    Require all denied
+</FilesMatch>
