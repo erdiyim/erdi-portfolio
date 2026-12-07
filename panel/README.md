@@ -21,13 +21,18 @@ Mail bildirimi EmailJS ile ayrıca gidiyor. Form iki yere birden gönderir: Emai
 
 ## Kurulum (bir kez)
 
-1. **cPanel → Alan Adları / Subdomains:** `panel.erdiocal.com` oluştur. Belge kökü (document root) örn. `panel.erdiocal.com/`.
-   Türkticaret DNS'inde `panel` için A kaydı hostingin IP'sini göstermeli. **erdiocal.com'un kendi A kaydı
-   Vercel'de (216.198.79.1) kalmalı; işlemden sonra kontrol et.**
-2. **cPanel → SSL/TLS Status (AutoSSL):** panel.erdiocal.com için sertifika çıkar.
-3. **cPanel → MySQL Veritabanları:** bir veritabanı ve kullanıcı oluştur, kullanıcıya veritabanında
+1. **Alt alan adı:** Türkticaret cPanel'i alt alan adı eklemeye izin vermiyor; Türkticaret Müşteri Paneli →
+   Hosting → Yönet → erdiocal.com → İşlemler → **Subdomainler** üzerinden `panel` eklenir, kök dizin
+   `panel.erdiocal.com` (public_html dışında).
+   Ardından Türkticaret **DNS Yönetimi**'nde `panel` için A kaydı → hostingin IP'si (detay sayfasında yazar).
+   **erdiocal.com'un kendi A kaydı Vercel'de (216.198.79.1) kalmalı; her işlemden sonra kontrol et.**
+2. **cPanel → SSL/TLS Certificates (Wizard):** yalnızca `panel.erdiocal.com` seçilip **Let's Encrypt** ile
+   ücretsiz sertifika alınır; süresi dolmadan 30 gün önce kendiliğinden yenilenir.
+3. **cPanel → Manage My Databases:** bir veritabanı ve kullanıcı oluştur, kullanıcıya veritabanında
    ALL PRIVILEGES ver.
-4. Bu klasördeki dosyaları belge köküne yükle (`config.ornek.php` dahil).
+4. Bu klasördeki dosyaları belge köküne yükle (`config.ornek.php` dahil, README hariç). Sunucuda cPanel'in
+   yazdığı bir `.htaccess` varsa üzerine yazma: bu dosyadaki kuralları en üste koy, cPanel'in
+   `# BEGIN cPanel-generated ... # END` bloğunu altında bırak.
 5. **cPanel → Dosya Yöneticisi:** `config.ornek.php` dosyasını `config.php` adıyla kopyala, düzenle:
    veritabanı adı/kullanıcısı/şifresi, `ip_tuzu` (rastgele uzun metin), `kurulum_anahtari` (geçici).
 6. Tarayıcıda `https://panel.erdiocal.com/kurulum.php` → kurulum anahtarı + kullanıcı adı + şifre (en az 12).

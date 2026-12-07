@@ -5,9 +5,11 @@ Options -Indexes
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# SSL yenilemesinin doğrulama dosyaları yönlendirilmez
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Ayar, örnek, belge ve dağıtım dosyalarına dışarıdan erişim yok
-<FilesMatch "^(config\.php|config\.ornek\.php|README\.md|\.cpanel\.yml|\.gitignore)$">
+# Ayar, örnek, belge, dağıtım ve PHP ayar dosyalarına dışarıdan erişim yok
+<FilesMatch "^(config\.php|config\.ornek\.php|README\.md|\.cpanel\.yml|\.gitignore|php\.ini|\.user\.ini)$">
     Require all denied
 </FilesMatch>
