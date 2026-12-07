@@ -2,7 +2,6 @@
 /* --- GENEL AYARLAR ---                     */
 /* ========================================= */
 :root {
-    --hue: 255;
     --renk-bg: #16161a;
     --renk-metin: #fffffe;
     --renk-metin-soluk: #94a1b2;
@@ -1426,6 +1425,8 @@ body::before {
     animation: camAurora 40s ease-in-out infinite alternate;
     will-change: transform;
 }
+/* Kaydırırken aurora durur: arkadaki ışık her karede değişince tüm cam yüzeyler yeniden bulanıklaştırılıyordu (app.js → KAYDIRMA SIRASINDA ARKA PLANI DURAKLAT) */
+.kaydiriliyor body::before { animation-play-state: paused; }
 [data-theme="light"] body::before {
     background:
         radial-gradient(38% 32% at 18% 22%, rgba(44,182,125,0.2), transparent 70%),

@@ -307,8 +307,8 @@ window._agirMotorlar.push(function glitchMotorBaslat() {
     function animate(timestamp) {
         animId = requestAnimationFrame(animate);
 
-        // Henüz ölçülmediyse ya da viewport dışındaysa render atla
-        if (!grid || !gorunur) return;
+        // Henüz ölçülmediyse, viewport dışındaysa ya da sayfa kaydırılıyorsa render atla
+        if (!grid || !gorunur || window._kaydiriliyor) return;
 
         if (timestamp - lastGlitchTime >= GLITCH_SPEED) {
             updateGlitch();
@@ -517,16 +517,15 @@ function parcacikOlustur() {
     for (let i = 0; i < count; i++) parcaciklar.push(new Parcacik());
 }
 
-let _hueFrame = 0;
 function render() {
     requestAnimationFrame(render);
+    // Kaydırma sırasında çizme: tuval son karesinde kalır (bkz. KAYDIRMA SIRASINDA ARKA PLANI DURAKLAT)
+    if (window._kaydiriliyor) return;
     c.clearRect(0, 0, tuval.width, tuval.height);
     hueFaz += 0.004; hue = 255 + 15 * Math.sin(hueFaz);
     window._particleHue = hue;
-    // CSS custom property'yi her 5 frame'de güncelle (repaint azalt)
-    if (++_hueFrame % 5 === 0) {
-        document.documentElement.style.setProperty('--hue', hue);
-    }
+    // Not: eskiden burada her 5 karede :root'a --hue yazılıyordu; CSS'te kullanan yoktu ama
+    // her yazım tüm sayfanın stilini yeniden hesaplatıyordu (~3 ms). Kaldırıldı.
 
     const len = parcaciklar.length;
     c.fillStyle = `hsla(${hue}, 100%, 60%, 0.7)`;
@@ -605,6 +604,24 @@ const hamburger = document.getElementById('hamburger');
 const mobilMenu = document.getElementById('mobil-menu');
 
 window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); }, { passive: true });
+
+// ==========================================
+// KAYDIRMA SIRASINDA ARKA PLANI DURAKLAT
+// ==========================================
+// Sayfada backdrop-filter'lı ~44 cam yüzey var. Arkalarındaki parçacık tuvali, glitch tuvali ve aurora
+// (body::before) her karede değişince her camın bulanıklığı her karede yeniden hesaplanıyor; kaydırırken
+// kare düşüyordu. Kaydırma sürerken üçü de durur, son kaydırma olayından 150 ms sonra devam eder.
+// Lenis yumuşak kaydırması da scroll olayı ürettiği için animasyon bitene kadar duraklı kalır.
+window._kaydiriliyor = false;
+(() => {
+    let zamanlayici;
+    const kok = document.documentElement;
+    window.addEventListener('scroll', () => {
+        if (!window._kaydiriliyor) { window._kaydiriliyor = true; kok.classList.add('kaydiriliyor'); }
+        clearTimeout(zamanlayici);
+        zamanlayici = setTimeout(() => { window._kaydiriliyor = false; kok.classList.remove('kaydiriliyor'); }, 150);
+    }, { passive: true });
+})();
 
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('aktif');
