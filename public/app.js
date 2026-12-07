@@ -758,6 +758,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const EMAILJS_PUBLIC_KEY = 'Bo16beLb1nd0W-st5';
     const EMAILJS_SERVICE_ID = 'service_4akwrb6';
     const EMAILJS_TEMPLATE_ID = 'template_52zrbgs';
+    // Mesajlar ayrıca panelde saklanır (panel.erdiocal.com, Türkticaret hostingi; kod: panel/)
+    const PANEL_API = 'https://panel.erdiocal.com/api/mesaj.php';
 
     if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
         emailjs.init(EMAILJS_PUBLIC_KEY);
@@ -797,7 +799,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
             return;
         }
 
-        // EmailJS ile gönder
+        // EmailJS (mail) ve panel (kayıt) birlikte; biri başarılıysa mesaj ulaşmış sayılır
         durumEl.textContent = mt.gonderiliyor;
         durumEl.className = 'form-durum';
         gonderBtn.disabled = true;
@@ -808,7 +810,26 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         if (btnOk) btnOk.style.display = 'none';
         gonderBtn.classList.add('yukleniyor');
 
-        emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+        const mailGonder = typeof emailjs !== 'undefined'
+            ? emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+            : Promise.reject(new Error('EmailJS yüklenmedi'));
+        const panelGonder = fetch(PANEL_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                ad: form.from_name.value,
+                email: form.from_email.value,
+                mesaj: form.message.value,
+                dil,
+                sayfa: location.pathname,
+                website: honeypot ? honeypot.value : ''
+            })
+        }).then(r => { if (!r.ok) throw new Error('Panel ' + r.status); });
+
+        Promise.allSettled([mailGonder, panelGonder])
+            .then(sonuclar => {
+                if (!sonuclar.some(s => s.status === 'fulfilled')) throw new Error('Gönderilemedi');
+            })
             .then(() => {
                 durumEl.textContent = mt.basarili;
                 durumEl.className = 'form-durum basarili';
