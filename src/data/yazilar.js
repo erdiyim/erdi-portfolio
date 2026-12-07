@@ -9,6 +9,25 @@ export { SITE };
 
 export const YAZILAR = [
   {
+    // Müşteri odaklı ilk yazı: aranacak kişi işletme sahibi, yazılımcı değil
+    slug: 'google-ads-hatalari',
+    yayin: '2026-12-07',
+    anahtar: 'Google Ads, geniş eşleme, negatif anahtar kelime, dönüşüm takibi, küçük işletme reklam',
+    aciklama: "Küçük işletmelerin Google Ads'te bütçesini en çok yiyen 5 hata: geniş eşleme, negatif kelime eksikliği, yanlış açılış sayfası, dönüşüm takibi ve konum ayarı. Mobilya ve iç mimarlık örnekleriyle.",
+    tr: {
+      kategori: 'Google Ads', tarih: 'Aralık 2026',
+      baslik: "Küçük İşletmelerin Google Ads'te Yaptığı 5 Hata",
+      ozet: 'Mobilya ve iç mimarlık firmaları için kampanya kurarken en sık gördüğüm hata geniş eşleme. Bütçeyi en çok yiyen beş ayar ve nasıl düzeltileceği.',
+      etiketler: ['Google Ads', 'Reklam', 'Küçük İşletme'],
+    },
+    en: {
+      kategori: 'Google Ads', tarih: 'December 2026',
+      baslik: '5 Google Ads Mistakes Small Businesses Make',
+      ozet: 'The mistake I see most when setting up campaigns for furniture and interior design businesses is broad match. Five settings that eat the most budget, and how to fix them.',
+      etiketler: ['Google Ads', 'Advertising', 'Small Business'],
+    },
+  },
+  {
     slug: 'astro-gecisi',
     yayin: '2026-12-04',
     anahtar: 'Astro, Statik Site, Performans, Vercel',
