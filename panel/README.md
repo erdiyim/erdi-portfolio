@@ -35,7 +35,7 @@ Mail bildirimi EmailJS ile ayrıca gidiyor. Form iki yere birden gönderir: Emai
    `# BEGIN cPanel-generated ... # END` bloğunu altında bırak.
 5. **cPanel → Dosya Yöneticisi:** `config.ornek.php` dosyasını `config.php` adıyla kopyala, düzenle:
    veritabanı adı/kullanıcısı/şifresi, `ip_tuzu` (rastgele uzun metin), `kurulum_anahtari` (geçici).
-6. Tarayıcıda `https://panel.erdiocal.com/kurulum.php` → kurulum anahtarı + kullanıcı adı + şifre (en az 12).
+6. Tarayıcıda `https://panel.erdiocal.com/kurulum.php` → kurulum anahtarı + kullanıcı adı + şifre (en az 10).
 7. `kurulum.php` dosyasını sunucudan **sil**.
 8. `https://panel.erdiocal.com/` → giriş.
 

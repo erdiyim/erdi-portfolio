@@ -31,8 +31,8 @@ if (!$kilitli && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $hata = 'Kurulum anahtarı yanlış.';
     } elseif (!preg_match('/^[A-Za-z0-9_.-]{3,60}$/', $kullanici)) {
         $hata = 'Kullanıcı adı 3–60 karakter olmalı (harf, rakam, _ . -).';
-    } elseif (mb_strlen($sifre) < 12) {
-        $hata = 'Şifre en az 12 karakter olmalı.';
+    } elseif (mb_strlen($sifre) < 10) {
+        $hata = 'Şifre en az 10 karakter olmalı.';
     } elseif (!hash_equals($sifre, $sifre2)) {
         $hata = 'Şifreler aynı değil.';
     } else {
@@ -59,8 +59,8 @@ if ($tamam) {
         . '<input type="hidden" name="csrf" value="' . e(csrf_belirteci()) . '">'
         . '<label>Kurulum anahtarı (config.php\'deki)<input type="password" name="anahtar" required></label>'
         . '<label>Kullanıcı adı<input type="text" name="kullanici" required minlength="3" maxlength="60" value="' . e($_POST['kullanici'] ?? '') . '"></label>'
-        . '<label>Şifre (en az 12 karakter)<input type="password" name="sifre" required minlength="12" autocomplete="new-password"></label>'
-        . '<label>Şifre tekrar<input type="password" name="sifre2" required minlength="12" autocomplete="new-password"></label>'
+        . '<label>Şifre (en az 10 karakter)<input type="password" name="sifre" required minlength="10" autocomplete="new-password"></label>'
+        . '<label>Şifre tekrar<input type="password" name="sifre2" required minlength="10" autocomplete="new-password"></label>'
         . '<button type="submit" class="dugme">Hesabı oluştur</button>'
         . '</form>';
 }
