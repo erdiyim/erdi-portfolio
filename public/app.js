@@ -755,9 +755,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     // EmailJS başlat — SEN BUNU KENDİ HESABINLA DEĞİŞTİRMELİSİN
     // https://www.emailjs.com adresinden ücretsiz hesap aç
     // Service ID, Template ID ve Public Key'ini aşağıya yaz
-    const EMAILJS_PUBLIC_KEY = 'Bo16beLb1nd0W-st5';
-    const EMAILJS_SERVICE_ID = 'service_4akwrb6';
-    const EMAILJS_TEMPLATE_ID = 'template_52zrbgs';
+    // EmailJS hesabı: info@erdiocal.com (Gmail servisi, şablon alıcısı info@erdiocal.com)
+    const EMAILJS_PUBLIC_KEY = 'o5SZlPkcF9nHXgJHk';
+    const EMAILJS_SERVICE_ID = 'service_r8gyh5m';
+    const EMAILJS_TEMPLATE_ID = 'template_2el9v4b';
     // Mesajlar ayrıca panelde saklanır (panel.erdiocal.com, Türkticaret hostingi; kod: panel/)
     const PANEL_API = 'https://panel.erdiocal.com/api/mesaj.php';
 
