@@ -1,0 +1,161 @@
+---
+// /gizlilik/ ve /en/gizlilik/: sitenin (erdiocal.com) gizlilik ve KVKK aydınlatma metni.
+// /privacy ise oyunun (Luxury Pawn Shop Simulator) politikası; mağaza bağlantıları onu gösterir, ona dokunma.
+// Metin iki dilde ayrı yazılı (uzun hukuki metin; data-en ile değil). Veri akışı değişirse (yeni form alanı,
+// yeni analitik, panelin taşınması) bu dosyayı ve GUNCELLEME tarihini güncelle.
+import BlogKabuk from './BlogKabuk.astro';
+import { SITE } from '../lib/dil.js';
+
+interface Props { dil: 'tr' | 'en'; }
+const { dil } = Astro.props;
+
+const GUNCELLEME = { iso: '2026-12-07', tr: '7 Aralık 2026', en: '7 December 2026' };
+const baslik = dil === 'tr' ? 'Gizlilik ve KVKK Aydınlatma Metni' : 'Privacy Policy';
+const aciklama = dil === 'tr'
+  ? 'erdiocal.com hangi kişisel verileri, neden ve ne kadar süre işler: iletişim formu, Google Analytics, çerezler ve KVKK kapsamındaki haklarınız.'
+  : 'What personal data erdiocal.com processes, why and for how long: the contact form, Google Analytics, cookies and your rights.';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: baslik,
+  url: dil === 'tr' ? `${SITE}/gizlilik/` : `${SITE}/en/gizlilik/`,
+  inLanguage: dil === 'tr' ? 'tr-TR' : 'en-US',
+  dateModified: GUNCELLEME.iso,
+};
+---
+<BlogKabuk dil={dil} yol="/gizlilik/" baslik={baslik} aciklama={aciklama} ogTur="website" ld={ld}
+  geri={{ href: '/', tr: '← Ana sayfa', en: '← Home' }}>
+  <article class="yasal">
+    <h1>{baslik}</h1>
+    <p class="tarih">{dil === 'tr' ? `Son güncelleme: ${GUNCELLEME.tr}` : `Last updated: ${GUNCELLEME.en}`}</p>
+
+    {dil === 'tr' ? (
+      <Fragment>
+        <section class="cam">
+          <h2>1. Veri sorumlusu</h2>
+          <p>Bu metin <strong>www.erdiocal.com</strong> sitesini kapsar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu <strong>Mehmet Erdi Öcal</strong>'dır. İletişim: <a href="mailto:info@erdiocal.com">info@erdiocal.com</a>.</p>
+          <p class="not">Luxury Pawn Shop Simulator oyununun gizlilik politikası ayrıdır: <a href="/privacy">erdiocal.com/privacy</a>.</p>
+        </section>
+
+        <section class="cam">
+          <h2>2. Hangi verileri, neden işliyorum</h2>
+          <h3>İletişim formu</h3>
+          <ul>
+            <li><strong>Veriler:</strong> adınız, e-posta adresiniz, mesajınız; ayrıca formu gönderdiğiniz sayfa, dil, tarayıcı bilgisi (user agent) ve IP adresinizin geri döndürülemez özeti (hash). IP adresinizin kendisi saklanmaz.</li>
+            <li><strong>Amaç:</strong> mesajınızı okumak ve size dönmek; özet IP ile spam ve aşırı gönderimi sınırlamak.</li>
+            <li><strong>Hukuki sebep:</strong> bir sözleşmenin kurulmasıyla doğrudan ilgili olması (teklif talebi) ve meşru menfaat (KVKK m. 5/2-c ve 5/2-f).</li>
+            <li><strong>Nereye gider:</strong> mesaj iki yere birden gönderilir. (1) Türkiye'de barındırılan mesaj panelimin veritabanına (Türkticaret). (2) Bildirim e-postası olarak EmailJS ve Google Gmail üzerinden info@erdiocal.com adresine. EmailJS ve Google'ın sunucuları yurt dışındadır.</li>
+          </ul>
+          <h3>Ziyaret istatistikleri (Google Analytics)</h3>
+          <ul>
+            <li>Yalnızca çerez bildirimindeki <strong>Kabul Et</strong>'e basarsanız yüklenir. Reddederseniz Google Analytics hiç çalışmaz.</li>
+            <li><strong>Veriler:</strong> ziyaret edilen sayfalar, ziyaret süresi, yaklaşık konum (ülke/şehir), cihaz ve tarayıcı türü, Google'ın çerez kimliği.</li>
+            <li><strong>Amaç:</strong> sitenin hangi bölümlerinin işe yaradığını görmek. <strong>Hukuki sebep:</strong> açık rızanız (KVKK m. 5/1). Rızanızı istediğiniz an geri alabilirsiniz (aşağıda).</li>
+          </ul>
+          <h3>Barındırma kayıtları</h3>
+          <p>Site Vercel üzerinde yayınlanır. Vercel, güvenlik ve hizmetin çalışması için IP adresi, istek zamanı ve tarayıcı bilgisi gibi teknik kayıtları kısa süreliğine tutar (meşru menfaat).</p>
+          <h3>Tarayıcınızda kalanlar</h3>
+          <p>Sitenin kendisi takip çerezi kullanmaz. Tarayıcınızın yerel depolamasında yalnızca üç tercih tutulur ve sunucuya gönderilmez: tema (açık/koyu), dil ve çerez tercihiniz.</p>
+        </section>
+
+        <section class="cam">
+          <h2>3. Saklama süresi</h2>
+          <ul>
+            <li><strong>Form mesajları</strong> (özet IP ve tarayıcı bilgisi dahil): yazışma bittikten sonra en geç 2 yıl saklanır, sonra silinir. Daha önce silinmesini isteyebilirsiniz. Bildirim e-postası da aynı süre sonunda silinir.</li>
+            <li><strong>Google Analytics:</strong> Google'ın saklama ayarına göre (en fazla 14 ay).</li>
+          </ul>
+        </section>
+
+        <section class="cam">
+          <h2>4. Yurt dışına aktarım</h2>
+          <p>Bildirim e-postası (EmailJS, Google) ve Google Analytics verileri, bu hizmetlerin yurt dışındaki sunucularında işlenir. Formu göndererek ya da çerezleri kabul ederek bu aktarıma açık rıza vermiş olursunuz (KVKK m. 9). Panel veritabanı Türkiye'dedir.</p>
+          <p>Sağlayıcıların politikaları: <a href="https://www.emailjs.com/legal/privacy-policy/" rel="noopener">EmailJS</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a>, <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>.</p>
+        </section>
+
+        <section class="cam">
+          <h2>5. Haklarınız</h2>
+          <p>KVKK m. 11 kapsamında; verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, aktarıldığı tarafları öğrenme, itiraz etme ve zarara uğradıysanız tazminat isteme haklarına sahipsiniz.</p>
+          <ul>
+            <li><strong>Talep için:</strong> <a href="mailto:info@erdiocal.com">info@erdiocal.com</a> adresine yazın. En geç 30 gün içinde yanıtlarım.</li>
+            <li><strong>Analitik rızasını geri almak için:</strong> tarayıcınızda bu sitenin verilerini (çerezler ve site verileri) silin; çerez bildirimi tekrar çıkar, <strong>Reddet</strong>'i seçin.</li>
+          </ul>
+        </section>
+
+        <section class="cam">
+          <h2>6. Değişiklikler</h2>
+          <p>Bu metni değiştirirsem yukarıdaki tarihi güncellerim.</p>
+        </section>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <section class="cam">
+          <h2>1. Controller</h2>
+          <p>This policy covers <strong>www.erdiocal.com</strong>. The data controller is <strong>Mehmet Erdi Öcal</strong>, based in Istanbul, Turkey. Contact: <a href="mailto:info@erdiocal.com">info@erdiocal.com</a>.</p>
+          <p class="not">The Luxury Pawn Shop Simulator game has its own policy: <a href="/privacy">erdiocal.com/privacy</a>.</p>
+        </section>
+
+        <section class="cam">
+          <h2>2. What I process and why</h2>
+          <h3>Contact form</h3>
+          <ul>
+            <li><strong>Data:</strong> your name, e-mail address and message; also the page you sent it from, language, browser information (user agent) and a one-way hash of your IP address. Your IP address itself is not stored.</li>
+            <li><strong>Purpose:</strong> to read your message and reply; the hashed IP is used only to limit spam and flooding.</li>
+            <li><strong>Legal basis:</strong> steps prior to a contract (your enquiry) and legitimate interests.</li>
+            <li><strong>Where it goes:</strong> your message is sent to two places. (1) My message panel's database, hosted in Turkey (Türkticaret). (2) A notification e-mail to info@erdiocal.com via EmailJS and Google Gmail, whose servers are outside Turkey.</li>
+          </ul>
+          <h3>Visit statistics (Google Analytics)</h3>
+          <ul>
+            <li>Loaded only if you press <strong>Accept</strong> on the cookie notice. If you decline, Google Analytics does not run at all.</li>
+            <li><strong>Data:</strong> pages visited, time on site, approximate location (country/city), device and browser type, Google's cookie ID.</li>
+            <li><strong>Purpose:</strong> to see which parts of the site are useful. <strong>Legal basis:</strong> your consent, which you can withdraw at any time (see below).</li>
+          </ul>
+          <h3>Hosting logs</h3>
+          <p>The site is served by Vercel, which briefly keeps technical logs such as IP address, request time and browser information for security and to run the service (legitimate interests).</p>
+          <h3>Stored in your browser</h3>
+          <p>The site itself uses no tracking cookies. Only three preferences are kept in your browser's local storage and never sent to a server: theme (light/dark), language and your cookie choice.</p>
+        </section>
+
+        <section class="cam">
+          <h2>3. Retention</h2>
+          <ul>
+            <li><strong>Form messages</strong> (including the hashed IP and browser information): kept for at most 2 years after our conversation ends, then deleted. You can ask for earlier deletion. The notification e-mail is deleted on the same schedule.</li>
+            <li><strong>Google Analytics:</strong> per Google's retention setting (at most 14 months).</li>
+          </ul>
+        </section>
+
+        <section class="cam">
+          <h2>4. International transfers</h2>
+          <p>Notification e-mails (EmailJS, Google) and Google Analytics data are processed on these providers' servers outside Turkey. The panel database is in Turkey.</p>
+          <p>Provider policies: <a href="https://www.emailjs.com/legal/privacy-policy/" rel="noopener">EmailJS</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a>, <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>.</p>
+        </section>
+
+        <section class="cam">
+          <h2>5. Your rights</h2>
+          <p>Under Turkey's Personal Data Protection Law (KVKK) and, where it applies, the GDPR, you can ask whether I process your data and request access, correction, deletion or a copy, object to processing, and learn who it was shared with.</p>
+          <ul>
+            <li><strong>To make a request:</strong> e-mail <a href="mailto:info@erdiocal.com">info@erdiocal.com</a>. I reply within 30 days.</li>
+            <li><strong>To withdraw analytics consent:</strong> clear this site's data (cookies and site data) in your browser; the cookie notice appears again and you can choose <strong>Decline</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="cam">
+          <h2>6. Changes</h2>
+          <p>If I change this policy, I will update the date above.</p>
+        </section>
+      </Fragment>
+    )}
+  </article>
+</BlogKabuk>
+
+<style>
+  .yasal h1 { margin-bottom: 4px; }
+  .tarih { font-size: 0.85rem; margin-bottom: 20px; }
+  .yasal section { border-radius: 18px; padding: 20px 22px; margin: 16px 0; }
+  .yasal h2 { color: var(--guclu); font-size: 1.15rem; margin-bottom: 8px; }
+  .yasal h3 { color: var(--guclu); font-size: 0.98rem; margin: 14px 0 4px; }
+  .yasal ul { padding-left: 20px; margin: 6px 0; }
+  .yasal li { margin: 4px 0; }
+  .yasal p + p { margin-top: 8px; }
+  .yasal strong { color: var(--guclu); }
+  .not { font-size: 0.9rem; }
+</style>

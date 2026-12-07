@@ -816,6 +816,8 @@ textarea.form-kontrol { resize: none; }
 .form-durum { margin-top: 12px; font-size: 0.85rem; font-family: var(--font-kod); min-height: 20px; }
 .form-durum.basarili { color: var(--renk-vurgu-metin); }
 .form-durum.hata { color: #ff4444; }
+.form-kvkk { margin-top: 4px; font-size: 0.78rem; color: var(--renk-metin-soluk); }
+.form-kvkk a, .footer-gizlilik, .cookie-banner p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 
 /* ========================================= */
@@ -836,6 +838,7 @@ textarea.form-kontrol { resize: none; }
     mask: url(/img/shaperon-works.png) center / contain no-repeat;
 }
 .footer-sag p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.footer-sag p + p { margin-top: 4px; }
 
 /* ========================================= */
 /* --- SCROLLBAR ---                         */

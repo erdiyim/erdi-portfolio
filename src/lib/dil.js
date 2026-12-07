@@ -29,7 +29,7 @@ export const ogLocale = (dil) => (dil === 'en' ? 'en_US' : 'tr_TR');
 
 // İki dilli olan site içi yollar: bunlara giden bağlantılar /en/ sürümüne çevrilir.
 // (Görseller, fontlar, CV, /privacy, /support gibi tek dilli adresler olduğu gibi kalır.)
-const IKI_DILLI = /^\/(?:$|#|\?|blog(?:\/|$)|projeler\/)/;
+const IKI_DILLI = /^\/(?:$|#|\?|blog(?:\/|$)|projeler\/|gizlilik(?:\/|$))/;
 const enBaglanti = (deger) => (deger && IKI_DILLI.test(deger) ? `/en${deger}` : deger);
 
 // public/app.js → metniYaz ile aynı kural: çeviride gerçek HTML etiketi varsa HTML olarak yazılır

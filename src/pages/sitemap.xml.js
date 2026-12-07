@@ -14,6 +14,7 @@ const sayfalar = [
   ...VAKALAR.map((v) => ({ yol: `/projeler/${v.slug}/`, lastmod: '2026-12-06', changefreq: 'monthly', priority: '0.8', iki: true })),
   { yol: '/blog/', lastmod: blogSon, changefreq: 'weekly', priority: '0.8', iki: true },
   ...YAZILAR.map((y) => ({ yol: `/blog/${y.slug}/`, lastmod: sonDegisiklik(y), changefreq: 'monthly', priority: '0.7', iki: true })),
+  { yol: '/gizlilik/', lastmod: '2026-12-07', changefreq: 'yearly', priority: '0.3', iki: true },
   { yol: '/privacy', lastmod: '2026-10-29', changefreq: 'yearly', priority: '0.2' },
   { yol: '/support', lastmod: '2026-11-03', changefreq: 'yearly', priority: '0.2' },
 ];
