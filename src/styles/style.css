@@ -210,6 +210,9 @@ body { background-color: var(--renk-bg); color: var(--renk-metin); font-family: 
 .arka-yazi { top: 15%; z-index: 0; }
 .on-yazi { top: 55%; z-index: 0; }
 .kayan-yazi { font-size: 10vw; font-weight: 900; text-transform: uppercase; letter-spacing: -2px; display: inline-block; }
+/* Metin öğede değil, ::before'da: dekoratif yazı kontrast denetimine (Lighthouse/axe) girmesin */
+.kayan-yazi::before { content: attr(data-yazi-tr); }
+html[lang="en"] .kayan-yazi::before { content: attr(data-yazi-en); }
 .gri-yazi { color: rgba(255,255,255,0.05); animation: yaziSola 50s linear infinite; }
 .beyaz-yazi { color: rgba(255,255,255,0.08); animation: yaziSaga 40s linear infinite; }
 @keyframes yaziSola { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
