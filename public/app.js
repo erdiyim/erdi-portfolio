@@ -646,7 +646,9 @@ const scrollObs = new IntersectionObserver((entries) => {
             entry.target.classList.add('gorunur');
         }
     });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+// Öğe ekrana girmeden ~%15 önce tetiklenir: hızlı kaydırmada bölümler boş görünmesin diye
+// animasyon, öğe görünür olduğunda çoktan başlamış oluyor.
+}, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
 
 document.querySelectorAll('.anim').forEach(el => {
     if (!el.closest('#ana-ekran')) scrollObs.observe(el);
