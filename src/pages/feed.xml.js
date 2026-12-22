@@ -19,9 +19,9 @@ export function GET() {
   const govde = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Erdi Öcal — Teknik Yazılar</title>
+    <title>Erdi Öcal — SEO, Reklam ve Web Notları</title>
     <link>${SITE}/blog/</link>
-    <description>Erdi Öcal'ın web geliştirme, frontend, backend ve DevOps üzerine teknik yazıları.</description>
+    <description>Erdi Öcal'ın işletmeler için SEO, Google Ads ve web siteleri üzerine yazıları.</description>
     <language>tr</language>
     <lastBuildDate>${rfc822(YAZILAR[0].yayin)}</lastBuildDate>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>

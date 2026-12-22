@@ -3,6 +3,50 @@
 
 export const VAKALAR = [
   {
+    // Öne çıkan müşteri işi: tasarım ve kod baştan sona Erdi'nin; SEO/GEO çalışması Aralık 2026'da başladı.
+    // Sonuç rakamı yok: rakamlar oturunca "Durum" bölümüne eklenecek (uydurma rakam yazılmaz).
+    // Görseller canlı siteden alındı (masaüstü 1440×810, telefon 375 px ekran 516×1010).
+    slug: 'osman-cihan',
+    baslik: { tr: 'Osman Cihan · İç Mimar', en: 'Osman Cihan · Interior Designer' },
+    kategori: { tr: 'Web Sitesi · Müşteri Projesi', en: 'Website · Client Project' },
+    ozet: {
+      tr: "İznik'te villa, mutfak ve banyo projeleri yapan bir iç mimarın sitesi. Tasarımından koduna kadar baştan sona ben yaptım: projeleri galerilerle gösteriyor, çalışma sürecini anlatıyor ve ziyaretçiyi tek dokunuşla WhatsApp'a ya da showroom'a yönlendiriyor.",
+      en: 'The website of an interior designer in İznik who does villas, kitchens and bathrooms. I designed and built it end to end: it shows the work in galleries, explains the process and takes visitors to WhatsApp or the showroom in one tap.'
+    },
+    meta: [
+      { e: { tr: 'Rol', en: 'Role' }, d: { tr: 'Tasarım, geliştirme, SEO ve GEO', en: 'Design, development, SEO and GEO' } },
+      { e: { tr: 'Müşteri', en: 'Client' }, d: { tr: 'Osman Cihan · OC Home Concept, İznik', en: 'Osman Cihan · OC Home Concept, İznik' } },
+      { e: { tr: 'Kapsam', en: 'Scope' }, d: { tr: '9 sayfa: projeler, süreç, markalar, hakkımda', en: '9 pages: projects, process, brands, about' } },
+      { e: { tr: 'Araçlar', en: 'Tools' }, d: { tr: 'Astro, Cloudflare, Schema.org', en: 'Astro, Cloudflare, Schema.org' } }
+    ],
+    butonlar: [
+      { href: 'https://osmancihan.com', dis: true, dolu: true, m: { tr: 'Siteyi Ziyaret Et →', en: 'Visit the Website →' } }
+    ],
+    kapak: { src: '/img/projeler/osmancihan/ana-sayfa.webp', oran: '16 / 9', w: 1440, h: 810,
+      alt: { tr: "osmancihan.com ana sayfası: siyah ve altın tonlarında villa fotoğrafı, Osman Cihan'ın portresi ve imzası", en: "osmancihan.com home page: a villa photo in black and gold with Osman Cihan's portrait and signature" } },
+    bolumler: [
+      { b: { tr: 'Hedef', en: 'The Goal' }, h: {
+        tr: `<p>Osman Cihan İznik ve Bursa'da villa, konut, mutfak ve banyo projelerini tasarlayıp anahtar teslim uyguluyor. Sitenin üç işi vardı: işleri onun tarzına yakışır biçimde göstermek, ziyaretçinin nasıl çalışıldığını ilk görüşmeden önce anlamasını sağlamak ve iletişimi tek dokunuşa indirmek. Bir de İznik ve Bursa'da iç mimar arayan kişinin onu bulabilmesi.</p>`,
+        en: `<p>Osman Cihan designs villas, homes, kitchens and bathrooms in İznik and Bursa and delivers them turnkey. The site had three jobs: show the work in a way that fits his style, let visitors understand how he works before the first meeting, and make getting in touch a single tap. And let people looking for an interior designer in İznik and Bursa find him.</p>` } },
+      { b: { tr: 'Neler Yaptım', en: 'What I Built' }, h: {
+        tr: `<ul><li><strong>Görsel dil:</strong> siyah, antrasit ve altın tonları, ince altın çerçeve çizgileri; ana sayfa imzayla açılıyor, menüde her bölümün altında İngilizce adı var.</li><li><strong>Proje galerileri:</strong> villa, mutfak, detaylı işler ve showroom sayfaları; kategori filtresi, kaydırarak ve klavye oklarıyla gezilen proje vitrini, fotoğrafları büyüten ışık kutusu.</li><li><strong>Nasıl Çalışıyoruz:</strong> ilk görüşmeden anahtar teslime altı adım; müşteri neyle karşılaşacağını baştan görüyor.</li><li><strong>Markalar ve hakkımda:</strong> bayisi olunan mutfak ve banyo markaları ve iç mimarın kendi anlatımı.</li><li><strong>İletişim:</strong> tek dokunuşla arama, hazır mesajlı WhatsApp ve showroom adresi her sayfada.</li><li><strong>Altyapı:</strong> Astro ile statik sayfalar, Cloudflare üzerinde; görseller WebP.</li></ul>`,
+        en: `<ul><li><strong>Visual language:</strong> black, anthracite and gold, thin gold frame lines; the home page opens with his signature, and every menu item has its English name underneath.</li><li><strong>Project galleries:</strong> villa, kitchen, detail work and showroom pages; a category filter, a project showcase you browse by scrolling or with the arrow keys, and a lightbox for the photos.</li><li><strong>How we work:</strong> six steps from the first meeting to the turnkey handover, so clients know what to expect up front.</li><li><strong>Brands and about:</strong> the kitchen and bathroom brands he is a dealer for, and his own story.</li><li><strong>Contact:</strong> one-tap calling, WhatsApp with a ready message and the showroom address on every page.</li><li><strong>Under the hood:</strong> static pages built with Astro on Cloudflare; images in WebP.</li></ul>` } },
+      { b: { tr: 'Teknik SEO Temeli', en: 'Technical SEO Foundation' }, h: {
+        tr: `<ul><li><strong>Yerel işletme verisi (schema.org):</strong> adres, harita konumu, çalışma saatleri, telefon ve hizmet bölgesi (İznik, Bursa); Osman Cihan kişi olarak işletmeye bağlı. Google ve yapay zekâ araçları işletmeyi ve kişiyi aynı varlık olarak tanıyabiliyor.</li><li><strong>Her sayfa kendi aramasına:</strong> "Villa İç Mimari Projesi", "Mutfak Tasarımı ve Uygulama" gibi ayrı başlık ve açıklamalar, kanonik adresler, site haritası ve robots.txt.</li><li><strong>Hız:</strong> statik sayfalar ve WebP görseller; ilk ekran hızlı açılıyor.</li></ul>`,
+        en: `<ul><li><strong>Local business data (schema.org):</strong> address, map location, opening hours, phone and service area (İznik, Bursa), with Osman Cihan linked to the business as a person. Google and AI tools can recognise the business and the person as one entity.</li><li><strong>Each page for its own search:</strong> separate titles and descriptions such as "Villa Interior Design Project" and "Kitchen Design and Build", canonical URLs, a sitemap and robots.txt.</li><li><strong>Speed:</strong> static pages and WebP images, so the first screen loads fast.</li></ul>` } },
+      { b: { tr: 'Ekranlar', en: 'Screens' }, galeri: { tip: 'telefon', gorseller: [
+        { src: '/img/projeler/osmancihan/tel-ana.webp', w: 516, h: 1010, alt: { tr: 'Ana sayfa: villa fotoğrafı, portre ve imza', en: 'Home: villa photo, portrait and signature' } },
+        { src: '/img/projeler/osmancihan/tel-projeler.webp', w: 516, h: 1010, alt: { tr: 'Projeler: kategori filtresi ve kaydırmalı vitrin', en: 'Projects: category filter and scrolling showcase' } },
+        { src: '/img/projeler/osmancihan/tel-villa.webp', w: 516, h: 1010, alt: { tr: 'Villa projesi: fotoğraf galerisi', en: 'Villa project: photo gallery' } },
+        { src: '/img/projeler/osmancihan/tel-surec.webp', w: 516, h: 1010, alt: { tr: 'Nasıl Çalışıyoruz: ilk görüşmeden anahtar teslime', en: 'How we work: from the first meeting to handover' } }
+      ] } },
+      { b: { tr: 'Durum', en: 'Status' }, h: {
+        tr: `<p>Site yayında: <a href="https://osmancihan.com" target="_blank" rel="noopener">osmancihan.com</a>. SEO ve GEO çalışması sürüyor: İznik ve Bursa'daki iç mimarlık aramaları ve yapay zekâ cevapları için içerik ve yerel görünürlük üzerinde çalışıyorum. Rakamlar oturdukça bu sayfaya eklenecek.</p>`,
+        en: `<p>The site is live at <a href="https://osmancihan.com" target="_blank" rel="noopener">osmancihan.com</a>. SEO and GEO work is under way: I'm working on content and local visibility for interior design searches and AI answers in İznik and Bursa. Numbers will be added here as they come in.</p>` } }
+    ],
+    sonraki: 'lamina-garden'
+  },
+  {
     slug: 'delete-ead-core',
     baslik: 'Delete: E.A.D Core',
     kategori: { tr: 'Oyun · Ekip Projesi', en: 'Game · Team Project' },
@@ -56,8 +100,8 @@ export const VAKALAR = [
       { e: { tr: 'Durum', en: 'Status' }, d: { tr: 'Geliştirme aşamasında', en: 'In development' } }
     ],
     butonlar: [
-      { href: '/privacy/', m: { tr: 'Gizlilik Politikası', en: 'Privacy Policy' } },
-      { href: '/support/', m: { tr: 'Destek Sayfası', en: 'Support Page' } }
+      { href: '/privacy', m: { tr: 'Gizlilik Politikası', en: 'Privacy Policy' } },
+      { href: '/support', m: { tr: 'Destek Sayfası', en: 'Support Page' } }
     ],
     kapak: { src: '/img/projeler/pawnshop/kapak.jpg', oran: '2 / 1', w: 1600, h: 800,
       alt: { tr: 'Luxury Pawn Shop Simulator: harita, pazarlık ve ev ekranları', en: 'Luxury Pawn Shop Simulator: map, haggling and home screens' } },
@@ -80,10 +124,10 @@ export const VAKALAR = [
         { src: '/img/projeler/pawnshop/ev.png', w: 516, h: 1010, alt: { tr: 'Ev: koleksiyon ve sergi', en: 'Home: collection and display' } }
       ] } },
       { b: { tr: 'Durum', en: 'Status' }, h: {
-        tr: `<p>Geliştirme sürüyor; App Store ve Google Play çıkışı için hazırlık aşamasında. Oyunun <a href="/privacy/">gizlilik politikası</a> ve <a href="/support/">destek sayfası</a> bu sitede yayında.</p>`,
-        en: `<p>Development is ongoing and the game is being prepared for the App Store and Google Play. Its <a href="/privacy/">privacy policy</a> and <a href="/support/">support page</a> are live on this site.</p>` } }
+        tr: `<p>Geliştirme sürüyor; App Store ve Google Play çıkışı için hazırlık aşamasında. Oyunun <a href="/privacy">gizlilik politikası</a> ve <a href="/support">destek sayfası</a> bu sitede yayında.</p>`,
+        en: `<p>Development is ongoing and the game is being prepared for the App Store and Google Play. Its <a href="/privacy">privacy policy</a> and <a href="/support">support page</a> are live on this site.</p>` } }
     ],
-    sonraki: 'lamina-garden',
+    sonraki: 'osman-cihan',
     surec: 'pawn'
   },
   {
@@ -267,6 +311,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 // Sayfa sırası: [üst] → dönüşüm bölümü (data-tr/data-en'li; /en/'de middleware çevirir) → [alt]
 // Her dilin kendi adresi var (/projeler/x/ ve /en/projeler/x/); sayfaya yalnızca o dilin blokları basılır.
+/** Vakanın adı: düz metin (her dilde aynı özel ad) ya da { tr, en } */
+export function vakaAdi(v, dil) {
+  return typeof v.baslik === 'string' ? v.baslik : v.baslik[dil];
+}
+
 export function birlestir(v, dil) {
   const [ust, alt] = blok(v, dil).split(`<!--SUREC-${dil}-->`);
   return [ust, v.surec ? surecHtml(v.surec) : '', alt].join('\n');
@@ -286,7 +335,7 @@ function blok(v, d) {
   const s = VAKALAR.find(x => x.slug === v.sonraki);
   return `<div data-blok="${d}">
 <p class="etiket">${esc(v.kategori[d])}</p>
-<h1>${esc(v.baslik)}</h1>
+<h1>${esc(vakaAdi(v, d))}</h1>
 <p class="ozet">${esc(v.ozet[d])}</p>
 <dl class="meta">${meta}</dl>
 <div class="butonlar">${butonlar}</div>
@@ -295,6 +344,6 @@ function blok(v, d) {
 <!--SUREC-${d}-->
 <div data-blok="${d}">
 ${bolumler}
-<a class="sonraki" href="/projeler/${s.slug}/"><span>${d === 'tr' ? 'Sonraki proje' : 'Next project'}</span><strong>${esc(s.baslik)} <i>→</i></strong></a>
+<a class="sonraki" href="/projeler/${s.slug}/"><span>${d === 'tr' ? 'Sonraki proje' : 'Next project'}</span><strong>${esc(vakaAdi(s, d))} <i>→</i></strong></a>
 </div>`;
 }

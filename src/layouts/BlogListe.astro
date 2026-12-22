@@ -9,15 +9,15 @@ const { dil } = Astro.props;
 
 const METIN = {
   tr: {
-    baslik: 'Blog: Web Geliştirme, Performans ve Deploy Notları',
-    aciklama: "Erdi Öcal'ın blogu: iş yaparken takıldığı ve çözdüğü web geliştirme, frontend performansı, Astro ve Vercel deploy konuları üzerine yazılar.",
-    ad: 'Erdi Öcal — Teknik Keşifler',
+    baslik: 'Blog: SEO, Google Ads ve Web Siteleri Üzerine Notlar',
+    aciklama: "Erdi Öcal'ın blogu: işletmeler için SEO, Google Ads ve web siteleri üzerine, müşteri işlerinden ve kendi projelerinden çıkan notlar.",
+    ad: 'Erdi Öcal — SEO, Reklam ve Web Notları',
     anaSayfa: 'Ana Sayfa',
   },
   en: {
-    baslik: 'Blog: Notes on Web Development, Performance and Deployment',
-    aciklama: "Erdi Öcal's blog: things he got stuck on while working and how he solved them, from web development and frontend performance to Astro and Vercel deployment.",
-    ad: 'Erdi Öcal — Technical Explorations',
+    baslik: 'Blog: Notes on SEO, Google Ads and Websites',
+    aciklama: "Erdi Öcal's blog: notes on SEO, Google Ads and websites for businesses, drawn from client work and his own projects.",
+    ad: 'Erdi Öcal — Notes on SEO, Ads and the Web',
     anaSayfa: 'Home',
   },
 }[dil];
@@ -60,8 +60,8 @@ const ld = {
     geri={{ href: '/#kesifler', tr: '← Ana sayfa', en: '← Home' }}>
     <header class="blog-bas">
         <p class="ust-etiket" data-tr="// keşifler" data-en="// explorations">// keşifler</p>
-        <h1 data-tr="Teknik Keşiflerim" data-en="Technical Explorations">Teknik Keşiflerim</h1>
-        <p class="giris" data-tr="İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum: frontend, performans, deploy ve aradaki her şey." data-en="Things I got stuck on while working, and how I solved them: frontend, performance, deployment and everything in between.">İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum: frontend, performans, deploy ve aradaki her şey.</p>
+        <h1 data-tr="SEO, Reklam ve Web Notları" data-en="Notes on SEO, Ads and the Web">SEO, Reklam ve Web Notları</h1>
+        <p class="giris" data-tr="Müşteri işlerinde ve kendi projelerimde öğrendiklerimi yazıyorum: Google Ads'te bütçeyi boşa harcamamak, aramada bulunmak ve hızlı açılan bir site." data-en="What I learn from client work and my own projects: not wasting your Google Ads budget, getting found in search, and a site that loads fast.">Müşteri işlerinde ve kendi projelerimde öğrendiklerimi yazıyorum: Google Ads'te bütçeyi boşa harcamamak, aramada bulunmak ve hızlı açılan bir site.</p>
     </header>
     <ol class="liste">
         {YAZILAR.map((y) => (
