@@ -33,6 +33,22 @@ if (typeof Lenis !== 'undefined' && !dokunmatik) {
 }
 
 // ==========================================
+// ANALİTİK OLAY YARDIMCISI
+// ==========================================
+// Olay yalnızca çerez onayı verilip Google Analytics yüklendiyse gönderilir. Onay yokken dataLayer'a hiçbir şey
+// yazılmaz: sonradan onay verilirse önceki olaylar geriye dönük gönderilmesin.
+function olayGonder(ad, parametreler) {
+    if (!window.analitikYuklendi || typeof window.gtag !== 'function') return;
+    window.gtag('event', ad, parametreler || {});
+}
+
+// E-posta bağlantısı tıklamaları (iletişim bölümü, gizlilik metni vb.)
+document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (link) olayGonder('contact', { method: 'email' });
+});
+
+// ==========================================
 // MODAL FOCUS TRAP YARDIMCISI
 // ==========================================
 function focusTrapKur(modalEl) {
@@ -836,6 +852,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
             .then(() => {
                 durumEl.textContent = mt.basarili;
                 durumEl.className = 'form-durum basarili';
+                // Dönüşüm: GA4'te "generate_lead" anahtar etkinlik olarak işaretlenebilir
+                olayGonder('generate_lead', { method: 'form', dil });
                 form.reset();
                 if (typeof konfetiFirlat === 'function') konfetiFirlat();
             })
@@ -1321,7 +1339,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
                         <li>2D piksel art iş akışı</li>
                     </ul>
                     <h3>Durum</h3>
-                    <p>Geliştirme aşamasında. Oyunun <a href="/privacy/" class="proje-modal-link">gizlilik politikası</a> ve <a href="/support/" class="proje-modal-link">destek sayfası</a> bu sitede yayında.</p>
+                    <p>Geliştirme aşamasında. Oyunun <a href="/privacy" class="proje-modal-link">gizlilik politikası</a> ve <a href="/support" class="proje-modal-link">destek sayfası</a> bu sitede yayında.</p>
                 `
             },
             en: {
@@ -1338,7 +1356,7 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
                         <li>2D pixel art workflow</li>
                     </ul>
                     <h3>Status</h3>
-                    <p>In development. The game's <a href="/privacy/" class="proje-modal-link">privacy policy</a> and <a href="/support/" class="proje-modal-link">support page</a> are live on this site.</p>
+                    <p>In development. The game's <a href="/privacy" class="proje-modal-link">privacy policy</a> and <a href="/support" class="proje-modal-link">support page</a> are live on this site.</p>
                 `
             }
         },
