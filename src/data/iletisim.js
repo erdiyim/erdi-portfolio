@@ -3,7 +3,7 @@ export const EPOSTA = 'info@erdiocal.com';
 
 // WhatsApp numarası: ülke koduyla, yalnızca rakam (ör. 905xxxxxxxxx).
 // Boş bırakılırsa WhatsApp düğmesi ve gizlilik metnindeki WhatsApp bölümü hiç basılmaz.
-export const WHATSAPP = '';
+export const WHATSAPP = '905319933035';
 
 const ILK_MESAJ = {
   tr: 'Merhaba Erdi, sitenizden yazıyorum. ',
