@@ -1,12 +1,13 @@
 // Hero 3D yükleyicisi (küçük): önce sabit görsel görünür, sahne yalnızca uygun cihazda ve sayfa bittikten sonra iner.
 // Telefon, veri tasarrufu, zayıf donanım ya da ekran kartı hızlandırması yoksa sabit görsel kalır, three.js hiç inmez.
-// "Hareketi azalt" açıksa kendiliğinden başlamaz; ziyaretçi isterse düğmeyle oynatır. Aynı düğme hareketi durdurur
-// (WCAG 2.2.2: kendiliğinden başlayan sürekli hareket durdurulabilmeli).
+// Uygun cihazda her zaman kendiliğinden başlar. Düğme ancak sahne oynarken görünür ve hareketi durdurur
+// (WCAG 2.2.2: kendiliğinden başlayan sürekli hareket durdurulabilmeli). "Hareketi azalt" açıksa sahne yine döner,
+// yalnızca kaydırınca kameraya doğru süzülmez (hareket.js).
 const kutu = document.getElementById('heroSahne');
 const dugme = document.getElementById('heroHareket');
 const metin = document.documentElement.lang === 'en'
-  ? { oynat: 'Play 3D', durdur: 'Pause motion' }
-  : { oynat: '3D’yi oynat', durdur: 'Hareketi durdur' };
+  ? { devam: 'Resume motion', durdur: 'Pause motion' }
+  : { devam: 'Hareketi sürdür', durdur: 'Hareketi durdur' };
 
 function uygunMu() {
   if (!matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)').matches) return false;
@@ -19,33 +20,23 @@ function uygunMu() {
   return true;
 }
 
-let sahne = null, yukleniyor = false;
+let sahne = null;
 
 function dugmeYaz(oynuyor) {
   dugme.dataset.durum = oynuyor ? 'oynuyor' : 'durdu';
-  dugme.querySelector('span').textContent = oynuyor ? metin.durdur : metin.oynat;
+  dugme.querySelector('span').textContent = oynuyor ? metin.durdur : metin.devam;
 }
 
-async function yukle() {
-  if (sahne || yukleniyor) return;
-  yukleniyor = true;
+async function hazirla() {
+  if (!uygunMu()) return;
   try {
     const m = await import('./hareket.js');
     sahne = await m.baslat(kutu, { kapaninca: () => { sahne = null; dugme.hidden = true; } });
-    if (sahne) dugmeYaz(true); else dugme.hidden = true;
-  } catch { /* inmezse sabit görsel zaten yerinde; düğme yeniden denemeye yarar */ }
-  yukleniyor = false;
-}
-
-function hazirla() {
-  if (!uygunMu()) return;
-  dugmeYaz(false);
+  } catch { /* inmezse sabit görsel zaten yerinde */ }
+  if (!sahne) return;
+  dugmeYaz(true);
   dugme.hidden = false;
-  dugme.addEventListener('click', () => {
-    if (!sahne) { yukle(); return; }
-    dugmeYaz(sahne.duraklatDevam());
-  });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) yukle();
+  dugme.addEventListener('click', () => { if (sahne) dugmeYaz(sahne.duraklatDevam()); });
 }
 
 if (kutu && dugme) {

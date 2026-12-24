@@ -60,3 +60,5 @@ Erişilebilirlik, en iyi uygulama ve SEO hepsinde 100.
 | `/en/`, gizlilik, blog yazısı, telefon (tek ölçüm) | 100 | 1,66 / 0,60 / 0,60 sn | 65 / 16 / 78 ms | 0 |
 
 Erişilebilirlik, en iyi uygulama ve SEO ölçülen her sayfada 100.
+
+**3D her zaman kendiliğinden oynar (Erdi'nin kararı, 2026-12-24):** "3D'yi oynat" düğmesi kalktı. "Hareketi azalt" açık olan masaüstlerinde de sahne başlar; onlarda yalnızca kaydırınca kameraya süzülme yapılmaz. "Hareketi durdur" düğmesi kalır (WCAG 2.2.2). Telefonda hız için sabit görsel gösterilir.

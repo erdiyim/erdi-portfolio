@@ -122,7 +122,7 @@ export async function baslat(kutu, { kapaninca }) {
     kutu.classList.remove('canli');
     removeEventListener('pointermove', fareOlayi);
     document.documentElement.removeEventListener('pointerleave', fareGitti);
-    gozlemci.disconnect(); boyutGozlemci.disconnect(); tetik.kill();
+    gozlemci.disconnect(); boyutGozlemci.disconnect(); tetik?.kill();
     setTimeout(() => { tuval.remove(); sahne.kapat(); }, 700);
     kapaninca();
   }
@@ -140,7 +140,8 @@ export async function baslat(kutu, { kapaninca }) {
   });
 
   // Kaydırma: hero ekrandan çıkarken cam alttan yukarı tel kafese çözülür ve sahneden ayrılır
-  const tetik = ScrollTrigger.create({
+  // ("hareketi azalt" açıksa bu büyük hareket yapılmaz, sahne yerinde dönerek kalır)
+  const tetik = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : ScrollTrigger.create({
     trigger: '#ana-ekran', start: 'top top', end: 'bottom 12%',
     animation: gsap.to(cikis, { p: 1, ease: 'none' }), scrub: 0.7,
   });
