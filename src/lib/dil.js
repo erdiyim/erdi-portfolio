@@ -29,7 +29,7 @@ export const ogLocale = (dil) => (dil === 'en' ? 'en_US' : 'tr_TR');
 
 // İki dilli olan site içi yollar: bunlara giden bağlantılar /en/ sürümüne çevrilir.
 // (Görseller, fontlar, CV, /privacy, /support gibi tek dilli adresler olduğu gibi kalır.)
-const IKI_DILLI = /^\/(?:$|#|\?|blog(?:\/|$)|projeler\/|gizlilik(?:\/|$))/;
+const IKI_DILLI = /^\/(?:$|#|\?|blog(?:\/|$)|projeler\/|hakkimda(?:\/|$)|gizlilik(?:\/|$))/;
 const enBaglanti = (deger) => (deger && IKI_DILLI.test(deger) ? `/en${deger}` : deger);
 
 // public/app.js → metniYaz ile aynı kural: çeviride gerçek HTML etiketi varsa HTML olarak yazılır
@@ -77,7 +77,6 @@ export async function enCevir(html) {
     if (a['data-en-aria'] !== undefined) a['aria-label'] = a['data-en-aria'];
     if (a['data-en-alt'] !== undefined) a.alt = a['data-en-alt'];
     if (el.name === 'a' && a.href) a.href = enBaglanti(a.href);
-    if (a['data-sayfa']) a['data-sayfa'] = enBaglanti(a['data-sayfa']);
     // Dil düğmesinde etkin dil
     if (sinifVar(el, 'dil-secim')) {
       const sinif = (a.class || '').split(/\s+/).filter((s) => s && s !== 'aktif-dil');

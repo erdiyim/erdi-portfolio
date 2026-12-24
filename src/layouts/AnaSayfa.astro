@@ -4,19 +4,21 @@
 // Stil: style.css (+ yerel fontlar) derlemede küçültülüp <head>'e satır içi gömülür (astro.config.mjs → inlineStylesheets).
 import '../styles/fonts.css';
 import '../styles/style.css';
+import '../styles/hero.css';
+import '../styles/bolumler.css';
+import Kafa from '../components/ana/Kafa.astro';
 import Arkaplan from '../components/ana/Arkaplan.astro';
 import Navigasyon from '../components/ana/Navigasyon.astro';
 import Hero from '../components/ana/Hero.astro';
 import Hakkimda from '../components/ana/Hakkimda.astro';
 import Hizmetler from '../components/ana/Hizmetler.astro';
-import Deneyim from '../components/ana/Deneyim.astro';
-import Yetenekler from '../components/ana/Yetenekler.astro';
+import Surec from '../components/ana/Surec.astro';
 import Projeler from '../components/ana/Projeler.astro';
 import Kesifler from '../components/ana/Kesifler.astro';
 import Iletisim from '../components/ana/Iletisim.astro';
-import Modallar from '../components/ana/Modallar.astro';
 import Alt from '../components/ana/Alt.astro';
-import { SITE, adresler, hreflangListesi, ogLocale } from '../lib/dil.js';
+import { HERO_GORSEL } from '../data/hero.js';
+import { SITE } from '../lib/dil.js';
 
 interface Props { dil: 'tr' | 'en' }
 const { dil } = Astro.props;
@@ -35,7 +37,6 @@ const METIN = {
     twAciklama: 'Gets brands found with SEO, GEO and Google Ads; builds websites and apps.',
   },
 }[dil];
-const url = adresler('/')[dil];
 
 const ld = {
   '@context': 'https://schema.org',
@@ -59,69 +60,25 @@ const ld = {
 };
 ---
 <!DOCTYPE html>
-<html lang={dil}>
+<html lang={dil} style="background:#0b0b0e">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Analytics: betik yalnızca çerez onayı verildiyse yüklenir (onay anında app.js analitikYukle'yi çağırır) -->
-    <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.analitikYukle = function () {
-            if (window.analitikYuklendi) return;
-            window.analitikYuklendi = true;
-            window['ga-disable-G-VGZ26N6CFE'] = false;
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VGZ26N6CFE';
-            document.head.appendChild(s);
-            gtag('js', new Date());
-            gtag('config', 'G-VGZ26N6CFE');
-        };
-        try { if (localStorage.getItem('cookie-tercih') === 'kabul') window.analitikYukle(); } catch (e) {}
-    </script>
-    <title>{METIN.baslik}</title>
-    <meta name="description" content={METIN.aciklama}>
-    <link rel="canonical" href={url}>
-    {hreflangListesi('/').map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href}>)}
-    <meta property="og:title" content={METIN.baslik}>
-    <meta property="og:description" content={METIN.ogAciklama}>
-    <meta property="og:type" content="website">
-    <meta property="og:url" content={url}>
-    <meta property="og:locale" content={ogLocale(dil)}>
-    <meta property="og:image" content={`${SITE}/og-image.png`}>
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content={METIN.baslik}>
-    <meta name="twitter:description" content={METIN.twAciklama}>
-    <meta name="twitter:image" content={`${SITE}/og-image.png`}>
-    <link rel="alternate" type="application/rss+xml" title="Erdi Öcal — Teknik Keşifler" href={`${SITE}/feed.xml`}>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <!-- Portre: ekran genişliğine göre 600/1000/1984 px; preload <img>'in srcset/sizes'ıyla birebir aynı olmalı -->
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/erdi-portrait-600.webp 600w, /erdi-portrait-1000.webp 1000w, /erdi-portrait.webp 1984w" imagesizes="(max-width: 768px) min(80vw, 350px), min(42vw, 650px)">
-    <!-- Masaüstünde LCP öğesi glitch tuvali: maskesi (style.css → .glitch-katman mask-image) bu görsel ve CSS'ten düşük öncelikle isteniyordu.
-         Mobilde tuval gizli (display:none), maske hiç indirilmez; media o yüzden 768px ve üstü. URL, style.css'teki mask-image ile aynı olmalı. -->
-    <!-- crossorigin şart: CSS mask-image görseli CORS ile ister; bu öznitelik olmadan Chrome preload'u kullanmaz, görseli ikinci kez ister -->
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/erdi-portrait-1000.webp" media="(min-width: 768px)" crossorigin>
-    <!-- Kütüphaneler kendi sunucumuzdan, defer ile: sırayla çalışır (lenis → emailjs → app). app.js derlemede terser ile küçültülür. -->
-    <script is:inline src="/lenis.min.js" defer></script>
-    <script is:inline src="/emailjs.min.js" defer></script>
-    <script is:inline src="/app.js" defer></script>
+    <Kafa dil={dil} yol="/" ld={ld} metin={METIN} form>
+        <!-- Hero sabit görseli (LCP adayı): srcset/sizes, Hero.astro'daki <img> ile aynı kaynaktan (src/data/hero.js) -->
+        <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset={HERO_GORSEL.srcset} imagesizes={HERO_GORSEL.sizes}>
+    </Kafa>
 </head>
 <body>
     <Arkaplan />
     <Navigasyon />
-    <Hero />
-    <Hakkimda />
-    <Hizmetler />
-    <Deneyim />
-    <Yetenekler />
-    <Projeler />
-    <Kesifler />
-    <Iletisim />
-    <Modallar />
+    <main>
+        <Hero />
+        <Projeler />
+        <Hizmetler />
+        <Surec />
+        <Hakkimda />
+        <Kesifler />
+        <Iletisim dil={dil} />
+    </main>
     <Alt />
 </body>
 </html>

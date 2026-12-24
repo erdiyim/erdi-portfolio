@@ -3,6 +3,7 @@
 // src/data/yazilar.js'ten slug ile gelir; içerik src/icerik/blog/<slug>.astro'dan iki slotla gelir
 // (slot="tr" ve slot="en") ve sayfada yalnızca o dilinki basılır.
 import BlogKabuk from './BlogKabuk.astro';
+import Cagri from '../components/Cagri.astro';
 import { yaziBul, sonDegisiklik, YAZAR, BLOG_ID } from '../data/yazilar.js';
 import { SITE, adresler } from '../lib/dil.js';
 
@@ -58,14 +59,15 @@ const ld = {
       <div class="ayirici"></div>
       <div class="icerik">{dil === 'tr' ? <slot name="tr" /> : <slot name="en" />}</div>
     </article>
+    <Cagri />
 </BlogKabuk>
 
 <style is:global>
     .yazi { border-radius: 20px; padding: 40px; }
     .ust { display: flex; gap: 12px; align-items: center; font: 0.8rem 'JetBrains Mono', monospace; margin-bottom: 16px; }
     .ayirici { height: 1px; background: linear-gradient(90deg, var(--vurgu), transparent); margin: 28px 0; opacity: 0.5; }
-    .icerik h3 { color: var(--vurgu); font-size: 1.2rem; margin: 32px 0 12px; }
-    .icerik h3:first-child { margin-top: 0; }
+    .icerik h2 { color: var(--vurgu); font-size: 1.2rem; margin: 32px 0 12px; }
+    .icerik h2:first-child { margin-top: 0; }
     .icerik p { margin-bottom: 16px; }
     .icerik ul, .icerik ol { margin: 12px 0 16px 22px; }
     .icerik li { margin-bottom: 8px; }

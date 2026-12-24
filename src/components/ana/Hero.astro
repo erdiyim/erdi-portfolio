@@ -1,59 +1,27 @@
-<!-- HERO BÖLÜMÜ -->
-<main id="ana-ekran" class="reveal-container">
-    <div class="kayan-yazi-kapsayici arka-yazi" data-parallax="0.3">
-        <!-- Dekoratif yazı: metin CSS ::before ile basılır (attr), böylece metin düğümü olmaz ve kontrast denetimine girmez -->
-        <div class="kayan-yazi gri-yazi" aria-hidden="true" data-yazi-tr="SEO &bull; GEO &bull; GOOGLE ADS &bull; WEB &bull; UYGULAMA &bull; SEO &bull; GEO &bull; GOOGLE ADS &bull; WEB &bull; UYGULAMA &bull;" data-yazi-en="SEO &bull; GEO &bull; GOOGLE ADS &bull; WEB &bull; APPS &bull; SEO &bull; GEO &bull; GOOGLE ADS &bull; WEB &bull; APPS &bull;"></div>
+---
+// Hero: solda söz, sağda 3D form. Önce sabit görsel (saydam webp) gelir; uygun masaüstünde sayfa yüklendikten sonra
+// aynı karenin üstüne canlı sahne açılır (src/scripts/hero3d). Görseli yeniden üretmek için: node tools/gorseller/hero-poster.mjs
+import { HERO_GORSEL } from '../../data/hero.js';
+---
+<section id="ana-ekran" class="hero">
+    <div class="hero-sahne" id="heroSahne" aria-hidden="true">
+        <img class="hero-gorsel" src={HERO_GORSEL.src} srcset={HERO_GORSEL.srcset} sizes={HERO_GORSEL.sizes} width="1200" height="1200" alt="" fetchpriority="high" decoding="async">
     </div>
-    <div class="kayan-yazi-kapsayici on-yazi" data-parallax="0.5">
-        <div class="kayan-yazi beyaz-yazi" aria-hidden="true" data-yazi-tr="STRATEJİ &bull; PAZARLAMA &bull; YAZILIM &bull; STRATEJİ &bull; PAZARLAMA &bull; YAZILIM &bull;" data-yazi-en="STRATEGY &bull; MARKETING &bull; SOFTWARE &bull; STRATEGY &bull; MARKETING &bull; SOFTWARE &bull;"></div>
-    </div>
-
     <div class="hero-icerik">
-        <p class="hero-ust-etiket anim" data-anim="fade-right" data-tr="Büyüme &amp; Full-Stack &middot; Shaperon Works" data-en="Growth &amp; Full-Stack &middot; Shaperon Works">Büyüme &amp; Full-Stack &middot; Shaperon Works</p>
-        <h1 class="hero-baslik anim" data-anim="fade-right" data-delay="1"><span class="hero-glitch" data-glitch={"Erdi\nÖcal"}>Erdi<br><span class="vurgu">Öcal</span></span></h1>
-        <p class="hero-slogan anim" data-anim="fade-right" data-delay="2" data-tr="Markaların bulunmasını sağlıyorum: SEO, GEO ve Google Ads ile müşteri getiriyor, gereken web sitesini ve uygulamayı da kendim geliştiriyorum." data-en="I help brands get found: I bring in customers with SEO, GEO and Google Ads, and build the website or app they need myself.">Markaların bulunmasını sağlıyorum: SEO, GEO ve Google Ads ile müşteri getiriyor, gereken web sitesini ve uygulamayı da kendim geliştiriyorum.</p>
-        <div class="hero-butonlar anim" data-anim="fade-up" data-delay="3">
-            <!-- Ana eylem müşteri için: Teklif Al. CV İndir işverene yönelik, Hakkımda bölümünde. -->
-            <a href="#iletisim" class="btn btn-dolu" data-tr="Teklif Al" data-en="Get a Quote"><span class="btn-icerik">Teklif Al</span> <span class="btn-ok">&rarr;</span></a>
-            <a href="#projeler" class="btn btn-cerceve" data-tr="Projelerimi Gör" data-en="View Projects">Projelerimi Gör</a>
+        <p class="hero-rozet"><span class="hero-nokta" aria-hidden="true"></span><span data-tr="Yeni projelere açık" data-en="Open to new projects">Yeni projelere açık</span></p>
+        <h1 class="hero-baslik" data-tr="Hızlı açılan, <br>müşteri getiren <br>web siteleri." data-en="Fast websites <br>that bring in <br>customers.">Hızlı açılan, <br>müşteri getiren <br>web siteleri.</h1>
+        <p class="hero-slogan" data-tr="Ben Erdi Öcal. Sitenizi tasarlayıp kodluyor; SEO, GEO ve Google Ads ile doğru müşterinin sizi bulmasını sağlıyorum." data-en="I'm Erdi Öcal. I design and build your site, then use SEO, GEO and Google Ads to help the right customers find it.">Ben Erdi Öcal. Sitenizi tasarlayıp kodluyor; SEO, GEO ve Google Ads ile doğru müşterinin sizi bulmasını sağlıyorum.</p>
+        <div class="hero-butonlar">
+            <a href="#iletisim" class="btn btn-dolu" data-tr="Projenizi Başlatın" data-en="Start Your Project"><span class="btn-icerik">Projenizi Başlatın</span> <svg class="btn-ok" viewBox="0 0 20 12" width="18" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg></a>
+            <a href="#projeler" class="btn btn-cerceve" data-tr="Seçilmiş İşler" data-en="Selected Work">Seçilmiş İşler</a>
         </div>
-        <!-- Çalışma süreci: müşteriye seninle çalışınca ne olacağını üç adımda anlatır (sonuç rakamları elde olunca buraya rakam da gelebilir).
-             Sitede ziyaretçiye "siz" diye hitap ediliyor; buton dili her yerde "Teklif Al" / "Get a Quote". -->
-        <ol class="hero-istatistik anim" data-anim="fade-up" data-delay="4">
-            <li class="istatistik-item">
-                <span class="adim-no" aria-hidden="true">01</span>
-                <span class="istatistik-sayi" data-tr="Analiz" data-en="Audit">Analiz</span>
-                <span class="istatistik-etiket" data-tr="Müşterilerin sizi nerede aradığını buluyorum" data-en="I find where customers look for you">Müşterilerin sizi nerede aradığını buluyorum</span>
-            </li>
-            <li class="istatistik-item">
-                <span class="adim-no" aria-hidden="true">02</span>
-                <span class="istatistik-sayi" data-tr="Kurulum" data-en="Setup">Kurulum</span>
-                <span class="istatistik-etiket" data-tr="SEO, reklam ve siteyi tek elden kuruyorum" data-en="SEO, ads and the website, all set up by me">SEO, reklam ve siteyi tek elden kuruyorum</span>
-            </li>
-            <li class="istatistik-item">
-                <span class="adim-no" aria-hidden="true">03</span>
-                <span class="istatistik-sayi" data-tr="Rapor" data-en="Report">Rapor</span>
-                <span class="istatistik-etiket" data-tr="Bütçenizin nereye gittiğini her ay görüyorsunuz" data-en="You see where your money goes, every month">Bütçenizin nereye gittiğini her ay görüyorsunuz</span>
-            </li>
-        </ol>
     </div>
-
-    <div class="portre-kapsayici" id="portreKapsayici">
-        <canvas id="glitchTuvali" class="glitch-katman"></canvas>
-        <div class="crt-overlay"></div>
-        <div class="crt-flicker"></div>
-        <picture>
-            <source srcset="/erdi-portrait-600.webp 600w, /erdi-portrait-1000.webp 1000w, /erdi-portrait.webp 1984w" sizes="(max-width: 768px) min(80vw, 350px), min(42vw, 650px)" type="image/webp">
-            <img src="/erdi-portrait.png" alt="Erdi Öcal — SEO, Google Ads ve full-stack geliştirme, İstanbul" data-en-alt="Erdi Öcal — SEO, Google Ads and full-stack development, Istanbul" class="katman-normal" id="katmanNormal" width="1984" height="2162" fetchpriority="high">
-        </picture>
-        <div class="portre-glow"></div>
-    </div>
-
-    <div class="scroll-indicator" id="scrollIndicator">
-        <div class="scroll-fare">
-            <div class="scroll-tekerlek"></div>
-        </div>
-        <span data-tr="Kaydır" data-en="Scroll">Kaydır</span>
-    </div>
-</main>
-<div class="bolum-ayirici anim" data-anim="scale-in"></div>
+    <!-- 3D çalışabilen cihazda görünür (hero3d/index.js); metnini de o yazar -->
+    <button type="button" class="hero-hareket" id="heroHareket" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="ikon-durdur" d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z"/><path class="ikon-oynat" d="M4.5 2.6v10.8L13 8z"/></svg>
+        <span></span>
+    </button>
+</section>
+<script>
+    import '../../scripts/hero3d/index.js';
+</script>

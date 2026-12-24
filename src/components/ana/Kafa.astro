@@ -1,0 +1,60 @@
+---
+// <head> içeriği: ana sayfa ve /hakkimda/ ortak kullanır. Sayfaya özel ön yüklemeler slot ile gelir.
+import { SITE, adresler, hreflangListesi, ogLocale } from '../../lib/dil.js';
+interface Props {
+  dil: 'tr' | 'en'; yol: string; ld: object; form?: boolean;
+  metin: { baslik: string; aciklama: string; ogAciklama: string; twAciklama: string };
+}
+const { dil, yol, ld, metin, form = false } = Astro.props;
+const url = adresler(yol)[dil];
+const ogGorsel = `${SITE}/${dil === 'en' ? 'og-image-en' : 'og-image'}.png`;
+---
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0e">
+<!-- Google Analytics: betik yalnızca çerez onayı verildiyse yüklenir (onay anında app.js analitikYukle'yi çağırır) -->
+<script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.analitikYukle = function () {
+        if (window.analitikYuklendi) return;
+        window.analitikYuklendi = true;
+        window['ga-disable-G-VGZ26N6CFE'] = false;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VGZ26N6CFE';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-VGZ26N6CFE');
+    };
+    try { if (localStorage.getItem('cookie-tercih') === 'kabul') window.analitikYukle(); } catch (e) {}
+</script>
+<title>{metin.baslik}</title>
+<meta name="description" content={metin.aciklama}>
+<link rel="canonical" href={url}>
+{hreflangListesi(yol).map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href}>)}
+<meta property="og:title" content={metin.baslik}>
+<meta property="og:description" content={metin.ogAciklama}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={ogLocale(dil)}>
+<meta property="og:image" content={ogGorsel}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={metin.baslik}>
+<meta name="twitter:description" content={metin.twAciklama}>
+<meta name="twitter:image" content={ogGorsel}>
+<link rel="alternate" type="application/rss+xml" title="Erdi Öcal — Teknik Keşifler" href={`${SITE}/feed.xml`}>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Ana yazı tipi önden iner: metin önce yedek yazı tipiyle dizilip sonra baştan yerleştirilmesin -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-ext.woff2" crossorigin>
+<!-- JS kapalıysa beliriş animasyonları çalışmaz: içerik doğrudan görünsün -->
+<noscript><style is:inline>.anim { opacity: 1; transform: none; }</style></noscript>
+<slot />
+<!-- Kütüphaneler kendi sunucumuzdan, defer ile: sırayla çalışır (lenis → emailjs → app). app.js derlemede terser ile küçültülür. -->
+<script is:inline src="/lenis.min.js" defer></script>
+{form && <script is:inline src="/emailjs.min.js" defer></script>}
+<script is:inline src="/app.js" defer></script>

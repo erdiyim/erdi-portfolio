@@ -2,6 +2,7 @@
 // Vaka çalışması sayfası (TR: /projeler/<slug>/, EN: /en/projeler/<slug>/). İçerik: src/data/vakalar.js
 import '../styles/fonts.css';
 import '../styles/vaka.css';
+import Cagri from '../components/Cagri.astro';
 import { birlestir, vakaAdi } from '../data/vakalar.js';
 import { SITE, adresler, hreflangListesi, ogLocale } from '../lib/dil.js';
 
@@ -39,10 +40,11 @@ const ld = {
     <meta name="twitter:title" content={baslik}>
     <meta name="twitter:description" content={aciklama}>
     <meta name="twitter:image" content={gorsel}>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-ext.woff2" crossorigin>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script is:inline>try { if (localStorage.getItem('tema') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 4)} />
 </head>
 <body>
@@ -50,10 +52,11 @@ const ld = {
         <a href="/" class="logo">E<span>.</span>Öcal</a>
         <div class="ust-sag">
             <a href="/#projeler" class="geri" data-tr="← Tüm projeler" data-en="← All projects">← Tüm projeler</a>
-            <button class="dil" id="dilBtn" aria-label="Dil Değiştir / Change language" set:html={dil === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>'} />
+            <button class="dil" id="dilBtn" aria-label="TR | EN, dili değiştir / change language" set:html={dil === 'tr' ? '<b>TR</b> | EN' : 'TR | <b>EN</b>'} />
         </div>
     </header>
     <main class="vaka" set:html={birlestir(v, dil)} />
+    <Cagri />
     <footer><a href="/">www.erdiocal.com</a> · &copy; {new Date().getFullYear()} Erdi Öcal</footer>
     <script is:inline src="/projeler/vaka.js"></script>
     {v.surec && <script is:inline src="/projeler/surec.js"></script>}

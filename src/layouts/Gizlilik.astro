@@ -5,11 +5,12 @@
 // yeni analitik, panelin taşınması) bu dosyayı ve GUNCELLEME tarihini güncelle.
 import BlogKabuk from './BlogKabuk.astro';
 import { SITE } from '../lib/dil.js';
+import { WHATSAPP } from '../data/iletisim.js';
 
 interface Props { dil: 'tr' | 'en'; }
 const { dil } = Astro.props;
 
-const GUNCELLEME = { iso: '2026-12-07', tr: '7 Aralık 2026', en: '7 December 2026' };
+const GUNCELLEME = { iso: '2026-12-24', tr: '24 Aralık 2026', en: '24 December 2026' };
 const baslik = dil === 'tr' ? 'Gizlilik ve KVKK Aydınlatma Metni' : 'Privacy Policy';
 const aciklama = dil === 'tr'
   ? 'erdiocal.com hangi kişisel verileri, neden ve ne kadar süre işler: iletişim formu, Google Analytics, çerezler ve KVKK kapsamındaki haklarınız.'
@@ -41,11 +42,17 @@ const ld = {
           <h2>2. Hangi verileri, neden işliyorum</h2>
           <h3>İletişim formu</h3>
           <ul>
-            <li><strong>Veriler:</strong> adınız, e-posta adresiniz, mesajınız; ayrıca formu gönderdiğiniz sayfa, dil, tarayıcı bilgisi (user agent) ve IP adresinizin geri döndürülemez özeti (hash). IP adresinizin kendisi saklanmaz.</li>
+            <li><strong>Veriler:</strong> adınız, e-posta adresiniz, seçtiğiniz konular ve mesajınız; ayrıca formu gönderdiğiniz sayfa, dil, tarayıcı bilgisi (user agent) ve IP adresinizin geri döndürülemez özeti (hash). IP adresinizin kendisi saklanmaz.</li>
             <li><strong>Amaç:</strong> mesajınızı okumak ve size dönmek; özet IP ile spam ve aşırı gönderimi sınırlamak.</li>
             <li><strong>Hukuki sebep:</strong> bir sözleşmenin kurulmasıyla doğrudan ilgili olması (teklif talebi) ve meşru menfaat (KVKK m. 5/2-c ve 5/2-f).</li>
             <li><strong>Nereye gider:</strong> mesaj iki yere birden gönderilir. (1) Türkiye'de barındırılan mesaj panelimin veritabanına (Türkticaret). (2) Bildirim e-postası olarak EmailJS ve Google Gmail üzerinden info@erdiocal.com adresine. EmailJS ve Google'ın sunucuları yurt dışındadır.</li>
           </ul>
+          {WHATSAPP && (
+            <Fragment>
+              <h3>WhatsApp</h3>
+              <p>Bana WhatsApp'tan yazarsanız telefon numaranızı, profil adınızı ve mesajlarınızı görürüm; bunları yalnızca size yanıt vermek için kullanırım (KVKK m. 5/2-c ve 5/2-f). Yazışma WhatsApp (Meta) üzerinden, yurt dışındaki sunuculardan geçer ve <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">WhatsApp'ın kendi politikasına</a> tabidir. Bunu istemiyorsanız formu ya da e-postayı kullanın.</p>
+            </Fragment>
+          )}
           <h3>Ziyaret istatistikleri (Google Analytics)</h3>
           <ul>
             <li>Yalnızca çerez bildirimindeki <strong>Kabul Et</strong>'e basarsanız yüklenir. Reddederseniz Google Analytics hiç çalışmaz.</li>
@@ -55,7 +62,7 @@ const ld = {
           <h3>Barındırma kayıtları</h3>
           <p>Site Vercel üzerinde yayınlanır. Vercel, güvenlik ve hizmetin çalışması için IP adresi, istek zamanı ve tarayıcı bilgisi gibi teknik kayıtları kısa süreliğine tutar (meşru menfaat).</p>
           <h3>Tarayıcınızda kalanlar</h3>
-          <p>Sitenin kendisi takip çerezi kullanmaz. Tarayıcınızın yerel depolamasında yalnızca üç tercih tutulur ve sunucuya gönderilmez: tema (açık/koyu), dil ve çerez tercihiniz.</p>
+          <p>Sitenin kendisi takip çerezi kullanmaz. Tarayıcınızın yerel depolamasında yalnızca iki tercih tutulur ve sunucuya gönderilmez: dil ve çerez tercihiniz.</p>
         </section>
 
         <section class="cam">
@@ -98,11 +105,17 @@ const ld = {
           <h2>2. What I process and why</h2>
           <h3>Contact form</h3>
           <ul>
-            <li><strong>Data:</strong> your name, e-mail address and message; also the page you sent it from, language, browser information (user agent) and a one-way hash of your IP address. Your IP address itself is not stored.</li>
+            <li><strong>Data:</strong> your name, e-mail address, the topics you pick and your message; also the page you sent it from, language, browser information (user agent) and a one-way hash of your IP address. Your IP address itself is not stored.</li>
             <li><strong>Purpose:</strong> to read your message and reply; the hashed IP is used only to limit spam and flooding.</li>
             <li><strong>Legal basis:</strong> steps prior to a contract (your enquiry) and legitimate interests.</li>
             <li><strong>Where it goes:</strong> your message is sent to two places. (1) My message panel's database, hosted in Turkey (Türkticaret). (2) A notification e-mail to info@erdiocal.com via EmailJS and Google Gmail, whose servers are outside Turkey.</li>
           </ul>
+          {WHATSAPP && (
+            <Fragment>
+              <h3>WhatsApp</h3>
+              <p>If you write to me on WhatsApp, I see your phone number, profile name and messages, and use them only to reply to you. The conversation runs through WhatsApp (Meta), on servers outside Turkey, under <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">WhatsApp's own policy</a>. If you'd rather avoid that, use the form or e-mail.</p>
+            </Fragment>
+          )}
           <h3>Visit statistics (Google Analytics)</h3>
           <ul>
             <li>Loaded only if you press <strong>Accept</strong> on the cookie notice. If you decline, Google Analytics does not run at all.</li>
@@ -112,7 +125,7 @@ const ld = {
           <h3>Hosting logs</h3>
           <p>The site is served by Vercel, which briefly keeps technical logs such as IP address, request time and browser information for security and to run the service (legitimate interests).</p>
           <h3>Stored in your browser</h3>
-          <p>The site itself uses no tracking cookies. Only three preferences are kept in your browser's local storage and never sent to a server: theme (light/dark), language and your cookie choice.</p>
+          <p>The site itself uses no tracking cookies. Only two preferences are kept in your browser's local storage and never sent to a server: language and your cookie choice.</p>
         </section>
 
         <section class="cam">

@@ -1,0 +1,26 @@
+---
+// Süreç: eski hero'daki Analiz / Kurulum / Rapor adımlarının genişletilmiş hali. Süre ya da garanti yazılmaz.
+import Ok from './Ok.astro';
+const c = (m: { tr: string; en: string }) => ({ 'data-tr': m.tr, 'data-en': m.en });
+const ADIMLAR = [
+  { b: { tr: 'Tanışma', en: 'First talk' }, d: { tr: 'Kısa bir mesaj bırakıyorsunuz. İşinizi, müşterinizi ve neye ihtiyacınız olduğunu konuşuyoruz.', en: 'You leave a short message. We talk about your business, your customers and what you need.' } },
+  { b: { tr: 'Analiz ve teklif', en: 'Audit and quote' }, d: { tr: 'Müşterilerin sizi nerede aradığını buluyorum. Size uygun yol haritasını ve teklifi hazırlıyorum.', en: 'I find where customers look for you, then prepare a roadmap and a quote that fits.' } },
+  { b: { tr: 'Kurulum', en: 'Setup' }, d: { tr: "Siteyi, SEO'yu ve reklamı tek elden kuruyorum. Ayrı ayrı kişilere aynı şeyi anlatmıyorsunuz.", en: "I set up the site, the SEO and the ads myself. You don't explain the same thing to three different people." } },
+  { b: { tr: 'Yayın ve rapor', en: 'Launch and report' }, d: { tr: 'Site yayına giriyor. SEO ve reklam sürüyorsa bütçenizin nereye gittiğini her ay görüyorsunuz.', en: 'The site goes live. If SEO and ads continue, you see where your budget goes every month.' } },
+];
+---
+<section id="surec" class="bolum surec" aria-labelledby="surecBaslik">
+    <header class="bolum-bas anim" data-anim="fade-up">
+        <h2 id="surecBaslik" data-tr="Nasıl çalışıyoruz" data-en="How we work">Nasıl çalışıyoruz</h2>
+    </header>
+    <ol class="surec-liste">
+        {ADIMLAR.map((a, i) => (
+        <li class="anim" data-anim="fade-up" data-delay={String(i + 1)}>
+            <span class="surec-no" aria-hidden="true">{i + 1}</span>
+            <h3 {...c(a.b)}>{a.b.tr}</h3>
+            <p {...c(a.d)}>{a.d.tr}</p>
+        </li>
+        ))}
+    </ol>
+    <a href="#iletisim" class="btn btn-cerceve"><span data-tr="Projenizi Başlatın" data-en="Start Your Project">Projenizi Başlatın</span> <Ok /></a>
+</section>

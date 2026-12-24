@@ -1,48 +1,100 @@
-<!-- PROJELER -->
-<!-- Sıra bilerek müşteri işiyle başlar: siteye SEO/Ads hizmeti için gelen ziyaretçi önce gerçek müşteri işini görsün, oyunlar arkadan gelsin.
-     Geniş kart en kapsamlı müşteri işi (osmancihan.com); altındaki üç kart masaüstünde yan yana (style.css → .proje-grid). -->
-<section id="projeler" class="bolum-container">
-    <div class="projeler-icerik">
-        <p class="bolum-ust-etiket anim" data-anim="fade-down" data-tr="// projeler" data-en="// projects">// projeler</p>
-        <h2 class="bolum-baslik anim" data-anim="scale-in" data-delay="1" data-tr="Öne Çıkan Çalışmalarım" data-en="Featured Works">Öne Çıkan Çalışmalarım</h2>
-        <div class="proje-grid">
-            <div class="proje-kart proje-kart-genis anim" data-anim="fade-up" data-delay="2" data-proje="osmancihan" data-sayfa="/projeler/osman-cihan/">
-                <div class="proje-gorsel-tutucu"><img src="/img/projeler/osmancihan/kart.webp" alt="osmancihan.com ana sayfası: siyah ve altın tonlarında villa fotoğrafı, iç mimar Osman Cihan'ın portresi ve imzası" data-en-alt="osmancihan.com home page: a villa photo in black and gold with interior designer Osman Cihan's portrait and signature" class="proje-gorsel" width="1200" height="480" loading="lazy" decoding="async"><div class="proje-numara">01</div></div>
-                <div class="proje-detay">
-                    <h3 data-tr="Osman Cihan — İç Mimar Web Sitesi" data-en="Osman Cihan — Interior Designer Website">Osman Cihan — İç Mimar Web Sitesi</h3>
-                    <p data-tr="İznik'te villa, mutfak ve banyo projeleri yapan bir iç mimar için baştan sona tasarlayıp kodladığım site: kategorili proje galerileri, adım adım çalışma süreci ve tek dokunuşla WhatsApp. SEO ve GEO çalışmasını da ben yürütüyorum." data-en="A site I designed and built end to end for an interior designer in İznik who does villas, kitchens and bathrooms: project galleries by category, a step-by-step process page and one-tap WhatsApp. I also run its SEO and GEO.">İznik'te villa, mutfak ve banyo projeleri yapan bir iç mimar için baştan sona tasarlayıp kodladığım site: kategorili proje galerileri, adım adım çalışma süreci ve tek dokunuşla WhatsApp. SEO ve GEO çalışmasını da ben yürütüyorum.</p>
-                    <div class="etiketler"><span data-tr="Müşteri Projesi" data-en="Client Project">Müşteri Projesi</span><span>Astro</span><span>SEO &amp; GEO</span><span>Schema.org</span></div>
-                    <a href="/projeler/osman-cihan/" class="proje-incele" data-tr="Vaka Çalışmasını Oku →" data-en="Read the Case Study →">Vaka Çalışmasını Oku →</a>
-                </div>
+---
+// Seçilmiş İşler: iki müşteri işi büyük kartlarda, stüdyonun oyunları altta küçük satırda.
+// Kural: sonucu ölçülmemiş işte "Sonuç" değil "Durum" yazılır; rakam yalnızca ölçülmüşse girer.
+import Ok from './Ok.astro';
+const c = (m: { tr: string; en: string }) => ({ 'data-tr': m.tr, 'data-en': m.en });
+
+const ETIKET = {
+  is: { tr: 'Ne yaptım', en: 'What I did' },
+  arac: { tr: 'Teknolojiler', en: 'Technologies' },
+  sonuc: { tr: 'Sonuç', en: 'Result' },
+  durum: { tr: 'Durum', en: 'Status' },
+};
+const VAKA = { tr: 'Vaka çalışmasını okuyun', en: 'Read the case study' };
+
+const osman = {
+  alt: { tr: 'İç mimar, İznik', en: 'Interior designer, İznik' },
+  bilgi: [
+    { e: ETIKET.is, d: { tr: "Siteyi baştan sona tasarlayıp kodladım: kategorilere ayrılmış proje galerileri, altı adımda çalışma süreci ve hazır mesajla açılan WhatsApp.", en: 'I designed and built the whole site: project galleries by category, the process in six steps and WhatsApp that opens with a ready message.' } },
+    { e: ETIKET.arac, d: { tr: 'Astro, Cloudflare, Schema.org', en: 'Astro, Cloudflare, Schema.org' } },
+    { e: ETIKET.durum, d: { tr: "Yayında. Google'ın ölçüm aracı Lighthouse'ta teknik SEO ve erişilebilirlik puanı 100. SEO ve GEO çalışması sürüyor.", en: "Live. Scores 100 for technical SEO and accessibility in Lighthouse, Google's measuring tool. SEO and GEO work is ongoing." } },
+  ],
+};
+const lamina = {
+  alt: { tr: 'Etkinlik mekânı, Maltepe', en: 'Event venue, Istanbul' },
+  bilgi: [
+    { e: ETIKET.is, d: { tr: "Rezervasyonu WhatsApp'a bağlayan, fotoğraf ve etkinlikleri işletmenin kendisinin güncellediği iki dilli site.", en: 'A bilingual site that sends bookings to WhatsApp and lets the venue update its own photos and events.' } },
+    { e: ETIKET.arac, d: { tr: 'HTML, CSS, JavaScript, Firebase', en: 'HTML, CSS, JavaScript, Firebase' } },
+    { e: ETIKET.sonuc, d: { tr: 'İşletme sahibine göre rezervasyon talepleri arttı. Lighthouse hız puanı telefonda da bilgisayarda da 100.', en: 'According to the owner, booking inquiries went up. Scores 100 for speed in Lighthouse on both phone and desktop.' } },
+  ],
+};
+const oyunlar = [
+  { ad: 'Delete: E.A.D Core', yol: '/projeler/delete-ead-core/', gorsel: '/img/projeler/kart/delete-320.webp',
+    d: { tr: "Steam için 1–4 kişilik korku oyunu. Ekipte test, ses ve pazarlama bende. Çıkış: 2026'nın son çeyreği.", en: 'A 1–4 player horror game for Steam. I handle testing, sound and marketing on the team. Release: Q4 2026.' } },
+  { ad: 'Luxury Pawn Shop Simulator', yol: '/projeler/luxury-pawn-shop/', gorsel: '/img/projeler/kart/pawnshop-320.webp',
+    d: { tr: 'Unity ve C# ile tek başıma geliştirdiğim mobil işletme oyunu. Geliştirme sürüyor.', en: 'A mobile business game I am building on my own with Unity and C#. In development.' } },
+];
+---
+<section id="projeler" class="bolum isler" aria-labelledby="islerBaslik">
+    <header class="bolum-bas anim" data-anim="fade-up">
+        <h2 id="islerBaslik" data-tr="Seçilmiş İşler" data-en="Selected Work">Seçilmiş İşler</h2>
+        <p data-tr="Tasarlayıp kodladığım iki müşteri sitesi. İkisi de yayında, açıp gezebilirsiniz." data-en="Two client sites I designed and built. Both are live, so you can open them and look around.">Tasarlayıp kodladığım iki müşteri sitesi. İkisi de yayında, açıp gezebilirsiniz.</p>
+    </header>
+
+    <div class="is-izgara">
+        <article class="is is-genis anim" data-anim="fade-up">
+            <div class="is-gorsel">
+                <img class="is-ekran" src="/img/projeler/kart/osmancihan-1440.webp" srcset="/img/projeler/kart/osmancihan-800.webp 800w, /img/projeler/kart/osmancihan-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 60vw" width="1440" height="810" loading="lazy" decoding="async" alt="osmancihan.com ana sayfası: siyah ve altın tonlarında villa fotoğrafı, Osman Cihan'ın portresi ve imzası" data-en-alt="osmancihan.com home page: a villa photo in black and gold with Osman Cihan's portrait and signature">
+                <img class="is-telefon" src="/img/projeler/osmancihan/tel-projeler.webp" width="516" height="1010" loading="lazy" decoding="async" alt="Aynı sitenin telefondaki projeler sayfası" data-en-alt="The projects page of the same site on a phone">
             </div>
-            <div class="proje-kart anim" data-anim="fade-right" data-delay="2" data-proje="laminagarden" data-sayfa="/projeler/lamina-garden/">
-                <div class="proje-gorsel-tutucu"><img src="/img/projeler/lamina-garden.webp" alt="La'mina Garden web sitesinin ana sayfası: orman içinde havuzlu etkinlik alanı" data-en-alt="La'mina Garden website home page: an event venue with a pool in the forest" class="proje-gorsel" width="1200" height="480" loading="lazy" decoding="async"><div class="proje-numara">02</div></div>
-                <div class="proje-detay">
-                    <h3 data-tr="La'mina Garden — İşletme Web Sitesi" data-en="La'mina Garden — Business Website">La'mina Garden — İşletme Web Sitesi</h3>
-                    <p data-tr="İstanbul Maltepe'de doğa temalı etkinlik mekanı için WhatsApp rezervasyon, galeri sistemi ve SEO optimizasyonlu kurumsal web sitesi." data-en="Corporate website for a nature-themed event venue in Istanbul with WhatsApp booking, gallery system, and SEO optimization.">İstanbul Maltepe'de doğa temalı etkinlik mekanı için WhatsApp rezervasyon, galeri sistemi ve SEO optimizasyonlu kurumsal web sitesi.</p>
-                    <div class="etiketler"><span data-tr="Kurumsal" data-en="Corporate">Kurumsal</span><span>SEO</span><span>Responsive</span><span>WhatsApp API</span></div>
-                    <a href="/projeler/lamina-garden/" class="proje-incele" data-tr="Vaka Çalışmasını Oku →" data-en="Read the Case Study →">Vaka Çalışmasını Oku →</a>
-                </div>
+            <div class="is-metin">
+                <h3><a href="/projeler/osman-cihan/" class="is-bag">Osman Cihan</a></h3>
+                <p class="is-alt" {...c(osman.alt)}>{osman.alt.tr}</p>
+                <dl class="is-bilgi">
+                    {osman.bilgi.map((b) => <div><dt {...c(b.e)}>{b.e.tr}</dt><dd {...c(b.d)}>{b.d.tr}</dd></div>)}
+                </dl>
+                <p class="is-alt-satir">
+                    <span class="is-vaka" aria-hidden="true"><span {...c(VAKA)}>{VAKA.tr}</span> <Ok /></span>
+                    <a href="https://osmancihan.com" target="_blank" rel="noopener" class="is-dis">osmancihan.com <Ok dis /></a>
+                </p>
             </div>
-            <div class="proje-kart anim" data-anim="fade-up" data-delay="3" data-proje="deleteead" data-sayfa="/projeler/delete-ead-core/">
-                <div class="proje-gorsel-tutucu"><img src="/img/projeler/delete-ead-core.webp" alt="Delete: E.A.D Core: Steam kapak görseli ve oyun içi ekran görüntüsü, karanlık koridorda el fenerli ekip ve yaratık" data-en-alt="Delete: E.A.D Core: Steam key art and in-game screenshot, a team with flashlights and a creature in a dark corridor" class="proje-gorsel" width="1600" height="400" loading="lazy" decoding="async"><div class="proje-numara">03</div></div>
-                <div class="proje-detay">
-                    <h3>Delete: E.A.D Core</h3>
-                    <p data-tr="2010'dan beri terk edilmiş bir yeraltı veri imha tesisinde geçen, 1–4 kişilik online co-op korku oyunu. Shaperon Works'ün ilk Steam oyunu, ekip olarak geliştiriyoruz. Ekipteki işlerim test, ses efektleri, oyun içi kurallar, planlama ve pazarlama. Çıkış: Q4 2026." data-en="A 1–4 player online co-op horror game set in an underground data-destruction facility abandoned since 2010. Shaperon Works' first Steam game, built by the team. My part is testing, sound effects, in-game rules, planning and marketing. Release: Q4 2026.">2010'dan beri terk edilmiş bir yeraltı veri imha tesisinde geçen, 1–4 kişilik online co-op korku oyunu. Shaperon Works'ün ilk Steam oyunu, ekip olarak geliştiriyoruz. Ekipteki işlerim test, ses efektleri, oyun içi kurallar, planlama ve pazarlama. Çıkış: Q4 2026.</p>
-                    <div class="etiketler"><span>Steam</span><span>Co-op</span><span>Test</span><span>SFX</span><span data-tr="Pazarlama" data-en="Marketing">Pazarlama</span></div>
-                    <a href="/projeler/delete-ead-core/" class="proje-incele" data-tr="Vaka Çalışmasını Oku →" data-en="Read the Case Study →">Vaka Çalışmasını Oku →</a>
-                </div>
+        </article>
+
+        <article class="is is-orta anim" data-anim="fade-up">
+            <div class="is-gorsel">
+                <img class="is-ekran" src="/img/projeler/kart/lamina-1440.webp" srcset="/img/projeler/kart/lamina-800.webp 800w, /img/projeler/kart/lamina-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 55vw" width="1440" height="810" loading="lazy" decoding="async" alt="La'mina Garden web sitesinin ana sayfası: orman içinde havuzlu etkinlik alanı" data-en-alt="La'mina Garden website home page: an event venue with a pool in the forest">
             </div>
-            <div class="proje-kart anim" data-anim="fade-left" data-delay="4" data-proje="pawnshop" data-sayfa="/projeler/luxury-pawn-shop/">
-                <div class="proje-gorsel-tutucu"><img src="/img/projeler/pawnshop/kapak.jpg" alt="Luxury Pawn Shop Simulator oyun ekranları: harita, pazarlık ve ev" data-en-alt="Luxury Pawn Shop Simulator game screens: map, haggling and home" class="proje-gorsel" width="1600" height="800" loading="lazy" decoding="async"><div class="proje-numara">04</div></div>
-                <div class="proje-detay">
-                    <h3>Luxury Pawn Shop Simulator</h3>
-                    <p data-tr="Unity ve C# ile geliştirdiğim, izometrik 2D piksel art tarzında mobil tycoon oyunu. Gelir modeli ve oyun ekonomisi tasarımı dahil. Geliştirme aşamasında." data-en="A mobile tycoon game in isometric 2D pixel art that I'm building with Unity and C#, including the revenue model and in-game economy. In development.">Unity ve C# ile geliştirdiğim, izometrik 2D piksel art tarzında mobil tycoon oyunu. Gelir modeli ve oyun ekonomisi tasarımı dahil. Geliştirme aşamasında.</p>
-                    <div class="etiketler"><span>Unity</span><span>C#</span><span data-tr="Piksel Art" data-en="Pixel Art">Piksel Art</span><span>iOS / Android</span></div>
-                    <a href="/projeler/luxury-pawn-shop/" class="proje-incele" data-tr="Vaka Çalışmasını Oku →" data-en="Read the Case Study →">Vaka Çalışmasını Oku →</a>
-                </div>
+            <div class="is-metin">
+                <h3><a href="/projeler/lamina-garden/" class="is-bag">La'mina Garden</a></h3>
+                <p class="is-alt" {...c(lamina.alt)}>{lamina.alt.tr}</p>
+                <dl class="is-bilgi">
+                    {lamina.bilgi.map((b) => <div><dt {...c(b.e)}>{b.e.tr}</dt><dd {...c(b.d)}>{b.d.tr}</dd></div>)}
+                </dl>
+                <p class="is-alt-satir">
+                    <span class="is-vaka" aria-hidden="true"><span {...c(VAKA)}>{VAKA.tr}</span> <Ok /></span>
+                    <a href="https://www.laminagarden.net" target="_blank" rel="noopener" class="is-dis">laminagarden.net <Ok dis /></a>
+                </p>
             </div>
-        </div>
+        </article>
+
+        <figure class="is-soz anim" data-anim="fade-up" data-delay="2">
+            <blockquote data-tr="“Rezervasyon taleplerimiz site yayınlandıktan sonra gözle görülür biçimde arttı.”" data-en="“Booking inquiries visibly increased after the site launched.”">“Rezervasyon taleplerimiz site yayınlandıktan sonra gözle görülür biçimde arttı.”</blockquote>
+            <figcaption data-tr="La'mina Garden, işletme sahibi" data-en="Owner, La'mina Garden">La'mina Garden, işletme sahibi</figcaption>
+        </figure>
+    </div>
+
+    <div class="studyo anim" data-anim="fade-up">
+        <h3 data-tr="Stüdyo işleri" data-en="Studio work">Stüdyo işleri</h3>
+        <ul>
+            {oyunlar.map((o) => (
+            <li>
+                <img src={o.gorsel} width="320" height="180" loading="lazy" decoding="async" alt="">
+                <div>
+                    <h4><a href={o.yol} class="is-bag">{o.ad}</a></h4>
+                    <p {...c(o.d)}>{o.d.tr}</p>
+                </div>
+            </li>
+            ))}
+        </ul>
     </div>
 </section>
-<div class="bolum-ayirici anim" data-anim="scale-in"></div>

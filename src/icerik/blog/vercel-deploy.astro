@@ -4,10 +4,10 @@ import BlogYazisi from '../../layouts/BlogYazisi.astro';
 <BlogYazisi slug="vercel-deploy" dil={Astro.props.dil}>
   <Fragment slot="tr"><p><strong>Güncelleme (Aralık 2026):</strong> Bu site artık Astro ile derleniyor. Adım 2'ye derleme adımı olan projelerin ayarlarını ekledim; geçişin hikâyesi <a href="/blog/astro-gecisi/">Statik HTML'den Astro'ya</a> yazısında.</p>
 
-        <h3>Neden Vercel?</h3>
+        <h2>Neden Vercel?</h2>
         <p>Statik siteler ve frontend projeleri için Vercel, <strong>en hızlı ve en kolay deploy çözümü</strong>. Ücretsiz plan: sınırsız deploy, HTTPS, global CDN, custom domain.</p>
 
-        <h3>Adım 1: GitHub Deposu Hazırla</h3>
+        <h2>Adım 1: GitHub Deposu Hazırla</h2>
         <p>Projenizi GitHub'a push'layın. Vercel, repo'nuzu doğrudan okuyacak:</p>
         <pre>git init
 git add .
@@ -15,7 +15,7 @@ git commit -m "Initial commit"
 git remote add origin https://github.com/user/repo.git
 git push -u origin main</pre>
 
-        <h3>Adım 2: Vercel'e Bağlan</h3>
+        <h2>Adım 2: Vercel'e Bağlan</h2>
         <p><strong>vercel.com</strong>'a gidin ve GitHub hesabınızla giriş yapın. "New Project" butonuna tıklayıp repo'nuzu seçin.</p>
         <p><strong>Derleme adımı olmayan düz HTML/CSS/JS sitesi:</strong></p>
         <ul>
@@ -31,13 +31,13 @@ git push -u origin main</pre>
         </ul>
         <p>Bu ayarları dashboard yerine repodaki <code>vercel.json</code> dosyasına da yazabilirsiniz (<code>"framework"</code>, <code>"buildCommand"</code>, <code>"outputDirectory"</code>). Böylece ayarlar kodla birlikte sürüm kontrolünde durur.</p>
 
-        <h3>Adım 3: Custom Domain</h3>
+        <h2>Adım 3: Custom Domain</h2>
         <p>Vercel dashboard'da "Domains" sekmesine gidin. Domain'inizi ekleyin ve DNS ayarlarını yapın:</p>
         <pre>Tip: A     | Ad: @    | Değer: 76.76.21.21
 Tip: CNAME | Ad: www  | Değer: cname.vercel-dns.com</pre>
         <p>DNS yayılımı genellikle 10 dakika ile 24 saat arasında sürer. Vercel otomatik olarak <strong>SSL sertifikası</strong> oluşturur.</p>
 
-        <h3>Adım 4: Otomatik CI/CD</h3>
+        <h2>Adım 4: Otomatik CI/CD</h2>
         <p>Artık her <code>git push</code> otomatik deploy tetikler:</p>
         <ol>
             <li>Kod'u değiştirin</li>
@@ -47,17 +47,17 @@ Tip: CNAME | Ad: www  | Değer: cname.vercel-dns.com</pre>
         </ol>
         <p>Değişikliği önce denemek isterseniz ayrı bir dalda çalışın: <code>main</code> dışındaki dallara yapılan her push kendi <strong>Preview URL</strong>'ini alır. Beğenince dalı <code>main</code>'e birleştirin.</p>
 
-        <h3>Bonus: Environment Variables</h3>
+        <h2>Bonus: Environment Variables</h2>
         <p>API key'ler gibi hassas değerler için Vercel dashboard'daki "Environment Variables" bölümünü kullanın. Asla repo'ya commit etmeyin!</p>
 
-        <h3>Sonuç</h3>
+        <h2>Sonuç</h2>
         <p>Bu portfolyo sitesi bu yöntemle deploy ediliyor: <strong>GitHub push → Vercel Astro derlemesi → erdiocal.com'da canlı</strong>. Toplam maliyet: 0₺.</p></Fragment>
   <Fragment slot="en"><p><strong>Update (December 2026):</strong> This site is now built with Astro. I added the settings for projects with a build step to Step 2; the story of the migration is in <a href="/blog/astro-gecisi/">From Static HTML to Astro</a>.</p>
 
-        <h3>Why Vercel?</h3>
+        <h2>Why Vercel?</h2>
         <p>For static sites and frontend projects, Vercel is the <strong>fastest and easiest deploy solution</strong>. Free plan: unlimited deploys, HTTPS, global CDN, custom domain.</p>
 
-        <h3>Step 1: Prepare GitHub Repository</h3>
+        <h2>Step 1: Prepare GitHub Repository</h2>
         <p>Push your project to GitHub. Vercel will read your repo directly:</p>
         <pre>git init
 git add .
@@ -65,7 +65,7 @@ git commit -m "Initial commit"
 git remote add origin https://github.com/user/repo.git
 git push -u origin main</pre>
 
-        <h3>Step 2: Connect to Vercel</h3>
+        <h2>Step 2: Connect to Vercel</h2>
         <p>Go to <strong>vercel.com</strong> and sign in with your GitHub account. Click "New Project" and select your repo.</p>
         <p><strong>Plain HTML/CSS/JS site with no build step:</strong></p>
         <ul>
@@ -81,13 +81,13 @@ git push -u origin main</pre>
         </ul>
         <p>You can also put these settings in a <code>vercel.json</code> file in the repo instead of the dashboard (<code>"framework"</code>, <code>"buildCommand"</code>, <code>"outputDirectory"</code>), so they live in version control with the code.</p>
 
-        <h3>Step 3: Custom Domain</h3>
+        <h2>Step 3: Custom Domain</h2>
         <p>Go to "Domains" tab in Vercel dashboard. Add your domain and configure DNS:</p>
         <pre>Type: A     | Name: @   | Value: 76.76.21.21
 Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
         <p>DNS propagation typically takes 10 minutes to 24 hours. Vercel automatically generates an <strong>SSL certificate</strong>.</p>
 
-        <h3>Step 4: Automatic CI/CD</h3>
+        <h2>Step 4: Automatic CI/CD</h2>
         <p>Now every <code>git push</code> triggers an automatic deploy:</p>
         <ol>
             <li>Make your changes</li>
@@ -97,9 +97,9 @@ Type: CNAME | Name: www | Value: cname.vercel-dns.com</pre>
         </ol>
         <p>If you want to try a change first, work on a separate branch: every push to a branch other than <code>main</code> gets its own <strong>Preview URL</strong>. When you're happy, merge the branch into <code>main</code>.</p>
 
-        <h3>Bonus: Environment Variables</h3>
+        <h2>Bonus: Environment Variables</h2>
         <p>For sensitive values like API keys, use the "Environment Variables" section in Vercel dashboard. Never commit them to the repo!</p>
 
-        <h3>Conclusion</h3>
+        <h2>Conclusion</h2>
         <p>This portfolio site is deployed this way: <strong>GitHub push → Vercel Astro build → live on erdiocal.com</strong>. Total cost: $0.</p></Fragment>
 </BlogYazisi>

@@ -1,29 +1,11 @@
-<!-- HAKKIMDA -->
-<section id="hakkimda" class="bolum-container">
-    <div class="cam-kart-genis">
-        <p class="bolum-ust-etiket anim" data-anim="fade-down" data-tr="// hakkımda" data-en="// about">// hakkımda</p>
-        <h2 class="bolum-baslik anim" data-anim="scale-in" data-delay="1" data-tr="Ben Kimim?" data-en="Who Am I?">Ben Kimim?</h2>
-        <p class="aciklama-metin anim" data-anim="fade-up" data-delay="2" data-tr="<span class='vurgu'>Shaperon Works</span>'ü iki arkadaşımla birlikte kurdum. Benim işim çoğunlukla müşteri tarafı: işi bulmak, toplantıya gitmek, anlaşmayı yapmak, sonra da markanın <span class='vurgu'>SEO, GEO ve Google Ads</span> ile bulunmasını sağlamak. Stüdyonun ilk Steam oyunu Delete: E.A.D Core'da oyunu test ediyorum; ses efektleri, oyun içi kurallar, planlama ve pazarlamada da ekipteyim. Bir işe site ya da uygulama lazım olursa onu da kendim kodluyorum." data-en="I started <span class='vurgu'>Shaperon Works</span> with two friends. Most of my work is on the client side: finding the work, going to the meetings, closing the deal, and then getting the brand found through <span class='vurgu'>SEO, GEO and Google Ads</span>. On Delete: E.A.D Core, the studio's first Steam game, I test the game and work with the team on sound effects, in-game rules, planning and marketing. When a job needs a website or an app, I code that myself too."><span class="vurgu">Shaperon Works</span>'ü iki arkadaşımla birlikte kurdum. Benim işim çoğunlukla müşteri tarafı: işi bulmak, toplantıya gitmek, anlaşmayı yapmak, sonra da markanın <span class="vurgu">SEO, GEO ve Google Ads</span> ile bulunmasını sağlamak. Stüdyonun ilk Steam oyunu Delete: E.A.D Core'da oyunu test ediyorum; ses efektleri, oyun içi kurallar, planlama ve pazarlamada da ekipteyim. Bir işe site ya da uygulama lazım olursa onu da kendim kodluyorum.</p>
-        <div class="hakkimda-detaylar">
-            <div class="detay-item anim" data-anim="fade-left" data-delay="2">
-                <span class="detay-baslik" data-tr="Konum" data-en="Location">Konum</span>
-                <span class="detay-deger" data-tr="İstanbul, TR" data-en="Istanbul, TR">İstanbul, TR</span>
-            </div>
-            <div class="detay-item anim" data-anim="fade-up" data-delay="3">
-                <span class="detay-baslik" data-tr="Eğitim" data-en="Education">Eğitim</span>
-                <span class="detay-deger" data-tr="Yönetim Bilişim Sistemleri" data-en="Management Information Systems">Yönetim Bilişim Sistemleri</span>
-                <span class="detay-alt" data-tr="İstanbul Medipol Üniversitesi &middot; 4. Sınıf" data-en="Istanbul Medipol University &middot; 4th Year">İstanbul Medipol Üniversitesi &middot; 4. Sınıf</span>
-            </div>
-            <div class="detay-item anim" data-anim="fade-right" data-delay="4">
-                <span class="detay-baslik" data-tr="Odak" data-en="Focus">Odak</span>
-                <span class="detay-deger" data-tr="Büyüme &amp; Full-Stack" data-en="Growth &amp; Full-Stack">Büyüme &amp; Full-Stack</span>
-            </div>
-        </div>
-        <!-- CV işverene yönelik: hero'daki ana eylem "Teklif Al", CV burada -->
-        <div class="hakkimda-cv anim" data-anim="fade-up" data-delay="4">
-            <a href="/Erdi_Ocal_CV.pdf" download class="btn btn-cerceve cv-btn" data-tr="CV İndir" data-en="Download CV"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CV İndir</a>
-        </div>
-        <!-- İş özetleri listesi kaldırıldı: aynı bilgiler Hizmetler ve Kariyer bölümlerinde var -->
+---
+// Ana sayfadaki kısa tanıtım; ayrıntı (deneyim, yetkinlikler, CV) /hakkimda/ sayfasında.
+import Ok from './Ok.astro';
+---
+<section id="hakkimda" class="bolum tanitim" aria-labelledby="tanitimBaslik">
+    <h2 id="tanitimBaslik" class="anim" data-anim="fade-up" data-tr="Müşteriyle görüşen de siteyi kodlayan da benim." data-en="The person you talk to is the person who writes the code.">Müşteriyle görüşen de siteyi kodlayan da benim.</h2>
+    <div class="tanitim-metin anim" data-anim="fade-up" data-delay="2">
+        <p data-tr="Shaperon Works'ü iki arkadaşımla birlikte kurdum. İşi baştan sona ben takip ediyorum: toplantıya geliyor, siteyi yapıyor, sonra markanızın SEO, GEO ve Google Ads ile bulunmasını sağlıyorum." data-en="I started Shaperon Works with two friends. I follow the work from start to finish: I come to the meeting, build the site, then get your brand found through SEO, GEO and Google Ads.">Shaperon Works'ü iki arkadaşımla birlikte kurdum. İşi baştan sona ben takip ediyorum: toplantıya geliyor, siteyi yapıyor, sonra markanızın SEO, GEO ve Google Ads ile bulunmasını sağlıyorum.</p>
+        <a href="/hakkimda/" class="metin-bag"><span data-tr="Deneyimim ve yetkinliklerim" data-en="My experience and skills">Deneyimim ve yetkinliklerim</span> <Ok /></a>
     </div>
 </section>
-<div class="bolum-ayirici anim" data-anim="scale-in"></div>

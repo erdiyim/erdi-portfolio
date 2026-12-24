@@ -1,0 +1,8 @@
+---
+// Küçük ok çizimi. Yazı tipimizde → yok; simge kullanılınca tarayıcı yedek yazı tipi arayıp sayfayı geciktiriyordu.
+interface Props { dis?: boolean }
+const { dis = false } = Astro.props;
+---
+{dis
+  ? <svg class="ok" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg>
+  : <svg class="ok" viewBox="0 0 20 12" width="18" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>}

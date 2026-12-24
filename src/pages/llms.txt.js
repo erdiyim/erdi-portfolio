@@ -3,6 +3,7 @@
 // yeni vaka ya da yazı eklenince burası kendiliğinden güncellenir. Hizmet metinleri Hizmetler.astro ile aynı tutulmalı.
 import { SITE, YAZILAR, yaziUrl } from '../data/yazilar.js';
 import { VAKALAR, vakaAdi } from '../data/vakalar.js';
+import { EPOSTA, WHATSAPP } from '../data/iletisim.js';
 
 export function GET() {
   const vakalar = VAKALAR.map((v) => `- [${vakaAdi(v, 'tr')}](${SITE}/projeler/${v.slug}/): ${v.ozet.tr}`).join('\n');
@@ -16,11 +17,12 @@ Site Türkçe ve İngilizce: ${SITE}/ ve ${SITE}/en/
 
 ## Hizmetler
 
-- SEO: teknik SEO, anahtar kelime araştırması ve müşterinin dilinde içerik; sağlık, mobilya ve iç mimarlık alanındaki sitelerde Türkçe ve İngilizce.
-- GEO: ChatGPT, Gemini ve Google'ın yapay zekâ özetleri markadan bahsetsin diye içerik, yapılandırılmış veri ve güven sinyalleri.
-- Google Ads: arama kampanyalarının kurulumu ve bütçe ayarı, arama ve form takibi, düz bir aylık rapor.
-- Web sitesi: hızlı açılan, iki dilli siteler; istenirse WhatsApp'tan rezervasyon ve yönetim paneli.
-- Uygulama ve oyun: mobil uygulama ve oyun geliştirme, mağaza hazırlığı ve çıkış pazarlaması.
+- Web sitesi: ne yaptığınızı birkaç saniyede anlatan, Türkçe ve İngilizce siteler; istenirse WhatsApp'tan rezervasyon ve yönetim paneli.
+- Hız: görsellerin hafifletilmesi, gereksiz kodun ayıklanması; önceki ve sonraki hali Lighthouse ile ölçülür.
+- Görünürlük, SEO: teknik SEO ve aranan konularda içerik; sağlık, mobilya ve iç mimarlık alanındaki sitelerde Türkçe ve İngilizce.
+- Görünürlük, GEO: ChatGPT ve Gemini gibi yapay zekâ araçları markadan bahsedebilsin diye içerik ve işletme bilgilerinin düzenlenmesi.
+- Görünürlük, Google Ads: kampanya kurulumu ve bütçe ayarı, arama ve form takibi, düz bir rapor.
+- Mobil uygulama geliştirme.
 
 ## Vaka çalışmaları
 
@@ -32,8 +34,9 @@ ${yazilar}
 
 ## İletişim
 
-- Teklif formu: ${SITE}/#iletisim
-- E-posta: info@erdiocal.com
+- Proje formu: ${SITE}/#iletisim
+- Deneyim, yetkinlikler ve CV: ${SITE}/hakkimda/
+- E-posta: ${EPOSTA}${WHATSAPP ? `\n- WhatsApp: https://wa.me/${WHATSAPP}` : ''}
 - SEOEVİM: https://seoevim.com
 - Shaperon Works: https://shaperonworks.com
 `;

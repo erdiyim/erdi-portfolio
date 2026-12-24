@@ -10,11 +10,12 @@ const blogSon = enYeni(YAZILAR.map(sonDegisiklik));
 
 // iki: true → TR ve EN sürümü var
 const sayfalar = [
-  { yol: '/', lastmod: '2026-12-22', changefreq: 'weekly', priority: '1.0', iki: true },
+  { yol: '/', lastmod: '2026-12-24', changefreq: 'weekly', priority: '1.0', iki: true },
+  { yol: '/hakkimda/', lastmod: '2026-12-24', changefreq: 'monthly', priority: '0.7', iki: true },
   ...VAKALAR.map((v) => ({ yol: `/projeler/${v.slug}/`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8', iki: true })),
   { yol: '/blog/', lastmod: enYeni([blogSon, '2026-12-22']), changefreq: 'weekly', priority: '0.8', iki: true },
   ...YAZILAR.map((y) => ({ yol: `/blog/${y.slug}/`, lastmod: sonDegisiklik(y), changefreq: 'monthly', priority: '0.7', iki: true })),
-  { yol: '/gizlilik/', lastmod: '2026-12-07', changefreq: 'yearly', priority: '0.3', iki: true },
+  { yol: '/gizlilik/', lastmod: '2026-12-24', changefreq: 'yearly', priority: '0.3', iki: true },
   { yol: '/privacy', lastmod: '2026-10-29', changefreq: 'yearly', priority: '0.2' },
   { yol: '/support', lastmod: '2026-11-03', changefreq: 'yearly', priority: '0.2' },
 ];

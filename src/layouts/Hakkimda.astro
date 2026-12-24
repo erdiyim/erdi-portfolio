@@ -1,0 +1,67 @@
+---
+// /hakkimda/ ve /en/hakkimda/: özgeçmiş tarafı (kim, deneyim, yetkinlikler, CV). Ana sayfa müşteriye, burası ayrıntı isteyene.
+import '../styles/fonts.css';
+import '../styles/style.css';
+import '../styles/hero.css';
+import '../styles/bolumler.css';
+import Kafa from '../components/ana/Kafa.astro';
+import Arkaplan from '../components/ana/Arkaplan.astro';
+import Navigasyon from '../components/ana/Navigasyon.astro';
+import Deneyim from '../components/hakkimda/Deneyim.astro';
+import Yetenekler from '../components/hakkimda/Yetenekler.astro';
+import Alt from '../components/ana/Alt.astro';
+import Ok from '../components/ana/Ok.astro';
+import { SITE, adresler } from '../lib/dil.js';
+
+interface Props { dil: 'tr' | 'en' }
+const { dil } = Astro.props;
+const aciklama = {
+  tr: "Erdi Öcal kimdir: Shaperon Works kurucu ortağı. SEO, GEO, Google Ads ve web geliştirme deneyimi, kullandığı araçlar ve CV'si.",
+  en: 'Who Erdi Öcal is: co-founder of Shaperon Works, with experience in SEO, GEO, Google Ads and web development. Skills, tools and CV.',
+}[dil];
+const baslik = { tr: 'Erdi Öcal Hakkında | Deneyim ve Yetkinlikler', en: 'About Erdi Öcal | Experience and Skills' }[dil];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: adresler('/hakkimda/')[dil],
+  name: baslik,
+  inLanguage: dil === 'tr' ? 'tr-TR' : 'en-US',
+  mainEntity: {
+    '@type': 'Person', '@id': `${SITE}/#kisi`, name: 'Erdi Öcal', url: SITE, jobTitle: 'Growth & Full-Stack Developer',
+    worksFor: { '@type': 'Organization', name: 'Shaperon Works', url: 'https://shaperonworks.com' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'İstanbul Medipol Üniversitesi' },
+  },
+};
+---
+<!DOCTYPE html>
+<html lang={dil} style="background:#0b0b0e">
+<head>
+    <Kafa dil={dil} yol="/hakkimda/" ld={ld} metin={{ baslik, aciklama, ogAciklama: aciklama, twAciklama: aciklama }} />
+</head>
+<body>
+    <Arkaplan />
+    <Navigasyon kok="/" etkin="/hakkimda/" />
+    <main>
+        <section id="ana-ekran" class="bolum kimlik">
+            <div class="kimlik-metin">
+                <h1 data-tr="Ben Erdi Öcal." data-en="I'm Erdi Öcal.">Ben Erdi Öcal.</h1>
+                <p data-tr="Shaperon Works'ü iki arkadaşımla birlikte kurdum. Benim işim çoğunlukla müşteri tarafı: işi bulmak, toplantıya gitmek, anlaşmayı yapmak, sonra da markanın SEO, GEO ve Google Ads ile bulunmasını sağlamak. Bir işe site ya da uygulama lazım olursa onu da kendim kodluyorum." data-en="I started Shaperon Works with two friends. Most of my work is on the client side: finding the work, going to the meetings, closing the deal, and then getting the brand found through SEO, GEO and Google Ads. When a job needs a website or an app, I code that myself too.">Shaperon Works'ü iki arkadaşımla birlikte kurdum. Benim işim çoğunlukla müşteri tarafı: işi bulmak, toplantıya gitmek, anlaşmayı yapmak, sonra da markanın SEO, GEO ve Google Ads ile bulunmasını sağlamak. Bir işe site ya da uygulama lazım olursa onu da kendim kodluyorum.</p>
+                <p data-tr="Stüdyonun ilk Steam oyunu Delete: E.A.D Core'da oyunu test ediyorum; ses efektleri, oyun içi kurallar, planlama ve pazarlamada da ekipteyim." data-en="On Delete: E.A.D Core, the studio's first Steam game, I test the game and work with the team on sound effects, in-game rules, planning and marketing.">Stüdyonun ilk Steam oyunu Delete: E.A.D Core'da oyunu test ediyorum; ses efektleri, oyun içi kurallar, planlama ve pazarlamada da ekipteyim.</p>
+                <a href="/Erdi_Ocal_CV.pdf" download class="btn btn-cerceve"><span data-tr="CV İndir" data-en="Download CV">CV İndir</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+            </div>
+            <dl class="kimlik-bilgi">
+                <div><dt data-tr="Konum" data-en="Location">Konum</dt><dd data-tr="İstanbul" data-en="Istanbul, Turkey">İstanbul</dd></div>
+                <div><dt data-tr="Stüdyo" data-en="Studio">Stüdyo</dt><dd data-tr="Shaperon Works, kurucu ortak" data-en="Shaperon Works, co-founder">Shaperon Works, kurucu ortak</dd></div>
+                <div><dt data-tr="Eğitim" data-en="Education">Eğitim</dt><dd data-tr="Yönetim Bilişim Sistemleri, İstanbul Medipol Üniversitesi, 4. sınıf" data-en="Management Information Systems, Istanbul Medipol University, 4th year">Yönetim Bilişim Sistemleri, İstanbul Medipol Üniversitesi, 4. sınıf</dd></div>
+            </dl>
+        </section>
+        <Deneyim />
+        <Yetenekler />
+        <section class="bolum kapanis" aria-labelledby="kapanisBaslik">
+            <h2 id="kapanisBaslik" data-tr="Aklınızda bir proje mi var?" data-en="Have a project in mind?">Aklınızda bir proje mi var?</h2>
+            <a href="/#iletisim" class="btn btn-dolu"><span data-tr="Projenizi Başlatın" data-en="Start Your Project">Projenizi Başlatın</span> <Ok /></a>
+        </section>
+    </main>
+    <Alt kok="/" />
+</body>
+</html>

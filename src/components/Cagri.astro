@@ -1,0 +1,15 @@
+---
+// Vaka sayfaları ve blog yazılarının sonunda forma götüren çağrı. Stili kendi içinde: iki sayfa türünün CSS'i farklı.
+---
+<aside class="cagri" aria-labelledby="cagriBaslik">
+    <h2 id="cagriBaslik" data-tr="Aklınızda bir proje mi var?" data-en="Have a project in mind?">Aklınızda bir proje mi var?</h2>
+    <a href="/#iletisim" data-tr="Projenizi Başlatın" data-en="Start Your Project">Projenizi Başlatın</a>
+</aside>
+<style>
+    .cagri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; max-width: 1112px; margin: 64px auto 24px; padding: clamp(28px, 4vw, 48px); border: 1px solid rgba(157,132,245,0.24); border-radius: 22px; background: linear-gradient(200deg, rgba(127,90,240,0.28), rgba(127,90,240,0.07) 62%), #111116; }
+    .cagri h2 { margin: 0; color: #f4f3ef; font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.042em; text-wrap: balance; }
+    .cagri a { padding: 15px 28px; border-radius: 999px; background: #7f5af0; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; text-decoration: none; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease; }
+    .cagri a:hover { background: #f4f3ef; color: #0b0b0e; }
+    @media (max-width: 1160px) { :global(body) > .cagri { margin-inline: 24px; } }
+    @media (max-width: 600px) { :global(body) > .cagri { margin-inline: 16px; } }
+</style>

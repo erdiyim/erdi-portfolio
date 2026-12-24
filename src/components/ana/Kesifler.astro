@@ -1,40 +1,25 @@
 ---
-// Ana sayfadaki "Teknik Keşifler" bölümü: en yeni 2 yazının kartı + /blog/ bağlantısı. Veri: src/data/yazilar.js
-// Sayfayı kısaltmak için 4 karttan 2'ye indi; kalan yazılar "Tüm yazılar" ile /blog/ sayfasında.
-// Kart tıklanınca app.js, yazının içeriği yazilar[...] içinde varsa modalda açar; yoksa yazı sayfasına gider.
+// Ana sayfadaki "Yazılar" bölümü: en yeni 2 yazı + /blog/ bağlantısı. Veri: src/data/yazilar.js
 import { YAZILAR } from '../../data/yazilar.js';
-
-const kartlar = YAZILAR.slice(0, 2);
-const animler = ['fade-right', 'fade-left'];
-const gecikmeler = [2, 3];
-// Kategori/etiket iki dilde aynıysa data-tr/data-en gerekmez
-const ceviri = (tr: string, en: string) => (tr === en ? {} : { 'data-tr': tr, 'data-en': en });
+import Ok from './Ok.astro';
+const c = (tr: string, en: string) => (tr === en ? {} : { 'data-tr': tr, 'data-en': en });
 ---
-<!-- TEKNİK KEŞİFLER -->
-<section id="kesifler" class="bolum-container">
-    <div class="blog-icerik">
-        <p class="bolum-ust-etiket anim" data-anim="fade-down" data-tr="// keşifler" data-en="// explorations">// keşifler</p>
-        <h2 class="bolum-baslik anim" data-anim="scale-in" data-delay="1" data-tr="Teknik Keşiflerim" data-en="Technical Explorations">Teknik Keşiflerim</h2>
-        <p class="aciklama-metin anim" data-anim="fade-up" data-delay="2" style="margin-bottom: 50px;" data-tr="İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum." data-en="Things I got stuck on while working, and how I solved them.">İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum.</p>
-        <div class="blog-grid">
-            {kartlar.map((y, i) => (
-            <article class="blog-kart anim" data-anim={animler[i % 2]} data-delay={gecikmeler[i % 2]} data-blog={y.slug}>
-                <div class="blog-kart-ust">
-                    <span class="blog-kategori" {...ceviri(y.tr.kategori, y.en.kategori)}>{y.tr.kategori}</span>
-                    <span class="blog-tarih">{y.yayin.slice(0, 4)}</span>
-                </div>
-                <h3 data-tr={y.tr.baslik} data-en={y.en.baslik}>{y.tr.baslik}</h3>
-                <p data-tr={y.tr.ozet} data-en={y.en.ozet}>{y.tr.ozet}</p>
-                <div class="blog-alt">
-                    <div class="blog-etiketler">{y.tr.etiketler.map((e, j) => <span {...ceviri(e, y.en.etiketler[j])}>{e}</span>)}</div>
-                    <a href={`/blog/${y.slug}/`} class="blog-oku" data-tr="Keşfet →" data-en="Explore →">Keşfet →</a>
-                </div>
-            </article>
-            ))}
-        </div>
-        <div class="blog-tumu anim" data-anim="fade-up" data-delay="2">
-            <a href="/blog/" class="btn btn-cerceve" data-tr="Tüm yazılar →" data-en="All posts →">Tüm yazılar →</a>
-        </div>
-    </div>
+<section id="kesifler" class="bolum yazilar" aria-labelledby="yazilarBaslik">
+    <header class="bolum-bas anim" data-anim="fade-up">
+        <h2 id="yazilarBaslik" data-tr="Yazılar" data-en="Writing">Yazılar</h2>
+        <p data-tr="İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum." data-en="Things I got stuck on while working, and how I solved them.">İş yaparken takıldığım ve sonunda çözdüğüm şeyleri buraya yazıyorum.</p>
+    </header>
+    <ul class="yazi-liste">
+        {YAZILAR.slice(0, 2).map((y) => (
+        <li class="anim" data-anim="fade-up">
+            <span class="yazi-tur" {...c(y.tr.kategori, y.en.kategori)}>{y.tr.kategori}</span>
+            <div>
+                <h3><a href={`/blog/${y.slug}/`} class="is-bag" {...c(y.tr.baslik, y.en.baslik)}>{y.tr.baslik}</a></h3>
+                <p {...c(y.tr.ozet, y.en.ozet)}>{y.tr.ozet}</p>
+            </div>
+            <Ok />
+        </li>
+        ))}
+    </ul>
+    <a href="/blog/" class="metin-bag anim" data-anim="fade-up"><span data-tr="Tüm yazılar" data-en="All posts">Tüm yazılar</span> <Ok /></a>
 </section>
-<div class="bolum-ayirici anim" data-anim="scale-in"></div>

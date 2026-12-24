@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Hero 3D sahnesinden saydam kare alır; hero-poster.mjs açar. Adres: ?boyut=1400&zaman=7&fx=&fy=&guc=&cikis=&bant= -->
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: transparent; } canvas { display: block; }</style>
+<canvas id="t"></canvas>
+<script type="module">
+  import { sahneKur, BASLANGIC_ANI } from '/src/scripts/hero3d/sahne.js';
+  const p = new URLSearchParams(location.search), s = (k, v) => (p.has(k) ? +p.get(k) : v);
+  const boyut = s('boyut', 900), t = document.getElementById('t');
+  t.style.width = t.style.height = boyut + 'px';
+  const sahne = sahneKur(t, { boyut, oran: 1 });
+  sahne.u.uFare.value.set(s('fx', 0), s('fy', 0));
+  sahne.u.uGuc.value = s('guc', 0);
+  sahne.u.uCikis.value = s('cikis', 0);
+  sahne.u.uBant.value = s('bant', -2);
+  sahne.ciz({ zaman: s('zaman', BASLANGIC_ANI), donX: s('dx', 0), donY: s('dy', 0), donZ: 0, y: 0, z: 0, telAcik: true });
+  document.title = 'hazir';
+</script>

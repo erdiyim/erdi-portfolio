@@ -1,8 +1,6 @@
 // Blog yazılarının tek kaynağı. Yazı sayfaları (BlogYazisi), /blog/ listesi, ana sayfadaki
-// "Keşifler" kartları, feed.xml ve sitemap.xml bu listeden üretilir.
+// "Yazılar" bölümü (en yeni iki yazı), feed.xml ve sitemap.xml bu listeden üretilir.
 // Yeni yazı: buraya bir kayıt ekle + src/pages/blog/<slug>.astro sayfasını oluştur.
-// Yazının içeriği ana sayfadaki modalda da gösterilecekse public/app.js → yazilar['<slug>'] eklenir;
-// eklenmezse kart doğrudan yazı sayfasına gider.
 
 import { SITE } from '../lib/dil.js';
 export { SITE };
